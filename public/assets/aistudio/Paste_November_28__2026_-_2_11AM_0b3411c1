@@ -1,0 +1,305 @@
+TASK: Upgrade ONLY the **Career Discovery Mode** (`counselor_mode === 'career'`) in this project to use our new **7-Submit, 27-Question (`Q01`–`Q27`) Psychometric Assessment**, update the right-side **Live Student Dossier Sidebar** from 10 Submits to the exact **7 Career Submits**, add clean **Pakistani Roman Urdu (default) + English toggle** support for all Career questions/submits, and record per-question `responseTimeSeconds` + structured `Q01`–`Q27` answers for our Custom Career Agent.
+
+CRITICAL ZERO-REGRESSION & SCOPE PROTECTION RULES (DO NOT VIOLATE):
+1. **TOUCH ONLY CAREER MODE**: Do NOT modify or delete anything in **Business / Idea Check Mode** (`counselor_mode === 'idea'`), its 25 questions, or its sidebar submits.
+2. **PRESERVE ALL EXISTING UI/UX & INFRASTRUCTURE**: Do NOT modify `src/main.tsx`, `src/index.css` border beam animations, voice synthesis/intros, word-by-word text reveal, option locking after selection, the 10-minute Deep Audit timer, the PKR 99 Paywall modal, Admin Dashboard, or Supabase config.
+3. **PAKISTANI ROMAN URDU DEFAULT (ZERO HINDI)**: Default language for Career Mode must be natural, properly spelled **Pakistani Roman Urdu** (never use Hindi vocabulary like *vyakti, lakshya, prashna, samasya, avashyakta*—use authentic Pakistani words like *shakhs, maqsad, sawal, masla, zaroorat*). When the user clicks the **English** language button, dynamically switch all 7 Submit titles, all 27 questions, all options, and the 7-Submit sidebar labels to natural **English**; when **Roman Urdu** is selected, display the exact Roman Urdu text below.
+
+---
+
+### REQUIREMENT 1: Replace Old Career Questions with the Exact 7-Submit, 27-Question Bank (`Q01`–`Q27`)
+Remove all legacy Career Mode questions and replace them with this exact 7-Submit (`Submit 01` to `Submit 07`), 27-Question (`Q01` to `Q27`) dataset with both `roman_urdu` and `english` fields:
+
+#### **Submit 01 (`Q01`–`Q04`)**
+- **Title (Roman Urdu):** `Bunyadi Pehchan, Rooh Ki Taskeen Aur Asal Muharrik`
+- **Title (English):** `Core Identity, Inner Fulfillment & Primary Driver`
+- **Q01** (`voice_text`):
+  - *Roman Urdu:* `Apna mukhtasir taaruf karwaiye (umar, taleem aur maujooda masroofiyat) — aur saath hi apni zindagi ka koi ek aisa lamha ya kaam batayein jisay mukammal karne ke baad aapko andar se sacha fakhr aur sukoon mehsoos hua ho?`
+  - *English:* `Briefly introduce yourself (age, education, and current occupation) — and share one moment or task in your life that gave you genuine inner pride and peace upon completion.`
+- **Q02** (`mcq_with_other` — options `A`, `B`, `C`, `D`, `E` + custom text input when `E` is selected):
+  - *Roman Urdu:* `Jab aap kisi kaam mein itnay magan ho jayein ke waqt guzarne ka ehsaas hi na rahe, to woh kaam kis noiyat ka hota hai?`
+    - `A`: `Kisi uljhay hue maslay ki teh tak pahunchna, tehqeeq (research) karna ya kisi cheez ko theek karna (Doctor / Engineer / Analyst)`
+    - `B`: `Apne khayalat ko alfaaz, awaaz, design ya kisi hunar ke zariye bayan karna (Writer / Singer / Designer)`
+    - `C`: `Logon ko qail (convince) karna, kisi team ki qayadat karna ya koi nayi deal/plan banana (Lawyer / Sales / Entrepreneur)`
+    - `D`: `Kisi insaan ki takleef kam karna, usay samajhna ya uski behtari ke liye kaam karna (Psychologist / Doctor / Educator)`
+    - `E`: `Other: (Agar aapki kaifiyat is se mukhtalif hai to yahan khud likhein)`
+  - *English:* `When you become so deeply absorbed in a task that you lose all track of time, what kind of work is it usually?`
+    - `A`: `Getting to the root of a complex problem, researching, or fixing something (Doctor / Engineer / Analyst)`
+    - `B`: `Expressing your ideas through words, voice, design, or creative craft (Writer / Singer / Designer)`
+    - `C`: `Persuading people, leading a team, or structuring a new deal or plan (Lawyer / Sales / Entrepreneur)`
+    - `D`: `Relieving someone's pain, understanding them, or working for their betterment (Psychologist / Doctor / Educator)`
+    - `E`: `Other: (If your experience is different, write it here)`
+- **Q03** (`voice_text`):
+  - *Roman Urdu:* `Agar agle 5 saal aap par kisi maali majboori ya logon ke taano ka koi dabao na ho, to aap kis mahaul mein aur kis tarah ka kaam karte hue khud ko dekhte hain? Woh kaunsa khwab hai jo aapke andar abhi tak zinda hai?`
+  - *English:* `If you had zero financial pressure or fear of people's judgment for the next 5 years, what environment and type of work would you see yourself doing? What dream is still alive inside you?`
+- **Q04** (`mcq_with_other` — options `A`, `B`, `C`, `OTHER` + custom text input when `OTHER` is selected):
+  - *Roman Urdu:* `Zindagi ke baray faislon mein aapke dil aur dimagh ka asal pattern kya hai?`
+    - `A`: `Main apni andaruni awaaz aur tehqeeq par faisla karta/karti hoon, phir ghar walon ko aetamad mein leta/leti hoon`
+    - `B`: `Mere liye khandan ki khushi aur unka mashwara sab se pehle hota hai, main unki marzi mein raasta talash karta/karti hoon`
+    - `C`: `Mere andar baray khwab hain lekin nakami ya muashray ke dar se main aksar qadam rok leta/leti hoon`
+    - `OTHER`: `Other: (Apna asli ehsaas yahan likhein)`
+  - *English:* `When making major life decisions, what is the real pattern of your heart and mind?`
+    - `A`: `I decide based on my inner voice and research first, then take my family into confidence`
+    - `B`: `My family's happiness and advice come first; I look for my path within their wishes`
+    - `C`: `I have big dreams inside me, but fear of failure or society often holds me back`
+    - `OTHER`: `Other: (Write your honest feeling here)`
+
+#### **Submit 02 (`Q05`–`Q08`)**
+- **Title (Roman Urdu):** `Zehni Sakht Aur Seekhne Ka DNA`
+- **Title (English):** `Mental Wiring & Learning DNA`
+- **Q05** (`mcq_with_other` — `A`, `B`, `C`, `OTHER`):
+  - *Roman Urdu:* `Jab aapke saamne koi bilkul nayi aur mushkil cheez aati hai, to aapka dimagh usay sab se pehle kaise pakarta hai?`
+    - `A`: `Main uski mukammal tasveer aur nateeja (Big Picture) dekhta/dekhti hoon ke is se kya ban sakta hai`
+    - `B`: `Main uski barikiyon, usoolon aur step-by-step logic ko samajhne ki koshish karta/karti hoon`
+    - `C`: `Main kitaab ya lecture ke bajaye khud haath se kar ke (Practical trial) sab se jaldi seekhta/seekhti hoon`
+    - `OTHER`: `Other: (Aapka seekhne ka apna andaaz kya hai?)`
+  - *English:* `When you encounter something completely new and challenging, how does your mind grasp it first?`
+    - `A`: `I look at the complete picture and end outcome (Big Picture) of what it can become`
+    - `B`: `I try to understand its fine details, rules, and step-by-step logic`
+    - `C`: `Instead of books or lectures, I learn fastest by doing it hands-on (Practical trial)`
+    - `OTHER`: `Other: (What is your personal learning style?)`
+- **Q06** (`mcq_with_other` — `A`, `B`, `C`, `D`, `E`):
+  - *Roman Urdu:* `Farz karein ek shehar mein kisi waba ya baray maslay ki wajah se log pareshan hain—aapka qudrati dimagh sab se pehle kis taraf jayega?`
+    - `A`: `Is maslay ki asal wajah (root cause) aur ilaj ya hal dhoondne ki taraf`
+    - `B`: `Logon ki awaaz ban'ne, unka haq dilwane ya unhein mutahid karne ki taraf`
+    - `C`: `Ek aisa nizam (system) ya karobari hal banane ki taraf jis se logon ko sahulat mile`
+    - `D`: `Logon ke jazbaat aur kahani ko likh kar ya suna kar unhein hosla dene ki taraf`
+    - `E`: `Other: (Aapka pehla rad-e-amal kya hoga?)`
+  - *English:* `Imagine people in a city are distressed due to an outbreak or major crisis—where does your natural mind go first?`
+    - `A`: `Toward finding the root cause of the problem and discovering a cure or technical solution`
+    - `B`: `Toward becoming the voice of the people, fighting for their rights, or uniting them`
+    - `C`: `Toward building an organized system or business solution that brings convenience to people`
+    - `D`: `Toward writing or sharing people's stories and emotions to give them hope and strength`
+    - `E`: `Other: (What would your first reaction be?)`
+- **Q07** (`mcq_with_other` — `A`, `B`, `C`, `OTHER`):
+  - *Roman Urdu:* `Kaam karne ke tareeqay mein aapki rooh kis cheez se ghabrati hai aur kis se khilti hai?`
+    - `A`: `Mujhe wazeh usool, fixed routine aur step-by-step system mein kaam karna sukoon deta hai`
+    - `B`: `Mujhe azaadi chahiye—jahan naye tajurbay aur apni marzi ke tareeqay aazmane ka mauqa ho`
+    - `C`: `Mujhe logon ke darmiyan reh kar baat-cheet aur mashwaray se kaam karna energy deta hai`
+    - `OTHER`: `Other: (Apni pasand yahan likhein)`
+  - *English:* `In how you work, what suffocates your spirit versus what makes it thrive?`
+    - `A`: `Clear rules, a fixed routine, and a step-by-step system give me peace of mind`
+    - `B`: `I need freedom—where there is room for new experiments and trying my own methods`
+    - `C`: `Being around people, communicating, and collaborating gives me energy`
+    - `OTHER`: `Other: (Write your preference here)`
+- **Q08** (`voice_text`):
+  - *Roman Urdu:* `Apni zindagi ka koi ek aisa waqia batayein jab aapne baghair kisi ki madad ke khud se koi hunar seekha ho ya kisi mushkil maslay ka hal nikala ho—aapne woh kaise kiya tha?`
+  - *English:* `Share one incident from your life when you taught yourself a skill or solved a tough problem without anyone's help—how did you pull it off?`
+
+#### **Submit 03 (`Q09`–`Q12`)**
+- **Title (Roman Urdu):** `Fitri Rujhan Aur Rooh Ki Gehrai`
+- **Title (English):** `Natural Inclination & Depth of Spirit`
+- **Q09** (`mcq_with_other` — `A`, `B`, `C`, `D`, `E`):
+  - *Roman Urdu:* `Agar aapko kisi mushkil baat ko samjhana ho ya logon ke dilon par asar dalna ho, to kaunsa zariya aapke liye sab se qudrati hai?`
+    - `A`: `Tehreer, shayari ya kahani likh kar (Writer / Content Creator)`
+    - `B`: `Zubani dalail, taqreer ya aamne-saamne guftagu se (Lawyer / Sales / Speaker)`
+    - `C`: `Awaaz, music, design ya kisi visual art ke zariye (Singer / Designer / Artist)`
+    - `D`: `Data, numbers, technology ya logical model dikha kar (IT / Engineer / Analyst)`
+    - `E`: `Other: (Apna qudrati andaaz khud likhein)`
+  - *English:* `If you need to explain a complex idea or move people's hearts, which medium feels most natural to you?`
+    - `A`: `Through writing, poetry, or storytelling (Writer / Content Creator)`
+    - `B`: `Through spoken arguments, speeches, or face-to-face conversation (Lawyer / Sales / Speaker)`
+    - `C`: `Through voice, music, design, or visual art (Singer / Designer / Artist)`
+    - `D`: `By showing data, numbers, technology, or a logical model (IT / Engineer / Analyst)`
+    - `E`: `Other: (Write your natural style here)`
+- **Q10** (`mcq_with_other` — `A`, `B`, `C`, `OTHER`):
+  - *Roman Urdu:* `Kis mahaul mein kaam karte hue aapko lagta hai ke aap apni asal salahiyat istemal kar rahe hain?`
+    - `A`: `Jahan insanon ki madad, ilaaj, tarbiyat ya unke masail hal karne ka kaam ho (Doctor / Psychologist / Teacher)`
+    - `B`: `Jahan software, machines, coding ya kisi technical cheez ko banana aur theek karna ho (Tech / Engineering)`
+    - `C`: `Jahan naye ideas, karobar ya team ko lead karne ka challenge ho (Entrepreneur / Manager)`
+    - `OTHER`: `Other: (Apni pasandida jagah khud likhein)`
+  - *English:* `In what kind of environment do you feel you are truly using your real potential?`
+    - `A`: `Where the work involves helping, healing, mentoring, or solving people's personal problems (Doctor / Psychologist / Teacher)`
+    - `B`: `Where the work involves building or fixing software, machines, coding, or technical systems (Tech / Engineering)`
+    - `C`: `Where there is the challenge of launching new ideas, businesses, or leading a team (Entrepreneur / Manager)`
+    - `OTHER`: `Other: (Describe your ideal environment here)`
+- **Q11** (`visual_choice_with_other` — `A`, `B`, `C`, `OTHER`):
+  - *Roman Urdu:* `Farz karein aapke paas mukammal azaadi aur wasail hain—in 3 tasveeron/kirdaron mein se aapki rooh kis mein sab se zyada khush rahegi?`
+    - `A`: `The Healer & Researcher: Jo khamoshi se kisi baray maslay ya bimari ka hal dhoondta hai`
+    - `B`: `The Creator & Performer: Jo apne fun, awaaz ya alfaaz se duniya ko mutasir karta hai`
+    - `C`: `The Builder & Commander: Jo ek naya karobar, nizam ya team khari kar ke aagay barhta hai`
+    - `OTHER`: `Other: (Apna kirdar khud bayan karein)`
+  - *English:* `Imagine you have complete freedom and resources—which of these 3 archetypes would make your soul happiest?`
+    - `A`: `The Healer & Researcher: Quietly discovering the cure or solution to a major problem or illness`
+    - `B`: `The Creator & Performer: Inspiring the world through art, voice, design, or powerful words`
+    - `C`: `The Builder & Commander: Building a new business, system, or team and leading from the front`
+    - `OTHER`: `Other: (Describe your own archetype here)`
+- **Q12** (`voice_text`):
+  - *Roman Urdu:* `Aisa kaunsa kaam hai jo agar aap se rozana baghair paison ke bhi karwaya jaye, to aap thakawat ke bajaye andar se khushi aur taazgi mehsoos karenge—aur kyun?`
+  - *English:* `What is one activity that, even if you did it daily without getting paid, would leave you feeling energized and joyful rather than tired—and why?`
+
+#### **Submit 04 (`Q13`–`Q16`)**
+- **Title (Roman Urdu):** `Shakhsiyat, Discipline Aur Dabao Ka Rad-e-Amal`
+- **Title (English):** `Personality, Discipline & Pressure Response`
+- **Q13** (`mcq_with_other` — `A`, `B`, `C`, `OTHER`):
+  - *Roman Urdu:* `Jab aap koi naya kaam ya course shuru karte hain, to 2 haftay baad aapki asal aadat kya hoti hai?`
+    - `A`: `Main apna banaya hua schedule har haal mein poora karta/karti hoon, chahe mood ho ya na ho`
+    - `B`: `Shuru mein josh hota hai, lekin agar foran result ya naya excitement na mile to dil uchat ho jata hai`
+    - `C`: `Jab tak koi deadline ya kisi ki nigrani (accountability) na ho, kaam talta rehta hai`
+    - `OTHER`: `Other: (Apni asli aadat yahan likhein)`
+  - *English:* `When you start a new project or course, what is your real habit after two weeks?`
+    - `A`: `I stick to my schedule no matter what, whether I feel in the mood or not`
+    - `B`: `I start with high excitement, but if immediate results or novelty fade, I lose interest`
+    - `C`: `Unless there is a strict deadline or external accountability, I tend to procrastinate`
+    - `OTHER`: `Other: (Write your honest habit here)`
+- **Q14** (`mcq_with_other` — `A`, `B`, `C`, `OTHER`):
+  - *Roman Urdu:* `Farz karein kisi ahem kaam ya imtihan mein achanak sab kuch plan ke khilaf ho jaye—aapka pehla rad-e-amal kya hota hai?`
+    - `A`: `Thanday dimagh se ghalti pakarta/pakarti hoon aur naya plan bana kar foran action leta/leti hoon`
+    - `B`: `Pehle thora stress hota hai, lekin kisi qareebi shakhs se mashwara kar ke sambhal jata/jati hoon`
+    - `C`: `Dil toot sa jata hai aur main kuch arsay ke liye us kaam se peechay hat jata/jati hoon`
+    - `OTHER`: `Other: (Aap is halat mein kya karte hain?)`
+  - *English:* `Suppose in an important project or exam, everything suddenly goes against plan—what is your immediate reaction?`
+    - `A`: `I spot the mistake calmly, create a new plan, and take immediate action`
+    - `B`: `I feel stressed at first, but after consulting someone close, I regain balance`
+    - `C`: `I feel disheartened and step back from that work for a while`
+    - `OTHER`: `Other: (What do you do in this situation?)`
+- **Q15** (`mcq_with_other` — `A`, `B`, `C`, `OTHER`):
+  - *Roman Urdu:* `Agar koi client ya shakhs aapke kaam par sakht tanqeed kare ya aapki baat rad kar de, to aap kya karte hain?`
+    - `A`: `Main uski wajah samajh kar apni baat ko behtar tareeqay se dobara pesh karta/karti hoon`
+    - `B`: `Main us tanqeed ko seekhne ka mauqa samajh kar apne kaam ki quality mazeed behtar banata/banati hoon`
+    - `C`: `Mujhe is se gehri takleef hoti hai aur main behes ke bajaye khamosh ho jata/jati hoon`
+    - `OTHER`: `Other: (Apna rad-e-amal likhein)`
+  - *English:* `If a client or person harshly criticizes your work or rejects your idea, how do you respond?`
+    - `A`: `I understand their objection and re-present my point in a stronger, smarter way`
+    - `B`: `I treat the criticism as feedback to upgrade the quality of my work`
+    - `C`: `It hurts deeply, and instead of arguing, I go quiet and withdraw`
+    - `OTHER`: `Other: (Write your reaction here)`
+- **Q16** (`voice_text`):
+  - *Roman Urdu:* `Apni zindagi ka koi aisa waqt batayein jab aap par sakht zehni ya maali dabao tha, phir bhi aapne haar nahi maani—us waqt kis cheez ne aapko khara rakha tha?`
+  - *English:* `Share a time in your life when you were under intense mental or financial pressure yet refused to give up—what kept you standing?`
+
+#### **Submit 05 (`Q17`–`Q20`)**
+- **Title (Roman Urdu):** `Amli Maharat Aur Masla Hal Karne Ki Salahiyat`
+- **Title (English):** `Practical Skill & Problem-Solving Ability`
+- **Q17** (`mcq_with_other` — `A`, `B`, `C`, `OTHER`):
+  - *Roman Urdu:* `Farz karein aapko ek aisa naya task ya project diya gaya hai jo aapne pehle kabhi nahi kiya—aapka pehla qadam kya hoga?`
+    - `A`: `Internet, books ya research ke zariye uski mukammal maloomat jama kar ke step-by-step plan banaunga/banaungi`
+    - `B`: `Kisi tajurbakar ustad, mentor ya dost se mashwara le kar unke tajarbay se seekhunga/seekhungi`
+    - `C`: `Foran practical shuru kar dunga/dungi aur ghaltiyan kar ke khud hi raasta nikal lunga/lungi`
+    - `OTHER`: `Other: (Apna tareeqa khud likhein)`
+  - *English:* `Imagine you are given a brand-new task or project you have never done before—what is your very first step?`
+    - `A`: `Gather complete research via internet or books and build a step-by-step plan first`
+    - `B`: `Consult an experienced teacher, mentor, or friend to learn from their experience`
+    - `C`: `Jump straight into hands-on trial, make mistakes, and figure it out practically`
+    - `OTHER`: `Other: (Write your own approach here)`
+- **Q18** (`mcq_with_other` — `A`, `B`, `C`, `OTHER`):
+  - *Roman Urdu:* `Agar koi client ya shakhs naraz ho kar kahe ke "Mujhe aapke kaam ya mashwaray se woh nateeja nahi mila jo chahiye tha"—to aapka pehla rad-e-amal kya hoga?`
+    - `A`: `Thanday dimagh se uski poori baat sununga/sunungi taake maslay ki asal jarr (root cause) samajh sakoon (Counselor / Doctor / Support)`
+    - `B`: `Logic aur saboot ke saath wazahat dunga/dungi ke mera tareeqa usoolan kyun durust tha (Lawyer / Analyst / Manager)`
+    - `C`: `Foran ek naya aur behtar hal (alternative) pesh kar ke uska aetamad jeetne ki koshish karunga/karungi (Sales / Entrepreneur / Creator)`
+    - `OTHER`: `Other: (Aap is halat mein kya karenge?)`
+  - *English:* `If an upset client says, "Your work or advice did not give me the result I wanted"—what is your first reaction?`
+    - `A`: `Listen calmly to their full concern to uncover the root cause of the issue (Counselor / Doctor / Support)`
+    - `B`: `Explain with clear logic and evidence why my method was principled and sound (Lawyer / Analyst / Manager)`
+    - `C`: `Immediately propose a fresh, better alternative to win back their trust (Sales / Entrepreneur / Creator)`
+    - `OTHER`: `Other: (What would you do in this situation?)`
+- **Q19** (`visual_choice_with_other` — `A`, `B`, `C`, `OTHER`):
+  - *Roman Urdu:* `In 3 amli maharaton (skills) mein se woh kaunsa kaam hai jo aap baqi logon ke muqablay mein zyada aasani se kar sakte hain?`
+    - `A`: `Alfazon aur Awaaz ka Asar: Likhnay, bolnay, samjhanay ya logon ko qail karne ka hunar`
+    - `B`: `Logic aur Tech ka Dimagh: Computer, data, design ya kisi technical system ko samajhne aur chalane ka hunar`
+    - `C`: `Intizam aur Karobari Soch: Logon ko jorne, cheezon ko manage karne ya koi cheez bechne ka hunar`
+    - `OTHER`: `Other: (Apni sab se bari amli taqat likhein)`
+  - *English:* `Among these 3 practical abilities, which one comes much more naturally to you than to most people?`
+    - `A`: `Power of Words & Voice: Writing, speaking, explaining, or persuading people`
+    - `B`: `Logic & Tech Mind: Understanding and operating computers, data, design, or technical systems`
+    - `C`: `Management & Business Sense: Connecting people, organizing operations, or selling products/ideas`
+    - `OTHER`: `Other: (Write your strongest practical skill here)`
+- **Q20** (`voice_text`):
+  - *Roman Urdu:* `Apni zindagi mein ab tak aapne kaunsa amli (practical) kaam khud kiya hai—chahe woh kisi event ko manage karna ho, koi cheez bechna, kisi ko parhana, ya koi hunar aazmana—aur us tajarbay se aapne apne bare mein kya seekha?`
+  - *English:* `What practical, real-world task have you accomplished on your own so far—whether managing an event, selling something, teaching someone, or testing a skill—and what did it teach you about yourself?`
+
+#### **Submit 06 (`Q21`–`Q24`)**
+- **Title (Roman Urdu):** `Maali Haqeeqat, Wasail Aur Kamane Ki Timeline`
+- **Title (English):** `Financial Reality, Resources & Earning Timeline`
+- **Q21** (`mcq_with_other` — `A`, `B`, `C`, `OTHER`):
+  - *Roman Urdu:* `Aapki maujooda maali soorat-e-haal aur kamai shuru karne ki zaroorat kis darjay par hai?`
+    - `A`: `Mujhe agle 1 se 3 maah ke andar foran kamai shuru karni hai taake ghar ya apne ikhrajat utha sakoon`
+    - `B`: `Mere paas 6 se 12 maah ka waqt hai—main ek mazboot aur high-income hunar seekhne par waqt laga sakta/sakti hoon`
+    - `C`: `Mujhe fori paison ka dabao nahi, main long-term apna karobar ya bara career build karna chahta/chahti hoon`
+    - `OTHER`: `Other: (Apni maali haqeeqat yahan likhein)`
+  - *English:* `What is your current financial situation and urgency to start earning?`
+    - `A`: `I must start earning immediately within 1 to 3 months to support myself or my household`
+    - `B`: `I have a 6 to 12 month window—I can invest time in mastering a strong, high-income skill`
+    - `C`: `I have no immediate financial pressure; I want to build a long-term business or major career`
+    - `OTHER`: `Other: (Describe your financial reality here)`
+- **Q22** (`mcq_with_other` — `A`, `B`, `C`, `OTHER`):
+  - *Roman Urdu:* `Agar aapko aaj 3 lakh rupay aur 6 maah ka waqt milay, to aapka qudrati dimagh kis faislay par mutmain hoga?`
+    - `A`: `Ek mustahkam aur mehfooz mulazmat (job) ke liye zaroori qualification ya professional course mukammal karna`
+    - `B`: `Koi high-demand digital ya technical skill seekh kar ghar baithay freelancing ya remote work shuru karna`
+    - `C`: `Koi chhota karobar, e-commerce ya apna brand shuru kar ke risk lena`
+    - `OTHER`: `Other: (Aap is sarmaye ka kya karenge?)`
+  - *English:* `If you were given PKR 300,000 and 6 months today, which decision would give your mind the deepest satisfaction?`
+    - `A`: `Completing a qualification or professional course for a stable, secure job`
+    - `B`: `Learning a high-demand digital or technical skill to start freelancing or remote work from home`
+    - `C`: `Taking a calculated risk to launch a small business, e-commerce store, or personal brand`
+    - `OTHER`: `Other: (What would you do with this capital?)`
+- **Q23** (`mcq_with_other` — `A`, `B`, `C`, `OTHER`):
+  - *Roman Urdu:* `Apni maujooda masroofiyat ke saath aap rozana kitna waqt poori tawajjo (focus) ke saath naye hunar ya career ki tayyari ko de sakte hain?`
+    - `A`: `Rozana 1 se 2 ghantay`
+    - `B`: `Rozana 3 se 5 ghantay`
+    - `C`: `Rozana 6 ghantay ya is se zyada`
+    - `OTHER`: `Other: (Apna waqt khud likhein)`
+  - *English:* `Alongside your current routine, how many focused hours per day can you dedicate to learning a new skill or building your career?`
+    - `A`: `1 to 2 hours daily`
+    - `B`: `3 to 5 hours daily`
+    - `C`: `6 hours or more daily`
+    - `OTHER`: `Other: (Write your daily availability here)`
+- **Q24** (`mcq_with_other` — `A`, `B`, `C`, `OTHER`):
+  - *Roman Urdu:* `Aapke paas is waqt seekhne aur kaam karne ke liye kaunse wasail (resources) maujood hain?`
+    - `A`: `Laptop/PC aur acha internet maujood hai—main online/remote ya tech field mein kaam kar sakta/sakti hoon`
+    - `B`: `Sirf mobile phone maujood hai, lekin main field work, local business ya mobile-based skills se shuruat kar sakta/sakti hoon`
+    - `C`: `Mere paas abhi digital wasail mehdood hain, mujhe aisa raasta chahiye jo kam wasail mein ground par shuru ho sake`
+    - `OTHER`: `Other: (Apne wasail aur mahaul ki tafseel likhein)`
+  - *English:* `What tools and resources do you currently have to learn and work?`
+    - `A`: `I have a Laptop/PC and good internet—I can work in online, remote, or tech fields`
+    - `B`: `I only have a mobile phone, so I need mobile-based skills, field work, or local business paths`
+    - `C`: `My digital resources are currently limited; I need a low-resource path that can start on the ground`
+    - `OTHER`: `Other: (Describe your resources and environment here)`
+
+#### **Submit 07 (`Q25`–`Q27`)**
+- **Title (Roman Urdu):** `Poshida Rukawatein Aur Hatmi Azm`
+- **Title (English):** `Hidden Blocks & Final Commitment`
+- **Q25** (`mcq_with_other` — `A`, `B`, `C`, `OTHER`):
+  - *Roman Urdu:* `Jab aap apne mustaqbil ke baray khwab dekhte hain, to aapke andar ki kaunsi awaaz aksar aapke qadam rok leti hai?`
+    - `A`: `"Mujh mein shayad itni qabliyat nahi ya main doosron se peechay reh gaya/gayi hoon"`
+    - `B`: `"Agar nakam ho gaya/gayi to ghar walay aur log kya kahenge?"`
+    - `C`: `"Mujhe samajh hi nahi aata ke shuruat kahan se karoon, raastay bohat zyada hain"`
+    - `OTHER`: `Other: (Apni sab se bari andaruni rukawat khud likhein)`
+  - *English:* `When you think about big dreams for your future, which inner voice most often stops you from taking action?`
+    - `A`: `"Maybe I don't have enough ability, or I've already fallen behind others"`
+    - `B`: `"What will my family and society say if I fail?"`
+    - `C`: `"I don't even know where to start—there are too many confusing paths"`
+    - `OTHER`: `Other: (Write your biggest inner block here)`
+- **Q26** (`mcq_with_other` — `A`, `B`, `C`, `OTHER`):
+  - *Roman Urdu:* `Apne mustaqbil ke career mein woh kaunsi ek cheez hai jis par aap kabhi samjhota (compromise) nahi kar sakte?`
+    - `A`: `Halal aur izat-dar kamai, chahe shuru mein kam ho`
+    - `B`: `Apni azaadi aur waqt ka ikhtiyar (kisi ki sakht pabandi na ho)`
+    - `C`: `Tez taraqqi aur behtareen maali munafa (high income growth)`
+    - `OTHER`: `Other: (Apna usool yahan likhein)`
+  - *English:* `In your future career, what is the one non-negotiable principle you will never compromise on?`
+    - `A`: `Halal and dignified income, even if it starts small`
+    - `B`: `Personal freedom and control over my time (no rigid micromanagement)`
+    - `C`: `Rapid growth and strong financial profit (high income potential)`
+    - `OTHER`: `Other: (Write your non-negotiable principle here)`
+- **Q27** (`voice_text`):
+  - *Roman Urdu:* `Aakhri aur sab se ahem sawal: Apni zindagi, sehat, ghar ke halaat ya maazi ki koi ek aisi haqeeqat batayein jo hum abhi tak nahi jaan sakay aur jo aapke career ke faislay par asar dal sakti hai—taake hum aapke liye bilkul haqeeqat par mabni report banayein?`
+  - *English:* `Final and most important question: Share one real truth about your life, health, family situation, or past that we haven't uncovered yet and that could impact your career decision—so we can build a truly realistic roadmap for you.`
+
+---
+
+### REQUIREMENT 2: Update the Right-Side Student Dossier Sidebar (`LiveDossierSidebar.tsx`)
+- When `counselor_mode === 'career'`, replace the old 10-Submit progress list with **exactly 7 Submits** (`Submit 01` through `Submit 07`) showing:
+  - Submit number (`01` to `07`),
+  - The exact Submit Title in **Roman Urdu** (when Roman Urdu is selected) or **English** (when English is selected),
+  - Question range (`Q01–Q04`, `Q05–Q08`, `Q09–Q12`, `Q13–Q16`, `Q17–Q20`, `Q21–Q24`, `Q25–Q27`),
+  - Live completion status (`Completed` / `In Progress` / `Upcoming`) and captured trait summary as the student completes each Submit.
+- Keep `counselor_mode === 'idea'` sidebar behavior 100% unchanged.
+
+---
+
+### REQUIREMENT 3: Capture Structured `Q01`–`Q27` Telemetry + `"Other"` Custom Input + Response Latency
+- When an MCQ or Visual Choice option (`E` or `OTHER`) is clicked, display a clean inline text box so the student can type and submit their custom `"Other"` answer.
+- Track per-question thinking latency (`responseTimeSeconds`, measured from when the question appears until the student submits their answer).
+- Save a structured `career_answers_27` map (`Record<'Q01'..'Q27', { questionId, selectedOption?, textResponse?, responseTimeSeconds }>`) inside the Career session payload so our Custom Career Agent can consume it directly in the next step.
+
+Verify zero TypeScript or build errors.

@@ -1,0 +1,27 @@
+{
+  "id": "/",
+  "name": "Smart Vision AI - Career & Business Lab",
+  "short_name": "Smart Vision AI",
+  "description": "AI Career Counselor & Business Idea Validation Vault by Smart Learning Institute",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#090D16",
+  "theme_color": "#090D16",
+  "categories": ["education", "business", "productivity"],
+  "icons": [
+    {
+      "src": "/smart-vision-logo.png",
+      "sizes": "2102x2048 512x512 192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/smart-vision-logo.png",
+      "sizes": "2102x2048 512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

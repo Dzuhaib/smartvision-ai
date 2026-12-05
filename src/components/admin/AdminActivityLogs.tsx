@@ -1,0 +1,274 @@
+import React, { useMemo, useState } from 'react';
+import { Download, Trash2 } from 'lucide-react';
+import {
+  AdminStudentRecord,
+  TelemetryActivityLog,
+  TelemetryEventType,
+} from '../../types/telemetry';
+import { downloadCsvFile } from '../../services/telemetryStore';
+
+interface AdminActivityLogsProps {
+  logs: TelemetryActivityLog[];
+  students: AdminStudentRecord[];
+  globalSearch: string;
+  onClearLogs: () => void;
+  onInspectStudent: (student: AdminStudentRecord) => void;
+}
+
+type LogFilterCategory =
+  | 'all'
+  | 'chat'
+  | 'viral'
+  | 'payments'
+  | 'voice'
+  | 'roadmap'
+  | 'courses'
+  | 'meetings';
+
+const EVENT_COLORS: Record<TelemetryEventType, string> = {
+  SESSION_STARTED: 'text-[#94A3B8]',
+  PAGE_VISITED: 'text-[#94A3B8]',
+  ACCOUNT_SIGNED_UP: 'text-[#6EE7B7]',
+  ACCOUNT_LOGGED_IN: 'text-[#6EE7B7]',
+  REVIEW_SUBMITTED: 'text-[#C4B5FD]',
+  MODE_SELECTED: 'text-[#C4B5FD]',
+  LANGUAGE_TOGGLED: 'text-[#C4B5FD]',
+  CHAT_STARTED: 'text-[#6EE7B7]',
+  QUESTION_ANSWERED: 'text-[#E2E8F0]',
+  VOICE_MIC_USED: 'text-[#C4B5FD]',
+  PAYWALL_REACHED: 'text-[#FEF08A]',
+  PAYMENT_METHOD_SELECTED: 'text-[#F59E0B]',
+  PAYMENT_SUBMITTED: 'text-[#FEF08A]',
+  PAYMENT_VERIFIED: 'text-[#10B981]',
+  PAYMENT_REJECTED: 'text-rose-400',
+  ROADMAP_GENERATED: 'text-[#10B981]',
+  RESEARCH_STARTED: 'text-[#FEF08A]',
+  VAULT_OPENED: 'text-[#6EE7B7]',
+  PDF_DOWNLOADED: 'text-[#6EE7B7]',
+  IDEA_SUBMITTED: 'text-[#6EE7B7]',
+  ROADMAP_TASK_CHECKED: 'text-[#10B981]',
+  VOUCHER_COPIED: 'text-[#FEF08A]',
+  COURSE_FUNNEL_CLICKED: 'text-[#F59E0B]',
+  REPORT_EXPORTED: 'text-[#6EE7B7]',
+  MEETING_BOOKED: 'text-[#C4B5FD]',
+  POLL_CREATED: 'text-[#C4B5FD]',
+  DNA_CARD_SHARED: 'text-[#FEF08A]',
+  DAILY_CHECKIN_COMPLETED: 'text-[#10B981]',
+  REFERRAL_LINK_COPIED: 'text-[#10B981]',
+  ACTION_KIT_COPIED: 'text-[#F59E0B]',
+};
+
+export const AdminActivityLogs: React.FC<AdminActivityLogsProps> = ({
+  logs,
+  students,
+  globalSearch,
+  onClearLogs,
+  onInspectStudent,
+}) => {
+  const [category, setCategory] = useState<LogFilterCategory>('all');
+
+  const filteredLogs = useMemo(() => {
+    const q = globalSearch.trim().toLowerCase();
+    return logs.filter((log) => {
+      if (q) {
+        const hay = `${log.studentName} ${log.sessionId} ${log.description} ${log.eventType}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+
+      if (category === 'chat') {
+        return [
+          'CHAT_STARTED',
+          'MODE_SELECTED',
+          'QUESTION_ANSWERED',
+          'LANGUAGE_TOGGLED',
+          'IDEA_SUBMITTED',
+        ].includes(log.eventType);
+      }
+      if (category === 'viral') {
+        return [
+          'IDEA_SUBMITTED',
+          'POLL_CREATED',
+          'DNA_CARD_SHARED',
+          'DAILY_CHECKIN_COMPLETED',
+          'REFERRAL_LINK_COPIED',
+          'ACTION_KIT_COPIED',
+        ].includes(log.eventType);
+      }
+      if (category === 'payments') {
+        return [
+          'PAYWALL_REACHED',
+          'PAYMENT_METHOD_SELECTED',
+          'PAYMENT_SUBMITTED',
+          'PAYMENT_VERIFIED',
+          'PAYMENT_REJECTED',
+        ].includes(log.eventType);
+      }
+      if (category === 'voice') {
+        return log.eventType === 'VOICE_MIC_USED';
+      }
+      if (category === 'roadmap') {
+        return [
+          'ROADMAP_GENERATED',
+          'ROADMAP_TASK_CHECKED',
+          'REPORT_EXPORTED',
+        ].includes(log.eventType);
+      }
+      if (category === 'courses') {
+        return ['COURSE_FUNNEL_CLICKED', 'VOUCHER_COPIED'].includes(
+          log.eventType
+        );
+      }
+      if (category === 'meetings') {
+        return log.eventType === 'MEETING_BOOKED';
+      }
+      return true;
+    });
+  }, [logs, category, globalSearch]);
+
+  const filterButtons: { id: LogFilterCategory; label: string }[] = [
+    { id: 'all', label: 'All Events' },
+    { id: 'viral', label: 'Ideas & Viral Growth' },
+    { id: 'chat', label: 'Chat & Q&A' },
+    { id: 'payments', label: 'Payments & Paywall' },
+    { id: 'voice', label: 'Voice Mic' },
+    { id: 'roadmap', label: 'Roadmap & PDF' },
+    { id: 'courses', label: 'Smart Learning Courses' },
+    { id: 'meetings', label: 'Physical Meetings' },
+  ];
+
+  const handleExportLogsCsv = () => {
+    const rows = [
+      ['Timestamp', 'Session ID', 'Student Name', 'Event Type', 'Description', 'Device/Platform'],
+      ...filteredLogs.map((l) => [
+        l.timestamp,
+        l.sessionId,
+        l.studentName,
+        l.eventType,
+        l.description,
+        l.devicePlatform,
+      ]),
+    ];
+    downloadCsvFile(`smart-vision-activity-logs-${Date.now()}.csv`, rows);
+  };
+
+  return (
+    <div className="space-y-5">
+      <div className="sv-surface-card beam-gold-black beam-slow flex flex-col justify-between gap-4 rounded-2xl p-5 sm:flex-row sm:items-center">
+        <div className="relative z-10 flex flex-wrap items-center gap-2">
+          {filterButtons.map((btn) => (
+            <button
+              key={btn.id}
+              type="button"
+              onClick={() => setCategory(btn.id)}
+              className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
+                category === btn.id
+                  ? 'amber-cta no-border-anim'
+                  : 'border border-white/[0.08] bg-[#050508] text-[#94A3B8] hover:text-white'
+              }`}
+            >
+              <span>{btn.label}</span>
+            </button>
+          ))}
+        </div>
+
+        <div className="relative z-10 flex items-center gap-2.5 shrink-0">
+          <button
+            type="button"
+            onClick={handleExportLogsCsv}
+            className="btn-prestige no-border-anim inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold text-[#FEF08A]"
+          >
+            <Download className="h-3.5 w-3.5 text-[#F59E0B]" />
+            <span>Export Logs CSV</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onClearLogs}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-rose-500/35 bg-rose-500/10 px-3.5 py-2 text-xs font-semibold text-rose-300 hover:bg-rose-500/20"
+          >
+            <Trash2 className="h-3.5 w-3.5" />
+            <span>Clear Logs</span>
+          </button>
+        </div>
+      </div>
+
+      <div className="sv-surface-card overflow-hidden rounded-2xl">
+        <div className="flex items-center justify-between border-b border-white/[0.08] px-5 py-4">
+          <h2 className="font-display text-base font-bold text-white">
+            Live A-to-Z Website Activity Stream
+          </h2>
+          <span className="font-mono text-xs text-[#FEF08A]">
+            {filteredLogs.length} events
+          </span>
+        </div>
+
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[860px] text-left text-xs">
+            <thead className="border-b border-white/[0.08] bg-[#050508]/80 text-[#94A3B8]">
+              <tr>
+                <th className="px-4 py-3 font-semibold">Timestamp</th>
+                <th className="px-4 py-3 font-semibold">Session / Student</th>
+                <th className="px-4 py-3 font-semibold">Event Badge</th>
+                <th className="px-4 py-3 font-semibold">Detailed Action Description</th>
+                <th className="px-4 py-3 font-semibold">Device / Platform</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-white/[0.06]">
+              {filteredLogs.length === 0 ? (
+                <tr>
+                  <td colSpan={5} className="px-4 py-10 text-center text-sm text-[#94A3B8]">
+                    No telemetry events logged for this filter yet.
+                  </td>
+                </tr>
+              ) : (
+                filteredLogs.map((log) => {
+                  const matchedStudent = students.find(
+                    (s) => s.sessionId === log.sessionId
+                  );
+                  return (
+                    <tr key={log.id} className="hover:bg-white/[0.02]">
+                      <td className="px-4 py-3 font-mono text-[11px] text-[#94A3B8] whitespace-nowrap">
+                        {new Date(log.timestamp).toLocaleString([], {
+                          month: 'short',
+                          day: 'numeric',
+                          hour: '2-digit',
+                          minute: '2-digit',
+                          second: '2-digit',
+                        })}
+                      </td>
+                      <td className="px-4 py-3 whitespace-nowrap">
+                        <button
+                          type="button"
+                          onClick={() => matchedStudent && onInspectStudent(matchedStudent)}
+                          className="text-left font-semibold text-white hover:text-[#FEF08A]"
+                        >
+                          {log.studentName}
+                        </button>
+                        <p className="font-mono text-[10px] text-[#94A3B8]">
+                          {log.sessionId}
+                        </p>
+                      </td>
+                      <td className="px-4 py-3 whitespace-nowrap">
+                        <span
+                          className={`font-mono text-[11px] font-bold ${
+                            EVENT_COLORS[log.eventType] || 'text-white'
+                          }`}
+                        >
+                          {log.eventType}
+                        </span>
+                      </td>
+                      <td className="px-4 py-3 text-[#E2E8F0]">{log.description}</td>
+                      <td className="px-4 py-3 font-mono text-[11px] text-[#94A3B8] whitespace-nowrap">
+                        {log.devicePlatform}
+                      </td>
+                    </tr>
+                  );
+                })
+              )}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  );
+};

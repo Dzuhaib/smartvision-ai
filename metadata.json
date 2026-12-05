@@ -1,0 +1,10 @@
+{
+  "name": "Smart Vision AI Career Counselor",
+  "description": "Pakistan's luxury AI Career & Skill Discovery SaaS platform guiding youth from Matric, Inter, and University into Smart Learning's A-to-Z Course Ecosystem with a personalized 6-month earning roadmap.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

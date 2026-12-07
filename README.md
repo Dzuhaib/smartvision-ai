@@ -16,6 +16,25 @@ and **Supabase** (Postgres + Edge Functions) for data and admin actions.
 > development was a temporary testing project. **You must connect your own Supabase project**
 > by following the steps below before deploying. Never reuse or commit the original testing keys.
 
+### Important changes from the testing setup (please read)
+
+The previous testing credentials were **removed from the code** so this project can be deployed
+safely. Nothing will silently fall back to the old test project:
+
+- **Admin passcode** — the hardcoded test passcode was removed from `server.ts`. The admin panel
+  will now return **503 “not configured”** until you set `ADMIN_PASSCODE` in `.env` **and** the same
+  value as the `admin-actions` Edge Function secret (`supabase secrets set ADMIN_PASSCODE=...`).
+- **Supabase URL** — the hardcoded old testing URL fallback was removed from `server.ts` and
+  `src/services/adminActionsClient.ts`. You **must** set `VITE_SUPABASE_URL` and
+  `VITE_SUPABASE_ANON_KEY` in `.env`; the app no longer points at any old project.
+- **AI provider keys** — no model API keys (OpenAI/Gemini/Groq/OpenRouter) are hardcoded. Add at
+  least one server-side key in `.env` to enable AI features.
+- **Database** — you must run `supabase/setup_new_project.sql` + the migrations on **your own**
+  project; the old testing database is not used.
+
+> In short: **create your own Supabase project, set your own admin passcode and keys, and run the
+> SQL files.** The app will not work against the old testing project.
+
 ---
 
 ## TL;DR — developer quick start

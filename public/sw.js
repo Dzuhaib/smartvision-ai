@@ -1,4 +1,4 @@
-const CACHE_NAME = 'smart-vision-pwa-v4';
+const CACHE_NAME = 'smart-vision-pwa-v7';
 const PRECACHE_ASSETS = [
   '/manifest.webmanifest',
   '/smart-vision-logo.png',

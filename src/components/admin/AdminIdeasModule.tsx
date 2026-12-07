@@ -174,7 +174,7 @@ export const AdminIdeasModule: React.FC<AdminIdeasModuleProps> = ({
           <div className="relative z-10">
             <div className="flex items-center justify-between">
               <span className="text-xs text-[#94A3B8]">Total Founders & Ideas</span>
-              <Lightbulb className="h-4.5 w-4.5 text-[#C4B5FD]" />
+              <Lightbulb className="h-4.5 w-4.5 text-[#A5B4FC]" />
             </div>
             <p className="mt-2 font-mono text-2xl font-extrabold text-white">
               {ideaStudents.length}
@@ -189,9 +189,9 @@ export const AdminIdeasModule: React.FC<AdminIdeasModuleProps> = ({
           <div className="relative z-10">
             <div className="flex items-center justify-between">
               <span className="text-xs text-[#94A3B8]">Paid (PKR 99) Founders</span>
-              <CheckCircle2 className="h-4.5 w-4.5 text-[#10B981]" />
+              <CheckCircle2 className="h-4.5 w-4.5 text-[#818CF8]" />
             </div>
-            <p className="mt-2 font-mono text-2xl font-extrabold text-[#6EE7B7]">
+            <p className="mt-2 font-mono text-2xl font-extrabold text-[#A5B4FC]">
               {paidIdeasCount}
             </p>
             <p className="mt-1 text-xs text-[#94A3B8]">Verified venture audits</p>
@@ -202,9 +202,9 @@ export const AdminIdeasModule: React.FC<AdminIdeasModuleProps> = ({
           <div className="relative z-10">
             <div className="flex items-center justify-between">
               <span className="text-xs text-[#94A3B8]">Reports Ready / Published</span>
-              <TrendingUp className="h-4.5 w-4.5 text-[#6EE7B7]" />
+              <TrendingUp className="h-4.5 w-4.5 text-[#A5B4FC]" />
             </div>
-            <p className="mt-2 font-mono text-2xl font-extrabold text-[#6EE7B7]">
+            <p className="mt-2 font-mono text-2xl font-extrabold text-[#A5B4FC]">
               {reportsReadyCount}
             </p>
             <p className="mt-1 text-xs text-[#94A3B8]">
@@ -217,9 +217,9 @@ export const AdminIdeasModule: React.FC<AdminIdeasModuleProps> = ({
           <div className="relative z-10">
             <div className="flex items-center justify-between">
               <span className="text-xs text-[#94A3B8]">Reports Pending Review</span>
-              <ShieldAlert className="h-4.5 w-4.5 text-[#F59E0B]" />
+              <ShieldAlert className="h-4.5 w-4.5 text-[#818CF8]" />
             </div>
-            <p className="mt-2 font-mono text-2xl font-extrabold text-[#FEF08A]">
+            <p className="mt-2 font-mono text-2xl font-extrabold text-[#C7D2FE]">
               {Math.max(0, ideaStudents.length - reportsReadyCount)}
             </p>
             <p className="mt-1 text-xs text-[#94A3B8]">1-click AI Report Studio ready</p>
@@ -237,16 +237,16 @@ export const AdminIdeasModule: React.FC<AdminIdeasModuleProps> = ({
               value={localSearch}
               onChange={(e) => setLocalSearch(e.target.value)}
               placeholder="Search founder name, city, or business idea keyword..."
-              className="h-10 w-full rounded-xl border border-white/[0.1] bg-[#050508] pl-10 pr-4 text-xs text-white placeholder-[#94A3B8]/60 focus:border-[#F59E0B] focus:outline-none"
+              className="h-10 w-full rounded-xl border border-white/[0.1] bg-[#050508] pl-10 pr-4 text-xs text-white placeholder-[#94A3B8]/60 focus:border-[#818CF8] focus:outline-none"
             />
           </div>
 
           <button
             type="button"
             onClick={handleExportIdeasCsv}
-            className="btn-prestige no-border-anim inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold text-[#FEF08A] shrink-0"
+            className="btn-prestige no-border-anim inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold text-[#C7D2FE] shrink-0"
           >
-            <Download className="h-3.5 w-3.5 text-[#F59E0B]" />
+            <Download className="h-3.5 w-3.5 text-[#818CF8]" />
             <span>Export Founders CSV</span>
           </button>
         </div>
@@ -286,7 +286,7 @@ export const AdminIdeasModule: React.FC<AdminIdeasModuleProps> = ({
           <h2 className="font-display text-base font-bold text-white">
             Submitted Ideas &amp; Founders (100% Unmasked Dossiers)
           </h2>
-          <span className="font-mono text-xs text-[#FEF08A]">
+          <span className="font-mono text-xs text-[#C7D2FE]">
             {filteredIdeas.length} founders
           </span>
         </div>
@@ -328,12 +328,12 @@ export const AdminIdeasModule: React.FC<AdminIdeasModuleProps> = ({
                     s.reportStatus === 'Published to Vault'
                       ? {
                           label: 'Published to Vault',
-                          cls: 'border-[#10B981]/40 bg-[#10B981]/15 text-[#10B981]',
+                          cls: 'border-[#818CF8]/40 bg-[#818CF8]/15 text-[#818CF8]',
                         }
                       : s.reportStatus === 'Generated' || s.adminGeneratedReport?.content
                       ? {
                           label: 'Generated',
-                          cls: 'border-[#6EE7B7]/40 bg-[#10B981]/15 text-[#6EE7B7]',
+                          cls: 'border-[#A5B4FC]/40 bg-[#818CF8]/15 text-[#A5B4FC]',
                         }
                       : {
                           label: 'Pending',
@@ -358,7 +358,7 @@ export const AdminIdeasModule: React.FC<AdminIdeasModuleProps> = ({
                         <div className="flex items-center gap-2">
                           <p className="font-semibold text-white">{s.name}</p>
                           {s.isRealUser && (
-                            <span className="rounded bg-[#10B981]/20 px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#10B981]">
+                            <span className="rounded bg-[#818CF8]/20 px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#818CF8]">
                               LIVE
                             </span>
                           )}
@@ -372,13 +372,13 @@ export const AdminIdeasModule: React.FC<AdminIdeasModuleProps> = ({
                           {coreIdea}
                         </p>
                         {s.ideaAnalysis?.ideaCategory && (
-                          <p className="mt-0.5 text-[10px] text-[#C4B5FD]">
+                          <p className="mt-0.5 text-[10px] text-[#A5B4FC]">
                             {s.ideaAnalysis.ideaCategory}
                           </p>
                         )}
                       </td>
                       <td className="px-4 py-3.5 whitespace-nowrap">
-                        <span className="font-mono font-bold text-[#6EE7B7]">
+                        <span className="font-mono font-bold text-[#A5B4FC]">
                           Submit {prog.submitNum}/5 · {prog.answeredCount}/25 Qs
                         </span>
                       </td>
@@ -392,9 +392,9 @@ export const AdminIdeasModule: React.FC<AdminIdeasModuleProps> = ({
                         <span
                           className={`rounded-md border px-2 py-1 text-[11px] font-semibold ${
                             s.status === 'Paid (PKR 99)'
-                              ? 'border-[#10B981]/40 bg-[#10B981]/15 text-[#6EE7B7]'
+                              ? 'border-[#818CF8]/40 bg-[#818CF8]/15 text-[#A5B4FC]'
                               : s.status === 'Pending Verification'
-                              ? 'border-[#F59E0B]/40 bg-[#F59E0B]/15 text-[#FEF08A]'
+                              ? 'border-[#818CF8]/40 bg-[#818CF8]/15 text-[#C7D2FE]'
                               : 'border-white/[0.1] bg-[#050508] text-[#94A3B8]'
                           }`}
                         >
@@ -413,7 +413,7 @@ export const AdminIdeasModule: React.FC<AdminIdeasModuleProps> = ({
                             {reportBadge.label}
                           </span>
                           {isAuditLocked && (
-                            <span className="inline-flex items-center gap-1 rounded border border-[#F59E0B]/45 bg-[#F59E0B]/15 px-2 py-0.5 font-mono text-[10px] font-bold text-[#FEF08A]">
+                            <span className="inline-flex items-center gap-1 rounded border border-[#818CF8]/45 bg-[#818CF8]/15 px-2 py-0.5 font-mono text-[10px] font-bold text-[#C7D2FE]">
                               <Clock className="h-3 w-3" />
                               Audit: {remLabel}
                             </span>
@@ -435,7 +435,7 @@ export const AdminIdeasModule: React.FC<AdminIdeasModuleProps> = ({
                           <button
                             type="button"
                             onClick={() => onInspectStudent(s)}
-                            className="btn-prestige no-border-anim inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-bold text-[#FEF08A]"
+                            className="btn-prestige no-border-anim inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-bold text-[#C7D2FE]"
                           >
                             <span>Inspect Dossier</span>
                             <ArrowRight className="h-3.5 w-3.5" />

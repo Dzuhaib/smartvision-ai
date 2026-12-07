@@ -382,14 +382,14 @@ export const AdminPaymentsLedger: React.FC<AdminPaymentsLedgerProps> = ({
     const bucket = getProofBucket(s);
     if (bucket === 'pending') {
       return (
-        <span className="inline-flex items-center gap-1 rounded-lg border border-[#F59E0B]/45 bg-[#F59E0B]/15 px-2.5 py-1 text-[11px] font-bold text-[#FEF08A]">
+        <span className="inline-flex items-center gap-1 rounded-lg border border-[#818CF8]/45 bg-[#818CF8]/15 px-2.5 py-1 text-[11px] font-bold text-[#C7D2FE]">
           Pending Manual Review
         </span>
       );
     }
     if (bucket === 'approved') {
       return (
-        <span className="inline-flex items-center gap-1 rounded-lg border border-[#10B981]/45 bg-[#10B981]/15 px-2.5 py-1 text-[11px] font-bold text-[#6EE7B7]">
+        <span className="inline-flex items-center gap-1 rounded-lg border border-[#818CF8]/45 bg-[#818CF8]/15 px-2.5 py-1 text-[11px] font-bold text-[#A5B4FC]">
           Approved &amp; Unlocked ✓
         </span>
       );
@@ -431,7 +431,7 @@ export const AdminPaymentsLedger: React.FC<AdminPaymentsLedgerProps> = ({
             <p className="text-xs font-medium text-[#94A3B8]">
               Gateway Fees (PKR)
             </p>
-            <p className="mt-2 font-mono text-2xl font-extrabold text-[#FEF08A]">
+            <p className="mt-2 font-mono text-2xl font-extrabold text-[#C7D2FE]">
               PKR {totalFees.toLocaleString()}
             </p>
             <p className="mt-1 text-xs text-[#94A3B8]">
@@ -445,10 +445,10 @@ export const AdminPaymentsLedger: React.FC<AdminPaymentsLedgerProps> = ({
             <p className="text-xs font-medium text-[#94A3B8]">
               Net Settled Profit (PKR)
             </p>
-            <p className="mt-2 font-mono text-2xl font-extrabold text-[#6EE7B7]">
+            <p className="mt-2 font-mono text-2xl font-extrabold text-[#A5B4FC]">
               PKR {netProfit.toLocaleString()}
             </p>
-            <p className="mt-1 text-xs text-[#10B981]">
+            <p className="mt-1 text-xs text-[#818CF8]">
               Verified direct wallet receipts
             </p>
           </div>
@@ -459,7 +459,7 @@ export const AdminPaymentsLedger: React.FC<AdminPaymentsLedgerProps> = ({
             <p className="text-xs font-medium text-[#94A3B8]">
               Manual Review Queue
             </p>
-            <p className="mt-2 font-mono text-2xl font-extrabold text-[#FEF08A]">
+            <p className="mt-2 font-mono text-2xl font-extrabold text-[#C7D2FE]">
               {pendingProofs.length} Pending
             </p>
             <p className="mt-1 text-xs text-[#94A3B8]">
@@ -477,7 +477,7 @@ export const AdminPaymentsLedger: React.FC<AdminPaymentsLedgerProps> = ({
         <div className="relative z-10 space-y-5">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-start gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#F59E0B]/40 bg-[#F59E0B]/15 text-[#FEF08A]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#818CF8]/40 bg-[#818CF8]/15 text-[#C7D2FE]">
                 <Smartphone className="h-5 w-5" />
               </div>
               <div>
@@ -485,7 +485,7 @@ export const AdminPaymentsLedger: React.FC<AdminPaymentsLedgerProps> = ({
                   <h2 className="font-display text-lg font-extrabold text-white">
                     Panel A — Payment Accounts Manager
                   </h2>
-                  <span className="rounded-md border border-[#10B981]/40 bg-[#10B981]/12 px-2 py-0.5 font-mono text-[11px] font-bold text-[#6EE7B7]">
+                  <span className="rounded-md border border-[#818CF8]/40 bg-[#818CF8]/12 px-2 py-0.5 font-mono text-[11px] font-bold text-[#A5B4FC]">
                     {activeAccountsCount} Active in Paywall
                   </span>
                 </div>
@@ -521,9 +521,9 @@ export const AdminPaymentsLedger: React.FC<AdminPaymentsLedgerProps> = ({
           {showAddForm && (
             <form
               onSubmit={handleCreateAccount}
-              className="rounded-2xl border border-[#F59E0B]/35 bg-[#050508]/95 p-4 sm:p-5 space-y-4"
+              className="rounded-2xl border border-[#818CF8]/35 bg-[#050508]/95 p-4 sm:p-5 space-y-4"
             >
-              <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#FEF08A]">
+              <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#C7D2FE]">
                 New Wallet / Bank Account
               </p>
 
@@ -538,7 +538,7 @@ export const AdminPaymentsLedger: React.FC<AdminPaymentsLedgerProps> = ({
                     value={newWalletName}
                     onChange={(e) => setNewWalletName(e.target.value)}
                     placeholder="e.g. NayaPay / Meezan Bank"
-                    className="mt-1 h-10 w-full rounded-xl border border-white/[0.12] bg-[#0C0B14] px-3 text-xs text-white placeholder-[#94A3B8]/50 focus:border-[#F59E0B] focus:outline-none"
+                    className="mt-1 h-10 w-full rounded-xl border border-white/[0.12] bg-[#0C0B14] px-3 text-xs text-white placeholder-[#94A3B8]/50 focus:border-[#818CF8] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -551,7 +551,7 @@ export const AdminPaymentsLedger: React.FC<AdminPaymentsLedgerProps> = ({
                     value={newAccountTitle}
                     onChange={(e) => setNewAccountTitle(e.target.value)}
                     placeholder="e.g. Smart Vision Career Lab"
-                    className="mt-1 h-10 w-full rounded-xl border border-white/[0.12] bg-[#0C0B14] px-3 text-xs text-white placeholder-[#94A3B8]/50 focus:border-[#F59E0B] focus:outline-none"
+                    className="mt-1 h-10 w-full rounded-xl border border-white/[0.12] bg-[#0C0B14] px-3 text-xs text-white placeholder-[#94A3B8]/50 focus:border-[#818CF8] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -564,7 +564,7 @@ export const AdminPaymentsLedger: React.FC<AdminPaymentsLedgerProps> = ({
                     value={newAccountNumber}
                     onChange={(e) => setNewAccountNumber(e.target.value)}
                     placeholder="e.g. 03XX-XXXXXXX or IBAN"
-                    className="mt-1 h-10 w-full rounded-xl border border-white/[0.12] bg-[#0C0B14] px-3 font-mono text-xs text-white placeholder-[#94A3B8]/50 focus:border-[#F59E0B] focus:outline-none"
+                    className="mt-1 h-10 w-full rounded-xl border border-white/[0.12] bg-[#0C0B14] px-3 font-mono text-xs text-white placeholder-[#94A3B8]/50 focus:border-[#818CF8] focus:outline-none"
                   />
                 </div>
               </div>
@@ -582,7 +582,7 @@ export const AdminPaymentsLedger: React.FC<AdminPaymentsLedgerProps> = ({
                     <img
                       src={newQrDataUrl}
                       alt="QR Preview"
-                      className="h-14 w-14 rounded-lg border border-white/[0.15] bg-white object-contain p-1"
+                      className="sv-keep-light h-14 w-14 rounded-lg border border-white/[0.15] bg-white object-contain p-1"
                     />
                   ) : (
                     <div className="flex h-14 w-14 items-center justify-center rounded-lg border border-dashed border-white/[0.2] bg-[#050508] text-[#94A3B8]">
@@ -597,9 +597,9 @@ export const AdminPaymentsLedger: React.FC<AdminPaymentsLedgerProps> = ({
                       <button
                         type="button"
                         onClick={() => addQrInputRef.current?.click()}
-                        className="btn-prestige no-border-anim inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-semibold text-[#FEF08A]"
+                        className="btn-prestige no-border-anim inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-semibold text-[#C7D2FE]"
                       >
-                        <Upload className="h-3.5 w-3.5 text-[#F59E0B]" />
+                        <Upload className="h-3.5 w-3.5 text-[#818CF8]" />
                         <span>{newQrDataUrl ? 'Replace QR' : 'Upload QR'}</span>
                       </button>
                       {newQrDataUrl && (
@@ -625,7 +625,7 @@ export const AdminPaymentsLedger: React.FC<AdminPaymentsLedgerProps> = ({
                     type="checkbox"
                     checked={newIsActive}
                     onChange={(e) => setNewIsActive(e.target.checked)}
-                    className="h-4 w-4 accent-[#10B981]"
+                    className="h-4 w-4 accent-[#818CF8]"
                   />
                   <span>Active on User Paywall</span>
                 </label>
@@ -671,10 +671,10 @@ export const AdminPaymentsLedger: React.FC<AdminPaymentsLedgerProps> = ({
                     <form
                       key={acc.id}
                       onSubmit={handleSaveEditAccount}
-                      className="rounded-2xl border border-[#F59E0B]/50 bg-[#050508] p-4 space-y-3"
+                      className="rounded-2xl border border-[#818CF8]/50 bg-[#050508] p-4 space-y-3"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="font-mono text-[11px] font-bold uppercase text-[#FEF08A]">
+                        <span className="font-mono text-[11px] font-bold uppercase text-[#C7D2FE]">
                           Editing Account
                         </span>
                         <button
@@ -692,7 +692,7 @@ export const AdminPaymentsLedger: React.FC<AdminPaymentsLedgerProps> = ({
                         value={editWalletName}
                         onChange={(e) => setEditWalletName(e.target.value)}
                         placeholder="Wallet Name"
-                        className="h-9 w-full rounded-lg border border-white/[0.12] bg-[#0C0B14] px-3 text-xs text-white focus:border-[#F59E0B] focus:outline-none"
+                        className="h-9 w-full rounded-lg border border-white/[0.12] bg-[#0C0B14] px-3 text-xs text-white focus:border-[#818CF8] focus:outline-none"
                       />
                       <input
                         type="text"
@@ -700,7 +700,7 @@ export const AdminPaymentsLedger: React.FC<AdminPaymentsLedgerProps> = ({
                         value={editAccountTitle}
                         onChange={(e) => setEditAccountTitle(e.target.value)}
                         placeholder="Account Title"
-                        className="h-9 w-full rounded-lg border border-white/[0.12] bg-[#0C0B14] px-3 text-xs text-white focus:border-[#F59E0B] focus:outline-none"
+                        className="h-9 w-full rounded-lg border border-white/[0.12] bg-[#0C0B14] px-3 text-xs text-white focus:border-[#818CF8] focus:outline-none"
                       />
                       <input
                         type="text"
@@ -708,7 +708,7 @@ export const AdminPaymentsLedger: React.FC<AdminPaymentsLedgerProps> = ({
                         value={editAccountNumber}
                         onChange={(e) => setEditAccountNumber(e.target.value)}
                         placeholder="Account Number / IBAN"
-                        className="h-9 w-full rounded-lg border border-white/[0.12] bg-[#0C0B14] px-3 font-mono text-xs text-white focus:border-[#F59E0B] focus:outline-none"
+                        className="h-9 w-full rounded-lg border border-white/[0.12] bg-[#0C0B14] px-3 font-mono text-xs text-white focus:border-[#818CF8] focus:outline-none"
                       />
 
                       <div className="flex items-center gap-3 rounded-lg border border-white/[0.08] bg-[#0C0B14] p-2.5">
@@ -723,7 +723,7 @@ export const AdminPaymentsLedger: React.FC<AdminPaymentsLedgerProps> = ({
                           <img
                             src={editQrDataUrl}
                             alt="QR"
-                            className="h-12 w-12 rounded bg-white object-contain p-0.5"
+                            className="sv-keep-light h-12 w-12 rounded bg-white object-contain p-0.5"
                           />
                         ) : (
                           <div className="flex h-12 w-12 items-center justify-center rounded border border-dashed border-white/[0.2] text-[#94A3B8]">
@@ -734,7 +734,7 @@ export const AdminPaymentsLedger: React.FC<AdminPaymentsLedgerProps> = ({
                           <button
                             type="button"
                             onClick={() => editQrInputRef.current?.click()}
-                            className="btn-prestige no-border-anim rounded-lg px-2.5 py-1 text-[11px] font-semibold text-[#FEF08A]"
+                            className="btn-prestige no-border-anim rounded-lg px-2.5 py-1 text-[11px] font-semibold text-[#C7D2FE]"
                           >
                             <span>{editQrDataUrl ? 'Replace QR' : 'Upload QR'}</span>
                           </button>
@@ -756,7 +756,7 @@ export const AdminPaymentsLedger: React.FC<AdminPaymentsLedgerProps> = ({
                             type="checkbox"
                             checked={editIsActive}
                             onChange={(e) => setEditIsActive(e.target.checked)}
-                            className="h-3.5 w-3.5 accent-[#10B981]"
+                            className="h-3.5 w-3.5 accent-[#818CF8]"
                           />
                           <span>Active</span>
                         </label>
@@ -786,7 +786,7 @@ export const AdminPaymentsLedger: React.FC<AdminPaymentsLedgerProps> = ({
                     key={acc.id}
                     className={`rounded-2xl border p-4 transition-colors ${
                       acc.isActive
-                        ? 'border-[#F59E0B]/35 bg-[#050508]/90'
+                        ? 'border-[#818CF8]/35 bg-[#050508]/90'
                         : 'border-white/[0.08] bg-[#050508]/55 opacity-75'
                     }`}
                   >
@@ -796,7 +796,7 @@ export const AdminPaymentsLedger: React.FC<AdminPaymentsLedgerProps> = ({
                           <img
                             src={acc.qrCodeDataUrl}
                             alt={`${acc.walletName} QR`}
-                            className="h-12 w-12 shrink-0 rounded-xl border border-white/[0.12] bg-white object-contain p-1"
+                            className="sv-keep-light h-12 w-12 shrink-0 rounded-xl border border-white/[0.12] bg-white object-contain p-1"
                           />
                         ) : (
                           <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/[0.1] bg-[#0C0B14] text-[#94A3B8]">
@@ -810,7 +810,7 @@ export const AdminPaymentsLedger: React.FC<AdminPaymentsLedgerProps> = ({
                           <p className="text-[11px] text-[#CBD5E1] truncate">
                             {acc.accountTitle}
                           </p>
-                          <p className="mt-0.5 font-mono text-xs font-bold text-[#FEF08A] truncate">
+                          <p className="mt-0.5 font-mono text-xs font-bold text-[#C7D2FE] truncate">
                             {acc.accountNumber}
                           </p>
                         </div>
@@ -826,7 +826,7 @@ export const AdminPaymentsLedger: React.FC<AdminPaymentsLedgerProps> = ({
                         }
                         className={`inline-flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1 text-[10px] font-bold transition-colors ${
                           acc.isActive
-                            ? 'border-[#10B981]/45 bg-[#10B981]/15 text-[#6EE7B7]'
+                            ? 'border-[#818CF8]/45 bg-[#818CF8]/15 text-[#A5B4FC]'
                             : 'border-white/[0.15] bg-white/[0.04] text-[#94A3B8]'
                         }`}
                       >
@@ -853,9 +853,9 @@ export const AdminPaymentsLedger: React.FC<AdminPaymentsLedgerProps> = ({
                         <button
                           type="button"
                           onClick={() => startEditingAccount(acc)}
-                          className="btn-prestige no-border-anim inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold text-[#FEF08A]"
+                          className="btn-prestige no-border-anim inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold text-[#C7D2FE]"
                         >
-                          <Edit3 className="h-3 w-3 text-[#F59E0B]" />
+                          <Edit3 className="h-3 w-3 text-[#818CF8]" />
                           <span>Edit</span>
                         </button>
                         <button
@@ -882,7 +882,7 @@ export const AdminPaymentsLedger: React.FC<AdminPaymentsLedgerProps> = ({
         <div className="relative z-10 space-y-5">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-start gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#10B981]/40 bg-[#10B981]/15 text-[#6EE7B7]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#818CF8]/40 bg-[#818CF8]/15 text-[#A5B4FC]">
                 <ShieldCheck className="h-5 w-5" />
               </div>
               <div>
@@ -976,7 +976,7 @@ export const AdminPaymentsLedger: React.FC<AdminPaymentsLedgerProps> = ({
                           key={s.sessionId}
                           className={`hover:bg-white/[0.025] ${
                             bucket === 'pending'
-                              ? 'bg-[#F59E0B]/[0.04]'
+                              ? 'bg-[#818CF8]/[0.04]'
                               : bucket === 'rejected'
                               ? 'bg-rose-500/[0.03]'
                               : ''
@@ -986,7 +986,7 @@ export const AdminPaymentsLedger: React.FC<AdminPaymentsLedgerProps> = ({
                             <button
                               type="button"
                               onClick={() => onInspectStudent(s)}
-                              className="font-bold text-white hover:text-[#FEF08A] hover:underline text-left"
+                              className="font-bold text-white hover:text-[#C7D2FE] hover:underline text-left"
                             >
                               {s.name}
                             </button>
@@ -1008,7 +1008,7 @@ export const AdminPaymentsLedger: React.FC<AdminPaymentsLedgerProps> = ({
                           </td>
 
                           <td className="px-4 py-3.5 align-top">
-                            <p className="font-semibold text-[#FEF08A]">
+                            <p className="font-semibold text-[#C7D2FE]">
                               {walletDisplay}
                             </p>
                             {s.payment?.recipientNumber && (
@@ -1025,7 +1025,7 @@ export const AdminPaymentsLedger: React.FC<AdminPaymentsLedgerProps> = ({
 
                           <td className="px-4 py-3.5 align-top">
                             {s.payment?.transactionId ? (
-                              <span className="inline-block rounded-lg border border-white/[0.12] bg-[#0C0B14] px-2.5 py-1 font-mono text-xs font-bold text-[#6EE7B7]">
+                              <span className="inline-block rounded-lg border border-white/[0.12] bg-[#0C0B14] px-2.5 py-1 font-mono text-xs font-bold text-[#A5B4FC]">
                                 {s.payment.transactionId}
                               </span>
                             ) : (
@@ -1051,7 +1051,7 @@ export const AdminPaymentsLedger: React.FC<AdminPaymentsLedgerProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => setLightboxStudent(s)}
-                                  className="group relative h-12 w-12 overflow-hidden rounded-lg border border-[#F59E0B]/40 bg-black"
+                                  className="group relative h-12 w-12 overflow-hidden rounded-lg border border-[#818CF8]/40 bg-black"
                                   title="Click to inspect full screenshot"
                                 >
                                   <img
@@ -1063,9 +1063,9 @@ export const AdminPaymentsLedger: React.FC<AdminPaymentsLedgerProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => setLightboxStudent(s)}
-                                  className="btn-prestige no-border-anim inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11px] font-semibold text-[#FEF08A] whitespace-nowrap"
+                                  className="btn-prestige no-border-anim inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11px] font-semibold text-[#C7D2FE] whitespace-nowrap"
                                 >
-                                  <Eye className="h-3 w-3 text-[#F59E0B]" />
+                                  <Eye className="h-3 w-3 text-[#818CF8]" />
                                   <span>View Full Screenshot</span>
                                 </button>
                               </div>
@@ -1109,9 +1109,9 @@ export const AdminPaymentsLedger: React.FC<AdminPaymentsLedgerProps> = ({
                                 href={buildRecoveryWhatsAppUrl(s)}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 rounded-xl border border-white/[0.12] bg-[#0C0B14] px-2.5 py-1.5 text-[11px] font-semibold text-[#E2E8F0] hover:border-[#10B981]/60 transition-colors"
+                                className="inline-flex items-center gap-1 rounded-xl border border-white/[0.12] bg-[#0C0B14] px-2.5 py-1.5 text-[11px] font-semibold text-[#E2E8F0] hover:border-[#818CF8]/60 transition-colors"
                               >
-                                <MessageCircle className="h-3.5 w-3.5 text-[#10B981]" />
+                                <MessageCircle className="h-3.5 w-3.5 text-[#818CF8]" />
                                 <span>WhatsApp</span>
                               </a>
                             </div>
@@ -1137,7 +1137,7 @@ export const AdminPaymentsLedger: React.FC<AdminPaymentsLedgerProps> = ({
           <div className="sv-surface-elevated beam-gold-black beam-thick relative flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl shadow-2xl">
             <div className="relative z-10 flex items-center justify-between gap-4 border-b border-white/[0.08] bg-[#050508] px-5 py-4">
               <div>
-                <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#FEF08A]">
+                <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C7D2FE]">
                   Payment Proof Inspection
                 </p>
                 <h3 className="font-display text-base font-extrabold text-white">
@@ -1176,13 +1176,13 @@ export const AdminPaymentsLedger: React.FC<AdminPaymentsLedgerProps> = ({
                 </div>
                 <div>
                   <p className="text-[11px] text-[#94A3B8]">Transaction ID (TID)</p>
-                  <p className="mt-0.5 font-mono font-bold text-[#6EE7B7]">
+                  <p className="mt-0.5 font-mono font-bold text-[#A5B4FC]">
                     {lightboxStudent.payment.transactionId}
                   </p>
                 </div>
                 <div>
                   <p className="text-[11px] text-[#94A3B8]">SHA-256 Anti-Fraud Fingerprint</p>
-                  <p className="mt-0.5 font-mono text-[11px] text-[#C4B5FD] truncate">
+                  <p className="mt-0.5 font-mono text-[11px] text-[#A5B4FC] truncate">
                     {lightboxStudent.payment.screenshotHash || 'Legacy Record'}
                   </p>
                 </div>
@@ -1224,7 +1224,7 @@ export const AdminPaymentsLedger: React.FC<AdminPaymentsLedgerProps> = ({
                 <button
                   type="button"
                   onClick={() => setLightboxStudent(null)}
-                  className="btn-prestige no-border-anim rounded-xl px-4 py-2 text-xs font-semibold text-[#FEF08A]"
+                  className="btn-prestige no-border-anim rounded-xl px-4 py-2 text-xs font-semibold text-[#C7D2FE]"
                 >
                   <span>Close</span>
                 </button>

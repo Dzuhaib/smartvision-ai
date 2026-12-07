@@ -46,7 +46,7 @@ export const AdminUsersVaultModule: React.FC<AdminUsersVaultModuleProps> = ({
               <span className="text-xs font-medium text-[#94A3B8]">
                 Total Registered Users
               </span>
-              <Users className="h-4.5 w-4.5 text-[#C4B5FD]" />
+              <Users className="h-4.5 w-4.5 text-[#A5B4FC]" />
             </div>
             <p className="mt-2 font-mono text-2xl font-extrabold text-white">
               {vaultOverview.totalUsers}
@@ -63,9 +63,9 @@ export const AdminUsersVaultModule: React.FC<AdminUsersVaultModuleProps> = ({
               <span className="text-xs font-medium text-[#94A3B8]">
                 Total Paid Career Checks
               </span>
-              <Briefcase className="h-4.5 w-4.5 text-[#F59E0B]" />
+              <Briefcase className="h-4.5 w-4.5 text-[#818CF8]" />
             </div>
-            <p className="mt-2 font-mono text-2xl font-extrabold text-[#FEF08A]">
+            <p className="mt-2 font-mono text-2xl font-extrabold text-[#C7D2FE]">
               {vaultOverview.totalPaidCareer}
             </p>
             <p className="mt-1 text-xs text-[#94A3B8]">
@@ -80,9 +80,9 @@ export const AdminUsersVaultModule: React.FC<AdminUsersVaultModuleProps> = ({
               <span className="text-xs font-medium text-[#94A3B8]">
                 Total Paid Idea Checks
               </span>
-              <Lightbulb className="h-4.5 w-4.5 text-[#6EE7B7]" />
+              <Lightbulb className="h-4.5 w-4.5 text-[#A5B4FC]" />
             </div>
-            <p className="mt-2 font-mono text-2xl font-extrabold text-[#6EE7B7]">
+            <p className="mt-2 font-mono text-2xl font-extrabold text-[#A5B4FC]">
               {vaultOverview.totalPaidIdea}
             </p>
             <p className="mt-1 text-xs text-[#94A3B8]">
@@ -97,9 +97,9 @@ export const AdminUsersVaultModule: React.FC<AdminUsersVaultModuleProps> = ({
               <span className="text-xs font-medium text-[#94A3B8]">
                 Total Vault Revenue (PKR)
               </span>
-              <DollarSign className="h-4.5 w-4.5 text-[#10B981]" />
+              <DollarSign className="h-4.5 w-4.5 text-[#818CF8]" />
             </div>
-            <p className="mt-2 font-mono text-2xl font-extrabold text-[#10B981]">
+            <p className="mt-2 font-mono text-2xl font-extrabold text-[#818CF8]">
               PKR {(vaultOverview.totalPaidReports * feePkr).toLocaleString()}
             </p>
             <p className="mt-1 text-xs text-[#94A3B8]">
@@ -118,7 +118,7 @@ export const AdminUsersVaultModule: React.FC<AdminUsersVaultModuleProps> = ({
             value={localSearch}
             onChange={(e) => setLocalSearch(e.target.value)}
             placeholder="Search full name, @username, mobile number, email, report title, or TID..."
-            className="h-10 w-full rounded-xl border border-white/[0.1] bg-[#050508] pl-10 pr-4 text-xs text-white placeholder-[#94A3B8]/60 focus:border-[#F59E0B] focus:outline-none"
+            className="h-10 w-full rounded-xl border border-white/[0.1] bg-[#050508] pl-10 pr-4 text-xs text-white placeholder-[#94A3B8]/60 focus:border-[#818CF8] focus:outline-none"
           />
         </div>
       </div>
@@ -134,7 +134,7 @@ export const AdminUsersVaultModule: React.FC<AdminUsersVaultModuleProps> = ({
               Click any row to inspect saved Career &amp; Idea reports, statuses, and Transaction IDs (TID)
             </p>
           </div>
-          <span className="font-mono text-xs text-[#FEF08A]">
+          <span className="font-mono text-xs text-[#C7D2FE]">
             {filteredRows.length} users
           </span>
         </div>
@@ -176,7 +176,7 @@ export const AdminUsersVaultModule: React.FC<AdminUsersVaultModuleProps> = ({
                         <td className="px-4 py-3.5">
                           <div className="flex items-center gap-2">
                             {isExpanded ? (
-                              <ChevronDown className="h-4 w-4 text-[#F59E0B] shrink-0" />
+                              <ChevronDown className="h-4 w-4 text-[#818CF8] shrink-0" />
                             ) : (
                               <ChevronRight className="h-4 w-4 text-[#94A3B8] shrink-0" />
                             )}
@@ -196,7 +196,7 @@ export const AdminUsersVaultModule: React.FC<AdminUsersVaultModuleProps> = ({
                           </div>
                         </td>
 
-                        <td className="px-4 py-3.5 font-mono text-[11px] font-semibold text-[#C4B5FD]">
+                        <td className="px-4 py-3.5 font-mono text-[11px] font-semibold text-[#A5B4FC]">
                           @{row.user.username || 'legacy'}
                         </td>
 
@@ -215,20 +215,20 @@ export const AdminUsersVaultModule: React.FC<AdminUsersVaultModuleProps> = ({
                         </td>
 
                         <td className="px-4 py-3.5 text-center font-mono">
-                          <span className="font-bold text-[#FEF08A]">
+                          <span className="font-bold text-[#C7D2FE]">
                             {row.careerPaidCount}
                           </span>
                           <span className="text-[#94A3B8]"> / {row.careerTotalCount}</span>
                         </td>
 
                         <td className="px-4 py-3.5 text-center font-mono">
-                          <span className="font-bold text-[#6EE7B7]">
+                          <span className="font-bold text-[#A5B4FC]">
                             {row.ideaPaidCount}
                           </span>
                           <span className="text-[#94A3B8]"> / {row.ideaTotalCount}</span>
                         </td>
 
-                        <td className="px-4 py-3.5 text-right font-mono font-bold text-[#10B981]">
+                        <td className="px-4 py-3.5 text-right font-mono font-bold text-[#818CF8]">
                           PKR {row.totalSpentPkr.toLocaleString()}
                         </td>
                       </tr>
@@ -256,8 +256,8 @@ export const AdminUsersVaultModule: React.FC<AdminUsersVaultModuleProps> = ({
                                           <span
                                             className={`font-mono text-[10px] font-bold ${
                                               s.mode === 'idea'
-                                                ? 'text-[#6EE7B7]'
-                                                : 'text-[#FEF08A]'
+                                                ? 'text-[#A5B4FC]'
+                                                : 'text-[#C7D2FE]'
                                             }`}
                                           >
                                             {s.mode === 'idea'
@@ -273,7 +273,7 @@ export const AdminUsersVaultModule: React.FC<AdminUsersVaultModuleProps> = ({
                                         <span
                                           className={`font-semibold ${
                                             s.isPaid
-                                              ? 'text-[#10B981]'
+                                              ? 'text-[#818CF8]'
                                               : 'text-[#94A3B8]'
                                           }`}
                                         >

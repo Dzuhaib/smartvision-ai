@@ -269,7 +269,7 @@ export const AdminSettingsModule: React.FC<AdminSettingsModuleProps> = ({
             </div>
             <div className="flex items-center gap-3">
               {savedBanner && (
-                <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#6EE7B7]">
+                <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#A5B4FC]">
                   <Check className="h-4 w-4" />
                   Saved & Live
                 </span>
@@ -300,7 +300,7 @@ export const AdminSettingsModule: React.FC<AdminSettingsModuleProps> = ({
                     consultationFeePkr: Number(e.target.value) || 99,
                   }))
                 }
-                className="mt-1.5 h-10 w-full rounded-xl border border-white/[0.12] bg-[#050508] px-3 font-mono text-sm text-white focus:border-[#F59E0B] focus:outline-none"
+                className="mt-1.5 h-10 w-full rounded-xl border border-white/[0.12] bg-[#050508] px-3 font-mono text-sm text-white focus:border-[#818CF8] focus:outline-none"
               />
             </div>
 
@@ -319,7 +319,7 @@ export const AdminSettingsModule: React.FC<AdminSettingsModuleProps> = ({
                     vipDiscountPkr: Number(e.target.value) || 1000,
                   }))
                 }
-                className="mt-1.5 h-10 w-full rounded-xl border border-white/[0.12] bg-[#050508] px-3 font-mono text-sm text-white focus:border-[#F59E0B] focus:outline-none"
+                className="mt-1.5 h-10 w-full rounded-xl border border-white/[0.12] bg-[#050508] px-3 font-mono text-sm text-white focus:border-[#818CF8] focus:outline-none"
               />
             </div>
 
@@ -333,7 +333,7 @@ export const AdminSettingsModule: React.FC<AdminSettingsModuleProps> = ({
                 onChange={(e) =>
                   setDraft((p) => ({ ...p, whatsappAdvisorNumber: e.target.value }))
                 }
-                className="mt-1.5 h-10 w-full rounded-xl border border-white/[0.12] bg-[#050508] px-3 font-mono text-sm text-white focus:border-[#F59E0B] focus:outline-none"
+                className="mt-1.5 h-10 w-full rounded-xl border border-white/[0.12] bg-[#050508] px-3 font-mono text-sm text-white focus:border-[#818CF8] focus:outline-none"
               />
             </div>
 
@@ -349,7 +349,7 @@ export const AdminSettingsModule: React.FC<AdminSettingsModuleProps> = ({
                     paywallTriggerAfterQuestion: Number(e.target.value) as 0 | 3 | 4 | 5,
                   }))
                 }
-                className="mt-1.5 h-10 w-full rounded-xl border border-white/[0.12] bg-[#050508] px-3 text-xs text-white focus:border-[#F59E0B] focus:outline-none"
+                className="mt-1.5 h-10 w-full rounded-xl border border-white/[0.12] bg-[#050508] px-3 text-xs text-white focus:border-[#818CF8] focus:outline-none"
               >
                 <option value={0}>Immediately after 4 intro voices</option>
                 <option value={3}>After Q3</option>
@@ -370,7 +370,7 @@ export const AdminSettingsModule: React.FC<AdminSettingsModuleProps> = ({
                   key={q.id}
                   className="rounded-xl border border-white/[0.08] bg-[#050508]/80 p-4 space-y-2.5"
                 >
-                  <span className="font-mono text-xs font-bold text-[#FEF08A]">
+                  <span className="font-mono text-xs font-bold text-[#C7D2FE]">
                     Question {q.number} ({q.id})
                   </span>
                   <div>
@@ -383,7 +383,7 @@ export const AdminSettingsModule: React.FC<AdminSettingsModuleProps> = ({
                       onChange={(e) =>
                         handleUpdateQuestion(idx, 'romanPrompt', e.target.value)
                       }
-                      className="mt-1 h-9 w-full rounded-lg border border-white/[0.1] bg-[#0C0B14] px-3 text-xs text-white focus:border-[#F59E0B] focus:outline-none"
+                      className="mt-1 h-9 w-full rounded-lg border border-white/[0.1] bg-[#0C0B14] px-3 text-xs text-white focus:border-[#818CF8] focus:outline-none"
                     />
                   </div>
                   <div>
@@ -396,7 +396,7 @@ export const AdminSettingsModule: React.FC<AdminSettingsModuleProps> = ({
                       onChange={(e) =>
                         handleUpdateQuestion(idx, 'enPrompt', e.target.value)
                       }
-                      className="mt-1 h-9 w-full rounded-lg border border-white/[0.1] bg-[#0C0B14] px-3 text-xs text-white focus:border-[#F59E0B] focus:outline-none"
+                      className="mt-1 h-9 w-full rounded-lg border border-white/[0.1] bg-[#0C0B14] px-3 text-xs text-white focus:border-[#818CF8] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -411,8 +411,8 @@ export const AdminSettingsModule: React.FC<AdminSettingsModuleProps> = ({
         <div className="relative z-10 space-y-5">
           <div className="flex flex-col justify-between gap-4 border-b border-white/[0.08] pb-4 lg:flex-row lg:items-center">
             <div>
-              <div className="inline-flex items-center gap-2 font-mono text-[11px] font-bold text-[#FEF08A]">
-                <Sparkles className="h-3.5 w-3.5 text-[#F59E0B]" />
+              <div className="inline-flex items-center gap-2 font-mono text-[11px] font-bold text-[#C7D2FE]">
+                <Sparkles className="h-3.5 w-3.5 text-[#818CF8]" />
                 <span>SERVER-SIDE AI ENGINE · {GEMINI_MODEL}</span>
               </div>
               <h2 className="mt-1 font-display text-lg font-bold text-white">
@@ -444,14 +444,14 @@ export const AdminSettingsModule: React.FC<AdminSettingsModuleProps> = ({
             <div
               className={`flex items-center gap-2.5 rounded-xl border px-4 py-3 text-xs font-semibold ${
                 geminiTestResult.ok
-                  ? 'border-[#10B981]/50 bg-[#10B981]/15 text-[#A7F3D0]'
-                  : 'border-[#F59E0B]/45 bg-[#F59E0B]/12 text-[#FEF08A]'
+                  ? 'border-[#818CF8]/50 bg-[#818CF8]/15 text-[#A7F3D0]'
+                  : 'border-[#818CF8]/45 bg-[#818CF8]/12 text-[#C7D2FE]'
               }`}
             >
               {geminiTestResult.ok ? (
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#10B981]" />
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#818CF8]" />
               ) : (
-                <AlertCircle className="h-4 w-4 shrink-0 text-[#F59E0B]" />
+                <AlertCircle className="h-4 w-4 shrink-0 text-[#818CF8]" />
               )}
               <span>{geminiTestResult.message}</span>
             </div>
@@ -467,7 +467,7 @@ export const AdminSettingsModule: React.FC<AdminSettingsModuleProps> = ({
         <div className="relative z-10 space-y-5">
           <div className="flex flex-col justify-between gap-4 border-b border-white/[0.08] pb-4 sm:flex-row sm:items-center">
             <div>
-              <div className="inline-flex items-center gap-2 font-mono text-[11px] font-bold text-[#6EE7B7]">
+              <div className="inline-flex items-center gap-2 font-mono text-[11px] font-bold text-[#A5B4FC]">
                 <Cloud className="h-3.5 w-3.5" />
                 <span>MULTI-DEVICE PERSISTENCE</span>
               </div>
@@ -503,7 +503,7 @@ export const AdminSettingsModule: React.FC<AdminSettingsModuleProps> = ({
                 value={supabaseUrl}
                 onChange={(e) => setSupabaseUrl(e.target.value)}
                 placeholder="https://your-project-ref.supabase.co"
-                className="mt-1.5 h-10 w-full rounded-xl border border-white/[0.12] bg-[#050508] px-3 font-mono text-xs text-white placeholder-[#94A3B8]/50 focus:border-[#10B981] focus:outline-none"
+                className="mt-1.5 h-10 w-full rounded-xl border border-white/[0.12] bg-[#050508] px-3 font-mono text-xs text-white placeholder-[#94A3B8]/50 focus:border-[#818CF8] focus:outline-none"
               />
             </div>
 
@@ -516,7 +516,7 @@ export const AdminSettingsModule: React.FC<AdminSettingsModuleProps> = ({
                 value={supabaseAnonKey}
                 onChange={(e) => setSupabaseAnonKey(e.target.value)}
                 placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
-                className="mt-1.5 h-10 w-full rounded-xl border border-white/[0.12] bg-[#050508] px-3 font-mono text-xs text-white placeholder-[#94A3B8]/50 focus:border-[#10B981] focus:outline-none"
+                className="mt-1.5 h-10 w-full rounded-xl border border-white/[0.12] bg-[#050508] px-3 font-mono text-xs text-white placeholder-[#94A3B8]/50 focus:border-[#818CF8] focus:outline-none"
               />
             </div>
           </div>
@@ -525,9 +525,9 @@ export const AdminSettingsModule: React.FC<AdminSettingsModuleProps> = ({
             <div
               className={`rounded-xl border px-4 py-3 text-xs font-medium ${
                 supabaseStatus.lastTestStatus === 'connected'
-                  ? 'border-[#10B981]/45 bg-[#10B981]/12 text-[#A7F3D0]'
+                  ? 'border-[#818CF8]/45 bg-[#818CF8]/12 text-[#A7F3D0]'
                   : supabaseStatus.lastTestStatus === 'error'
-                  ? 'border-[#F59E0B]/45 bg-[#F59E0B]/12 text-[#FEF08A]'
+                  ? 'border-[#818CF8]/45 bg-[#818CF8]/12 text-[#C7D2FE]'
                   : 'border-white/[0.1] bg-[#050508] text-[#94A3B8]'
               }`}
             >
@@ -543,11 +543,11 @@ export const AdminSettingsModule: React.FC<AdminSettingsModuleProps> = ({
               <button
                 type="button"
                 onClick={() => void handleCopySql()}
-                className="inline-flex items-center gap-1 rounded-lg border border-white/[0.12] bg-[#0C0B14] px-2.5 py-1 text-[11px] font-semibold text-[#E2E8F0] hover:border-[#F59E0B]/60"
+                className="inline-flex items-center gap-1 rounded-lg border border-white/[0.12] bg-[#0C0B14] px-2.5 py-1 text-[11px] font-semibold text-[#E2E8F0] hover:border-[#818CF8]/60"
               >
                 {copiedSql ? (
                   <>
-                    <Check className="h-3 w-3 text-[#10B981]" />
+                    <Check className="h-3 w-3 text-[#818CF8]" />
                     <span>Copied SQL</span>
                   </>
                 ) : (
@@ -580,15 +580,15 @@ export const AdminSettingsModule: React.FC<AdminSettingsModuleProps> = ({
 
         <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
           <div className="rounded-xl border border-white/[0.08] bg-[#050508] p-5">
-            <Cpu className="h-5 w-5 text-[#C4B5FD]" />
+            <Cpu className="h-5 w-5 text-[#A5B4FC]" />
             <h3 className="mt-3 font-display text-sm font-bold text-white">
               3-Provider AI Report Studio
             </h3>
             <p
               className={`mt-1 font-mono text-xs ${
                 geminiDiagnostics.lastStatus === 'fallback'
-                  ? 'text-[#FEF08A]'
-                  : 'text-[#6EE7B7]'
+                  ? 'text-[#C7D2FE]'
+                  : 'text-[#A5B4FC]'
               }`}
             >
               {geminiDiagnostics.lastStatus === 'connected'
@@ -603,11 +603,11 @@ export const AdminSettingsModule: React.FC<AdminSettingsModuleProps> = ({
           </div>
 
           <div className="rounded-xl border border-white/[0.08] bg-[#050508] p-5">
-            <ShieldCheck className="h-5 w-5 text-[#10B981]" />
+            <ShieldCheck className="h-5 w-5 text-[#818CF8]" />
             <h3 className="mt-3 font-display text-sm font-bold text-white">
               PKR {draft.consultationFeePkr} Ledger &amp; Admin Review
             </h3>
-            <p className="mt-1 font-mono text-xs text-[#6EE7B7]">
+            <p className="mt-1 font-mono text-xs text-[#A5B4FC]">
               Manual Verify / Reject + Auto Vault Unlock
             </p>
             <p className="mt-2 text-xs text-[#94A3B8]">
@@ -616,11 +616,11 @@ export const AdminSettingsModule: React.FC<AdminSettingsModuleProps> = ({
           </div>
 
           <div className="rounded-xl border border-white/[0.08] bg-[#050508] p-5">
-            <Database className="h-5 w-5 text-[#F59E0B]" />
+            <Database className="h-5 w-5 text-[#818CF8]" />
             <h3 className="mt-3 font-display text-sm font-bold text-white">
               Hybrid Cloud + Local Persistence
             </h3>
-            <p className="mt-1 font-mono text-xs text-[#FEF08A]">
+            <p className="mt-1 font-mono text-xs text-[#C7D2FE]">
               {supabaseStatus.enabled ? 'Supabase Sync Active' : 'LocalStorage Active'}
             </p>
             <p className="mt-2 text-xs text-[#94A3B8]">

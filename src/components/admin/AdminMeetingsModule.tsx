@@ -73,7 +73,7 @@ export const AdminMeetingsModule: React.FC<AdminMeetingsModuleProps> = ({
               <span className="text-xs font-medium text-[#94A3B8]">
                 Total Booked Appointments
               </span>
-              <Calendar className="h-4.5 w-4.5 text-[#C4B5FD]" />
+              <Calendar className="h-4.5 w-4.5 text-[#A5B4FC]" />
             </div>
             <p className="mt-2 font-mono text-2xl font-extrabold text-white">
               {totalBooked}
@@ -87,9 +87,9 @@ export const AdminMeetingsModule: React.FC<AdminMeetingsModuleProps> = ({
               <span className="text-xs font-medium text-[#94A3B8]">
                 Bringing Parents / Guardian
               </span>
-              <Users className="h-4.5 w-4.5 text-[#F59E0B]" />
+              <Users className="h-4.5 w-4.5 text-[#818CF8]" />
             </div>
-            <p className="mt-2 font-mono text-2xl font-extrabold text-[#FEF08A]">
+            <p className="mt-2 font-mono text-2xl font-extrabold text-[#C7D2FE]">
               {bringingParentsCount}
             </p>
           </div>
@@ -101,9 +101,9 @@ export const AdminMeetingsModule: React.FC<AdminMeetingsModuleProps> = ({
               <span className="text-xs font-medium text-[#94A3B8]">
                 Confirmed Upcoming
               </span>
-              <Clock className="h-4.5 w-4.5 text-[#6EE7B7]" />
+              <Clock className="h-4.5 w-4.5 text-[#A5B4FC]" />
             </div>
-            <p className="mt-2 font-mono text-2xl font-extrabold text-[#6EE7B7]">
+            <p className="mt-2 font-mono text-2xl font-extrabold text-[#A5B4FC]">
               {confirmedCount}
             </p>
           </div>
@@ -115,9 +115,9 @@ export const AdminMeetingsModule: React.FC<AdminMeetingsModuleProps> = ({
               <span className="text-xs font-medium text-[#94A3B8]">
                 Sessions Completed
               </span>
-              <CheckCircle2 className="h-4.5 w-4.5 text-[#10B981]" />
+              <CheckCircle2 className="h-4.5 w-4.5 text-[#818CF8]" />
             </div>
-            <p className="mt-2 font-mono text-2xl font-extrabold text-[#10B981]">
+            <p className="mt-2 font-mono text-2xl font-extrabold text-[#818CF8]">
               {completedCount}
             </p>
           </div>
@@ -181,18 +181,18 @@ export const AdminMeetingsModule: React.FC<AdminMeetingsModuleProps> = ({
                   const m = s.physicalMeeting!;
                   return (
                     <tr key={s.sessionId} className="hover:bg-white/[0.02]">
-                      <td className="px-4 py-3.5 font-mono font-bold text-[#FEF08A] whitespace-nowrap">
+                      <td className="px-4 py-3.5 font-mono font-bold text-[#C7D2FE] whitespace-nowrap">
                         {m.bookingId}
                       </td>
                       <td className="px-4 py-3.5">
                         <button
                           type="button"
                           onClick={() => onInspectStudent(s)}
-                          className="font-semibold text-white hover:text-[#FEF08A]"
+                          className="font-semibold text-white hover:text-[#C7D2FE]"
                         >
                           {m.studentName}
                         </button>
-                        <p className="mt-0.5 flex items-center gap-1 font-mono text-[11px] text-[#6EE7B7]">
+                        <p className="mt-0.5 flex items-center gap-1 font-mono text-[11px] text-[#A5B4FC]">
                           <Phone className="h-3 w-3" />
                           <span>{m.phoneWhatsApp}</span>
                         </p>
@@ -210,14 +210,14 @@ export const AdminMeetingsModule: React.FC<AdminMeetingsModuleProps> = ({
                       </td>
                       <td className="px-4 py-3.5 whitespace-nowrap">
                         <p className="font-mono font-semibold text-white">{m.date}</p>
-                        <p className="font-mono text-[11px] text-[#F59E0B]">{m.timeSlot}</p>
+                        <p className="font-mono text-[11px] text-[#818CF8]">{m.timeSlot}</p>
                       </td>
                       <td className="px-4 py-3.5 max-w-[220px]">
                         <span
                           className={`mb-1 inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider ${
                             m.meetingType === 'online'
-                              ? 'bg-[#2563EB]/20 text-[#93C5FD] border border-[#38BDF8]/40'
-                              : 'bg-[#F59E0B]/15 text-[#FEF08A] border border-[#F59E0B]/40'
+                              ? 'bg-[#4F46E5]/20 text-[#93C5FD] border border-[#818CF8]/40'
+                              : 'bg-[#818CF8]/15 text-[#C7D2FE] border border-[#818CF8]/40'
                           }`}
                         >
                           {m.meetingType === 'online' ? (
@@ -241,7 +241,7 @@ export const AdminMeetingsModule: React.FC<AdminMeetingsModuleProps> = ({
                         <span
                           className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-bold ${
                             m.bringingParents
-                              ? 'bg-[#10B981]/15 text-[#6EE7B7]'
+                              ? 'bg-[#818CF8]/15 text-[#A5B4FC]'
                               : 'bg-white/[0.06] text-[#94A3B8]'
                           }`}
                         >
@@ -255,10 +255,10 @@ export const AdminMeetingsModule: React.FC<AdminMeetingsModuleProps> = ({
                         <span
                           className={`font-mono text-[11px] font-bold ${
                             m.status === 'Completed'
-                              ? 'text-[#10B981]'
+                              ? 'text-[#818CF8]'
                               : m.status === 'Confirmed'
-                              ? 'text-[#6EE7B7]'
-                              : 'text-[#FEF08A]'
+                              ? 'text-[#A5B4FC]'
+                              : 'text-[#C7D2FE]'
                           }`}
                         >
                           {m.status}
@@ -270,7 +270,7 @@ export const AdminMeetingsModule: React.FC<AdminMeetingsModuleProps> = ({
                             type="button"
                             onClick={() => onUpdateMeetingStatus(s.sessionId, 'Confirmed')}
                             disabled={m.status === 'Confirmed'}
-                            className="rounded-lg border border-[#8B5CF6]/40 bg-[#8B5CF6]/15 px-2.5 py-1.5 text-[11px] font-semibold text-[#C4B5FD] hover:bg-[#8B5CF6]/25 disabled:opacity-40"
+                            className="rounded-lg border border-[#6366F1]/40 bg-[#6366F1]/15 px-2.5 py-1.5 text-[11px] font-semibold text-[#A5B4FC] hover:bg-[#6366F1]/25 disabled:opacity-40"
                           >
                             Confirm
                           </button>

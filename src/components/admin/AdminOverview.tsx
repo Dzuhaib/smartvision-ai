@@ -60,15 +60,17 @@ export const AdminOverview: React.FC<AdminOverviewProps> = ({
       trend: '+18.4%',
       sub: 'Live + historical sessions',
       icon: Users,
-      accent: 'text-[#C4B5FD]',
+      accent: 'text-[#A5B4FC]',
+      tone: 'iris',
     },
     {
-      label: 'Free Hook Started (Q1–Q4)',
+      label: 'Free Hook Started (Q1-Q4)',
       value: chatStartedCount.toString(),
       trend: `${totalSessions > 0 ? Math.round((chatStartedCount / totalSessions) * 100) : 0}% start`,
       sub: 'Engaged Fatima Zara AI chat',
       icon: MessageSquare,
-      accent: 'text-[#FEF08A]',
+      accent: 'text-[#C7D2FE]',
+      tone: 'gold',
     },
     {
       label: `Paid Conversions (PKR ${feePkr})`,
@@ -76,7 +78,8 @@ export const AdminOverview: React.FC<AdminOverviewProps> = ({
       trend: '+12.1%',
       sub: `${paywallReachedCount} reached paywall`,
       icon: CheckCircle2,
-      accent: 'text-[#6EE7B7]',
+      accent: 'text-[#A5B4FC]',
+      tone: 'jade',
     },
     {
       label: 'Total Net Revenue (PKR)',
@@ -84,7 +87,8 @@ export const AdminOverview: React.FC<AdminOverviewProps> = ({
       trend: 'After Fees',
       sub: `Gross PKR ${(paidStudents.length * feePkr).toLocaleString()}`,
       icon: DollarSign,
-      accent: 'text-[#6EE7B7]',
+      accent: 'text-[#A5B4FC]',
+      tone: 'jade',
     },
     {
       label: 'Smart Learning Course Clicks',
@@ -92,7 +96,8 @@ export const AdminOverview: React.FC<AdminOverviewProps> = ({
       trend: '+24.0%',
       sub: `${studentsWithCourseClick} high-intent leads`,
       icon: GraduationCap,
-      accent: 'text-[#FEF08A]',
+      accent: 'text-[#C7D2FE]',
+      tone: 'gold',
     },
     {
       label: 'VIP Vouchers Issued / Copied',
@@ -100,17 +105,18 @@ export const AdminOverview: React.FC<AdminOverviewProps> = ({
       trend: `${vouchersCopiedOrIssued > 0 ? Math.round((vouchersCopiedCount / vouchersCopiedOrIssued) * 100) : 0}% copy`,
       sub: 'Unique SV-VIP codes (PKR 1,000)',
       icon: Award,
-      accent: 'text-[#C4B5FD]',
+      accent: 'text-[#A5B4FC]',
+      tone: 'iris',
     },
   ];
 
   // 1. 5-Stage Conversion Funnel
   const funnelStages = [
-    { label: 'Visited Landing', count: totalSessions, color: 'from-[#8B5CF6] to-[#3B82F6]' },
-    { label: 'Started AI Chat', count: chatStartedCount, color: 'from-[#C4B5FD] to-[#8B5CF6]' },
-    { label: `Reached PKR ${feePkr} Paywall`, count: paywallReachedCount, color: 'from-[#FEF08A] to-[#F59E0B]' },
-    { label: `Paid PKR ${feePkr}`, count: paidStudents.length, color: 'from-[#10B981] to-[#059669]' },
-    { label: 'Clicked Smart Learning Course', count: studentsWithCourseClick, color: 'from-[#F59E0B] to-[#10B981]' },
+    { label: 'Visited Landing', count: totalSessions, color: 'from-[#6366F1] to-[#6366F1]' },
+    { label: 'Started AI Chat', count: chatStartedCount, color: 'from-[#A5B4FC] to-[#6366F1]' },
+    { label: `Reached PKR ${feePkr} Paywall`, count: paywallReachedCount, color: 'from-[#C7D2FE] to-[#818CF8]' },
+    { label: `Paid PKR ${feePkr}`, count: paidStudents.length, color: 'from-[#818CF8] to-[#4F46E5]' },
+    { label: 'Clicked Smart Learning Course', count: studentsWithCourseClick, color: 'from-[#818CF8] to-[#818CF8]' },
   ];
 
   // 2. City-Wise Distribution
@@ -161,38 +167,63 @@ export const AdminOverview: React.FC<AdminOverviewProps> = ({
 
   return (
     <div className="space-y-6">
+      {/* Executive Hero */}
+      <div className="sv-panel sv-panel-iris rounded-2xl p-5 sm:p-6">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="sv-kicker">Executive Overview</p>
+            <h1 className="mt-1.5 font-display text-2xl font-extrabold tracking-tight text-white">
+              Command Center Pulse
+            </h1>
+            <p className="mt-1 max-w-xl text-xs leading-relaxed text-[#94A3B8]">
+              Live conversion, revenue, and student intent - refreshed from
+              Supabase telemetry.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="sv-badge-soft border-[#818CF8]/35 bg-[#818CF8]/10 text-[#A5B4FC]">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#818CF8]" />{' '}
+              Live
+            </span>
+            <span className="sv-badge-soft">PKR {feePkr} / report</span>
+            <span className="sv-badge-soft">{students.length} sessions tracked</span>
+          </div>
+        </div>
+      </div>
+
       {/* Top 6 KPI Stat Cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {kpis.map((kpi) => {
           const Icon = kpi.icon;
           return (
-            <div
-              key={kpi.label}
-              className="glass-card glass-card-hover rounded-2xl p-5"
-            >
+            <div key={kpi.label} className="sv-stat">
               <div className="flex items-start justify-between gap-3">
-                <div>
-                  <p className="text-xs font-medium text-[#94A3B8]">{kpi.label}</p>
-                  <p className="mt-2 font-mono text-2xl font-extrabold text-white">
+                <div className="min-w-0">
+                  <p className="text-[11px] font-semibold uppercase tracking-wide text-[#8b93a7]">
+                    {kpi.label}
+                  </p>
+                  <p className="mt-2 font-mono text-2xl font-extrabold tracking-tight text-white">
                     {kpi.value}
                   </p>
                 </div>
-                <div className="flex flex-col items-end gap-2">
-                  <Icon className={`h-5 w-5 ${kpi.accent}`} />
-                  <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[#10B981]">
-                    <TrendingUp className="h-3 w-3" />
-                    {kpi.trend}
-                  </span>
-                </div>
+                <span className={`sv-icon-tile sv-icon-tile-${kpi.tone}`}>
+                  <Icon className="h-4 w-4" />
+                </span>
               </div>
-              <p className="mt-2.5 text-xs text-[#94A3B8]">{kpi.sub}</p>
+              <div className="mt-3 flex items-center justify-between gap-2">
+                <p className="truncate text-[11px] text-[#8b93a7]">{kpi.sub}</p>
+                <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[10px] font-bold text-[#A5B4FC]">
+                  <TrendingUp className="h-3 w-3" />
+                  {kpi.trend}
+                </span>
+              </div>
             </div>
           );
         })}
       </div>
 
       {/* Registered User Accounts & Pay-Per-Report Vault Summary */}
-      <div className="sv-surface-card beam-gold-black beam-slow rounded-2xl p-5">
+      <div className="sv-panel rounded-2xl p-5">
         <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-3.5">
           <div>
             <h2 className="font-display text-base font-bold text-white">
@@ -220,19 +251,19 @@ export const AdminOverview: React.FC<AdminOverviewProps> = ({
           </div>
           <div className="rounded-xl border border-white/[0.08] bg-[#050508]/80 p-3.5">
             <p className="text-[11px] text-[#94A3B8]">Paid Career Checks</p>
-            <p className="mt-1 font-mono text-xl font-extrabold text-[#FEF08A]">
+            <p className="mt-1 font-mono text-xl font-extrabold text-[#C7D2FE]">
               {vaultOverview.totalPaidCareer}
             </p>
           </div>
           <div className="rounded-xl border border-white/[0.08] bg-[#050508]/80 p-3.5">
             <p className="text-[11px] text-[#94A3B8]">Paid Idea Checks</p>
-            <p className="mt-1 font-mono text-xl font-extrabold text-[#C4B5FD]">
+            <p className="mt-1 font-mono text-xl font-extrabold text-[#A5B4FC]">
               {vaultOverview.totalPaidIdea}
             </p>
           </div>
           <div className="rounded-xl border border-white/[0.08] bg-[#050508]/80 p-3.5">
             <p className="text-[11px] text-[#94A3B8]">Vault Revenue (PKR)</p>
-            <p className="mt-1 font-mono text-xl font-extrabold text-[#6EE7B7]">
+            <p className="mt-1 font-mono text-xl font-extrabold text-[#A5B4FC]">
               PKR {(vaultOverview.totalPaidReports * feePkr).toLocaleString()}
             </p>
           </div>
@@ -272,7 +303,7 @@ export const AdminOverview: React.FC<AdminOverviewProps> = ({
                     </span>
                     <div className="flex items-center gap-3 font-mono">
                       {idx > 0 && dropPct > 0 && (
-                        <span className="text-[11px] text-[#FEF08A]">
+                        <span className="text-[11px] text-[#C7D2FE]">
                           -{dropPct}% drop
                         </span>
                       )}
@@ -307,9 +338,9 @@ export const AdminOverview: React.FC<AdminOverviewProps> = ({
             <div
               className="relative flex h-40 w-40 shrink-0 items-center justify-center rounded-full"
               style={{
-                background: `conic-gradient(#8B5CF6 0deg ${mobileDeg}deg, #F59E0B ${mobileDeg}deg ${
+                background: `conic-gradient(#6366F1 0deg ${mobileDeg}deg, #818CF8 ${mobileDeg}deg ${
                   mobileDeg + laptopDeg
-                }deg, #10B981 ${mobileDeg + laptopDeg}deg 360deg)`,
+                }deg, #818CF8 ${mobileDeg + laptopDeg}deg 360deg)`,
               }}
             >
               <div className="flex h-28 w-28 flex-col items-center justify-center rounded-full bg-[#0C0B14]">
@@ -323,7 +354,7 @@ export const AdminOverview: React.FC<AdminOverviewProps> = ({
             <div className="w-full space-y-3 text-xs">
               <div className="flex items-center justify-between">
                 <span className="flex items-center gap-2 text-[#E2E8F0]">
-                  <span className="h-2.5 w-2.5 rounded-sm bg-[#8B5CF6]" />
+                  <span className="h-2.5 w-2.5 rounded-sm bg-[#6366F1]" />
                   Sirf Mobile Hai
                 </span>
                 <span className="font-mono font-bold text-white">
@@ -332,7 +363,7 @@ export const AdminOverview: React.FC<AdminOverviewProps> = ({
               </div>
               <div className="flex items-center justify-between">
                 <span className="flex items-center gap-2 text-[#E2E8F0]">
-                  <span className="h-2.5 w-2.5 rounded-sm bg-[#F59E0B]" />
+                  <span className="h-2.5 w-2.5 rounded-sm bg-[#818CF8]" />
                   Laptop / PC Hai
                 </span>
                 <span className="font-mono font-bold text-white">
@@ -341,7 +372,7 @@ export const AdminOverview: React.FC<AdminOverviewProps> = ({
               </div>
               <div className="flex items-center justify-between">
                 <span className="flex items-center gap-2 text-[#E2E8F0]">
-                  <span className="h-2.5 w-2.5 rounded-sm bg-[#10B981]" />
+                  <span className="h-2.5 w-2.5 rounded-sm bg-[#818CF8]" />
                   Jald Laptop Lunga
                 </span>
                 <span className="font-mono font-bold text-white">
@@ -369,12 +400,12 @@ export const AdminOverview: React.FC<AdminOverviewProps> = ({
               const heightPct = Math.round((count / maxCityCount) * 100);
               return (
                 <div key={city} className="flex h-full flex-col items-center justify-end gap-2">
-                  <span className="font-mono text-xs font-bold text-[#C4B5FD]">
+                  <span className="font-mono text-xs font-bold text-[#A5B4FC]">
                     {count}
                   </span>
                   <div className="w-full max-w-[44px] flex-1 flex items-end rounded-t-lg bg-white/[0.04] overflow-hidden">
                     <div
-                      className="w-full rounded-t-lg bg-gradient-to-t from-[#F59E0B] to-[#FEF08A] transition-all duration-500"
+                      className="w-full rounded-t-lg bg-gradient-to-t from-[#818CF8] to-[#C7D2FE] transition-all duration-500"
                       style={{ height: `${Math.max(10, heightPct)}%` }}
                     />
                   </div>
@@ -405,13 +436,13 @@ export const AdminOverview: React.FC<AdminOverviewProps> = ({
                     <span className="truncate font-medium text-[#E2E8F0]">
                       {trackName}
                     </span>
-                    <span className="font-mono font-bold text-[#6EE7B7] shrink-0">
+                    <span className="font-mono font-bold text-[#A5B4FC] shrink-0">
                       {count} leads
                     </span>
                   </div>
                   <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-white/[0.06]">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#10B981]"
+                      className="h-full rounded-full bg-gradient-to-r from-[#6366F1] to-[#818CF8]"
                       style={{ width: `${widthPct}%` }}
                     />
                   </div>
@@ -460,7 +491,7 @@ export const AdminOverview: React.FC<AdminOverviewProps> = ({
                   Anonymous Friend Polls, DNA Card Shares, Daily Check-Ins &amp; Referral Leaderboard
                 </p>
               </div>
-              <span className="font-mono text-xs font-bold text-[#6EE7B7]">
+              <span className="font-mono text-xs font-bold text-[#A5B4FC]">
                 {students.filter((s) => s.counselorMode === 'idea').length} Idea Mode Founders
               </span>
             </div>
@@ -468,19 +499,19 @@ export const AdminOverview: React.FC<AdminOverviewProps> = ({
             <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
               <div className="rounded-xl border border-white/[0.08] bg-[#050508]/80 p-3.5">
                 <p className="text-[11px] text-[#94A3B8]">Friend Polls Created</p>
-                <p className="mt-1 font-mono text-xl font-extrabold text-[#C4B5FD]">
+                <p className="mt-1 font-mono text-xl font-extrabold text-[#A5B4FC]">
                   {totalPolls}
                 </p>
               </div>
               <div className="rounded-xl border border-white/[0.08] bg-[#050508]/80 p-3.5">
                 <p className="text-[11px] text-[#94A3B8]">DNA Cards Shared</p>
-                <p className="mt-1 font-mono text-xl font-extrabold text-[#FEF08A]">
+                <p className="mt-1 font-mono text-xl font-extrabold text-[#C7D2FE]">
                   {totalDnaShares}
                 </p>
               </div>
               <div className="rounded-xl border border-white/[0.08] bg-[#050508]/80 p-3.5">
                 <p className="text-[11px] text-[#94A3B8]">7-Day Check-Ins</p>
-                <p className="mt-1 font-mono text-xl font-extrabold text-[#6EE7B7]">
+                <p className="mt-1 font-mono text-xl font-extrabold text-[#A5B4FC]">
                   {totalCheckins}
                 </p>
               </div>
@@ -503,7 +534,7 @@ export const AdminOverview: React.FC<AdminOverviewProps> = ({
                       key={refStudent.sessionId}
                       type="button"
                       onClick={() => onInspectStudent(refStudent)}
-                      className="flex items-center justify-between rounded-xl border border-white/[0.08] bg-[#050508]/80 px-3.5 py-2.5 text-left hover:border-[#F59E0B]/50 transition-colors"
+                      className="flex items-center justify-between rounded-xl border border-white/[0.08] bg-[#050508]/80 px-3.5 py-2.5 text-left hover:border-[#818CF8]/50 transition-colors"
                     >
                       <div className="min-w-0">
                         <p className="truncate text-xs font-bold text-white">
@@ -513,7 +544,7 @@ export const AdminOverview: React.FC<AdminOverviewProps> = ({
                           {refStudent.viralTelemetry?.referralCode} · {refStudent.city}
                         </p>
                       </div>
-                      <span className="font-mono text-xs font-bold text-[#6EE7B7] shrink-0">
+                      <span className="font-mono text-xs font-bold text-[#A5B4FC] shrink-0">
                         {refStudent.viralTelemetry?.referredCount} joined
                       </span>
                     </button>
@@ -529,7 +560,7 @@ export const AdminOverview: React.FC<AdminOverviewProps> = ({
       <div className="glass-card rounded-2xl p-6">
         <div className="flex items-center justify-between gap-4 border-b border-white/[0.08] pb-4">
           <div className="flex items-center gap-2.5">
-            <Activity className="h-4.5 w-4.5 text-[#FDE047]" />
+            <Activity className="h-4.5 w-4.5 text-[#C7D2FE]" />
             <h2 className="font-display text-base sm:text-lg font-bold text-white">
               Recent Live Activity Stream (Latest 6 Actions)
             </h2>
@@ -557,11 +588,11 @@ export const AdminOverview: React.FC<AdminOverviewProps> = ({
                   <button
                     type="button"
                     onClick={() => matchedStudent && onInspectStudent(matchedStudent)}
-                    className="font-semibold text-[#6EE7B7] hover:underline"
+                    className="font-semibold text-[#A5B4FC] hover:underline"
                   >
                     {log.studentName}
                   </button>
-                  <span className="font-mono text-[11px] text-[#FEF08A]">
+                  <span className="font-mono text-[11px] text-[#C7D2FE]">
                     {log.eventType}
                   </span>
                   <span className="text-[#E2E8F0] truncate">{log.description}</span>

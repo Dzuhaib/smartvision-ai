@@ -129,8 +129,8 @@ export const CareerMasterRevelationSection: React.FC<
       <section className="beam-prism-8 beam-thick beam-slow sv-surface-card print-surface rounded-2xl p-4 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
           <div className="min-w-0">
-            <span className="no-border-anim inline-flex items-center gap-1.5 rounded-full border border-[#F59E0B]/45 bg-[#F59E0B]/15 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#FEF08A]">
-              <Sparkles className="h-3.5 w-3.5 text-[#F59E0B] shrink-0" />
+            <span className="no-border-anim inline-flex items-center gap-1.5 rounded-full border border-[#818CF8]/45 bg-[#818CF8]/15 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#C7D2FE]">
+              <Sparkles className="h-3.5 w-3.5 text-[#818CF8] shrink-0" />
               <span>5-Part Master Revelation · Verified Executive Blueprint</span>
             </span>
             <h2 className="mt-2.5 font-display text-xl sm:text-2xl font-extrabold text-grad-gold print-text-dark break-words">
@@ -139,17 +139,17 @@ export const CareerMasterRevelationSection: React.FC<
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <span className="no-border-anim rounded-xl border border-[#8B5CF6]/45 bg-[#8B5CF6]/15 px-3 py-1.5 font-mono text-xs font-bold text-[#C4B5FD]">
+            <span className="no-border-anim rounded-xl border border-[#6366F1]/45 bg-[#6366F1]/15 px-3 py-1.5 font-mono text-xs font-bold text-[#A5B4FC]">
               RIASEC: {dossier?.riasecProfile?.topTwoCode || 'IA'}
             </span>
-            <span className="no-border-anim rounded-xl border border-[#10B981]/45 bg-[#10B981]/15 px-3 py-1.5 font-mono text-xs font-bold text-[#6EE7B7]">
+            <span className="no-border-anim rounded-xl border border-[#818CF8]/45 bg-[#818CF8]/15 px-3 py-1.5 font-mono text-xs font-bold text-[#A5B4FC]">
               VAK: {p1?.vak_sensory_profile?.dominant_channel || 'Visual-Kinesthetic'}
             </span>
           </div>
         </div>
 
         {/* Motivational Banner */}
-        <blockquote className="no-border-anim mt-4 rounded-xl border border-[#F59E0B]/35 bg-gradient-to-r from-[#F59E0B]/12 via-[#0C0B14] to-[#8B5CF6]/12 px-4 py-3.5 text-sm sm:text-[15px] italic leading-relaxed text-[#FEF3C7] break-words">
+        <blockquote className="no-border-anim mt-4 rounded-xl border border-[#818CF8]/35 bg-gradient-to-r from-[#818CF8]/12 via-[#0C0B14] to-[#6366F1]/12 px-4 py-3.5 text-sm sm:text-[15px] italic leading-relaxed text-[#C7D2FE] break-words">
           “{s(p1?.motivational_banner)}”
         </blockquote>
 
@@ -160,7 +160,7 @@ export const CareerMasterRevelationSection: React.FC<
         {/* Meta-Programs & VAK Grid */}
         <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
           <div className="no-border-anim rounded-xl border border-white/[0.08] bg-[#050508]/90 p-3.5">
-            <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#FDE047]">
+            <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#A5B4FC]">
               Motivation
             </p>
             <p className="mt-1 text-xs sm:text-sm font-semibold text-white break-words">
@@ -168,7 +168,7 @@ export const CareerMasterRevelationSection: React.FC<
             </p>
           </div>
           <div className="no-border-anim rounded-xl border border-white/[0.08] bg-[#050508]/90 p-3.5">
-            <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C4B5FD]">
+            <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#A5B4FC]">
               Reference
             </p>
             <p className="mt-1 text-xs sm:text-sm font-semibold text-white break-words">
@@ -176,7 +176,7 @@ export const CareerMasterRevelationSection: React.FC<
             </p>
           </div>
           <div className="no-border-anim rounded-xl border border-white/[0.08] bg-[#050508]/90 p-3.5">
-            <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#6EE7B7]">
+            <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#A5B4FC]">
               Focus Chunk
             </p>
             <p className="mt-1 text-xs sm:text-sm font-semibold text-white break-words">
@@ -184,15 +184,15 @@ export const CareerMasterRevelationSection: React.FC<
             </p>
           </div>
           <div className="no-border-anim rounded-xl border border-white/[0.08] bg-[#050508]/90 p-3.5">
-            <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#FDE047]">
+            <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#A5B4FC]">
               Decision Style
             </p>
             <p className="mt-1 text-xs sm:text-sm font-semibold text-white break-words">
               {styleLabel}
             </p>
           </div>
-          <div className="no-border-anim rounded-xl border border-[#10B981]/30 bg-[#10B981]/10 p-3.5">
-            <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#6EE7B7]">
+          <div className="no-border-anim rounded-xl border border-[#818CF8]/30 bg-[#818CF8]/10 p-3.5">
+            <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#A5B4FC]">
               Avg Response Pace
             </p>
             <p className="mt-1 text-xs sm:text-sm font-semibold text-white">
@@ -205,11 +205,11 @@ export const CareerMasterRevelationSection: React.FC<
       {/* PART 1: AAP KI ASAL SHAKHSIYAT KA AAINA (PSYCHOLOGICAL MIRROR) */}
       <section className="beam-gold-black beam-thick beam-slow sv-surface-card print-surface rounded-2xl p-4 sm:p-7 space-y-5">
         <div className="flex items-center gap-3 border-b border-white/[0.08] pb-4">
-          <div className="no-border-anim flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#F59E0B]/45 bg-[#F59E0B]/15 text-[#FEF08A]">
+          <div className="no-border-anim flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#818CF8]/45 bg-[#818CF8]/15 text-[#C7D2FE]">
             <Brain className="h-5 w-5" />
           </div>
           <div className="min-w-0">
-            <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#FDE047]">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#A5B4FC]">
               PART 01 · DEEP PSYCHOLOGICAL MIRROR
             </p>
             <h3 className="font-display text-lg sm:text-xl font-extrabold text-white print-text-dark break-words">
@@ -225,14 +225,14 @@ export const CareerMasterRevelationSection: React.FC<
         </div>
 
         {showSeparateTemperamentBox && (
-          <p className="no-border-anim rounded-xl border border-[#8B5CF6]/30 bg-[#8B5CF6]/10 px-4 py-3 text-sm leading-relaxed text-[#DDD6FE] break-words">
+          <p className="no-border-anim rounded-xl border border-[#6366F1]/30 bg-[#6366F1]/10 px-4 py-3 text-sm leading-relaxed text-[#DDD6FE] break-words">
             {temperamentText}
           </p>
         )}
 
         {/* What You Are Made For — Proof Cards */}
         <div>
-          <p className="mb-3 font-mono text-[11px] font-bold uppercase tracking-wider text-[#6EE7B7]">
+          <p className="mb-3 font-mono text-[11px] font-bold uppercase tracking-wider text-[#A5B4FC]">
             {isRoman
               ? 'WHAT YOU ARE MADE FOR (Aapke Jawabat Se Saboot)'
               : 'WHAT YOU ARE MADE FOR (Evidence From Your Answers)'}
@@ -241,9 +241,9 @@ export const CareerMasterRevelationSection: React.FC<
             {whatYouAreMadeFor.map((item, idx) => (
               <div
                 key={`${item?.strength_title || 'strength'}-${idx}`}
-                className="rounded-xl border border-[#F59E0B]/25 bg-[#050508]/90 p-4"
+                className="rounded-xl border border-[#818CF8]/25 bg-[#050508]/90 p-4"
               >
-                <p className="font-display text-sm sm:text-base font-bold text-[#FEF08A]">
+                <p className="font-display text-sm sm:text-base font-bold text-[#C7D2FE]">
                   {s(item?.strength_title)}
                 </p>
                 <p className="mt-1.5 text-sm leading-relaxed text-[#CBD5E1] break-words">
@@ -257,7 +257,7 @@ export const CareerMasterRevelationSection: React.FC<
         {/* Cognitive DNA Trio */}
         <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
           <div className="rounded-xl border border-white/[0.08] bg-[#0C0B14] p-4">
-            <p className="font-mono text-[10px] font-bold uppercase text-[#C4B5FD]">
+            <p className="font-mono text-[10px] font-bold uppercase text-[#A5B4FC]">
               Thinking Style
             </p>
             <p className="mt-1.5 text-sm leading-relaxed text-[#E2E8F0] break-words">
@@ -265,7 +265,7 @@ export const CareerMasterRevelationSection: React.FC<
             </p>
           </div>
           <div className="rounded-xl border border-white/[0.08] bg-[#0C0B14] p-4">
-            <p className="font-mono text-[10px] font-bold uppercase text-[#FDE047]">
+            <p className="font-mono text-[10px] font-bold uppercase text-[#A5B4FC]">
               Discipline &amp; Audit
             </p>
             <p className="mt-1.5 text-sm leading-relaxed text-[#E2E8F0] break-words">
@@ -273,7 +273,7 @@ export const CareerMasterRevelationSection: React.FC<
             </p>
           </div>
           <div className="rounded-xl border border-white/[0.08] bg-[#0C0B14] p-4">
-            <p className="font-mono text-[10px] font-bold uppercase text-[#6EE7B7]">
+            <p className="font-mono text-[10px] font-bold uppercase text-[#A5B4FC]">
               Resilience &amp; Grit
             </p>
             <p className="mt-1.5 text-sm leading-relaxed text-[#E2E8F0] break-words">
@@ -287,11 +287,11 @@ export const CareerMasterRevelationSection: React.FC<
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <section className="beam-violet-gold beam-thick beam-slow sv-surface-card print-surface rounded-2xl p-4 sm:p-7 lg:col-span-5 space-y-4">
           <div className="flex items-center gap-3 border-b border-white/[0.08] pb-3.5">
-            <div className="no-border-anim flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#8B5CF6]/45 bg-[#8B5CF6]/15 text-[#C4B5FD]">
+            <div className="no-border-anim flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#6366F1]/45 bg-[#6366F1]/15 text-[#A5B4FC]">
               <Compass className="h-5 w-5" />
             </div>
             <div>
-              <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#C4B5FD]">
+              <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#A5B4FC]">
                 PART 02 · FRICTION FORENSICS
               </p>
               <h3 className="font-display text-base sm:text-lg font-extrabold text-white print-text-dark">
@@ -300,7 +300,7 @@ export const CareerMasterRevelationSection: React.FC<
             </div>
           </div>
 
-          <p className="no-border-anim rounded-xl border border-[#10B981]/30 bg-[#10B981]/10 px-3.5 py-2.5 text-sm font-medium text-[#6EE7B7] break-words">
+          <p className="no-border-anim rounded-xl border border-[#818CF8]/30 bg-[#818CF8]/10 px-3.5 py-2.5 text-sm font-medium text-[#A5B4FC] break-words">
             {s(p2?.zero_negativity_framing_note)}
           </p>
 
@@ -309,16 +309,16 @@ export const CareerMasterRevelationSection: React.FC<
           </p>
 
           {hesitationSpikes.length > 0 && (
-            <div className="no-border-anim rounded-xl border border-[#F59E0B]/35 bg-[#050508]/95 p-3.5 space-y-2">
-              <p className="flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#FDE047]">
-                <Activity className="h-3.5 w-3.5 text-[#F59E0B]" />
+            <div className="no-border-anim rounded-xl border border-[#818CF8]/35 bg-[#050508]/95 p-3.5 space-y-2">
+              <p className="flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#A5B4FC]">
+                <Activity className="h-3.5 w-3.5 text-[#818CF8]" />
                 <span>Decision Pause &amp; Focus Insights</span>
               </p>
               <div className="flex flex-wrap gap-2">
                 {hesitationSpikes.slice(0, 3).map((spike, idx) => (
                   <span
                     key={`${spike?.questionId || 'spike'}-${idx}`}
-                    className="no-border-anim rounded-lg border border-[#F59E0B]/35 bg-[#F59E0B]/10 px-2.5 py-1 font-mono text-[11px] text-[#FEF08A]"
+                    className="no-border-anim rounded-lg border border-[#818CF8]/35 bg-[#818CF8]/10 px-2.5 py-1 font-mono text-[11px] text-[#C7D2FE]"
                   >
                     {spike?.seconds ?? 0}s pause ({s(spike?.psychologicalTrigger)})
                   </span>
@@ -328,8 +328,8 @@ export const CareerMasterRevelationSection: React.FC<
           )}
 
           {/* Mental Block Breaker */}
-          <div className="no-border-anim rounded-xl border border-[#10B981]/35 bg-[#050508]/95 p-4 space-y-2">
-            <p className="flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#6EE7B7]">
+          <div className="no-border-anim rounded-xl border border-[#818CF8]/35 bg-[#050508]/95 p-4 space-y-2">
+            <p className="flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#A5B4FC]">
               <ShieldCheck className="h-3.5 w-3.5" />
               <span>Mental Block Breaker (48-Hour Protocol)</span>
             </p>
@@ -337,11 +337,11 @@ export const CareerMasterRevelationSection: React.FC<
               <strong className="text-white">Fear Signal:</strong>{' '}
               {s(p4?.mental_block_breaker?.identified_fear)}
             </p>
-            <p className="text-sm text-[#6EE7B7] break-words">
+            <p className="text-sm text-[#A5B4FC] break-words">
               <strong className="text-white">NLP Reframe:</strong>{' '}
               {s(p4?.mental_block_breaker?.nlp_reframe)}
             </p>
-            <p className="text-sm text-[#FEF08A] break-words">
+            <p className="text-sm text-[#C7D2FE] break-words">
               <strong className="text-white">48h First Step:</strong>{' '}
               {s(p4?.mental_block_breaker?.first_small_step_48h)}
             </p>
@@ -350,11 +350,11 @@ export const CareerMasterRevelationSection: React.FC<
 
         <section className="beam-rose-gold beam-thick beam-slow sv-surface-card print-surface rounded-2xl p-4 sm:p-7 lg:col-span-7 space-y-4">
           <div className="flex items-center gap-3 border-b border-white/[0.08] pb-3.5">
-            <div className="no-border-anim flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#F59E0B]/45 bg-[#F59E0B]/15 text-[#FEF08A]">
+            <div className="no-border-anim flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#818CF8]/45 bg-[#818CF8]/15 text-[#C7D2FE]">
               <ShieldAlert className="h-5 w-5" />
             </div>
             <div>
-              <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#FDE047]">
+              <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#A5B4FC]">
                 PART 03 · BLIND SPOTS &amp; SELF-SABOTAGE ANTIDOTES
               </p>
               <h3 className="font-display text-base sm:text-lg font-extrabold text-white print-text-dark">
@@ -371,7 +371,7 @@ export const CareerMasterRevelationSection: React.FC<
                 key={`${trap?.trap_title || 'trap'}-${idx}`}
                 className="rounded-xl border border-white/[0.08] bg-[#050508]/90 p-4 space-y-2"
               >
-                <p className="font-display text-sm sm:text-base font-bold text-[#FEF08A]">
+                <p className="font-display text-sm sm:text-base font-bold text-[#C7D2FE]">
                   {s(trap?.trap_title)}
                 </p>
                 <p className="text-sm leading-relaxed text-[#CBD5E1] break-words">
@@ -380,7 +380,7 @@ export const CareerMasterRevelationSection: React.FC<
                   </strong>{' '}
                   {s(trap?.honest_diagnosis)}
                 </p>
-                <p className="no-border-anim rounded-lg border border-[#10B981]/30 bg-[#10B981]/10 px-3 py-2 text-sm leading-relaxed text-[#6EE7B7] break-words">
+                <p className="no-border-anim rounded-lg border border-[#818CF8]/30 bg-[#818CF8]/10 px-3 py-2 text-sm leading-relaxed text-[#A5B4FC] break-words">
                   <strong className="text-white">
                     {isRoman ? 'Torne Ka Tareeqa:' : 'Antidote:'}
                   </strong>{' '}
@@ -396,11 +396,11 @@ export const CareerMasterRevelationSection: React.FC<
       <section className="beam-jade-gold beam-thick beam-slow sv-surface-card print-surface rounded-2xl p-4 sm:p-7 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
           <div className="flex items-center gap-3">
-            <div className="no-border-anim flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#10B981]/45 bg-[#10B981]/15 text-[#6EE7B7]">
+            <div className="no-border-anim flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#818CF8]/45 bg-[#818CF8]/15 text-[#A5B4FC]">
               <Target className="h-5 w-5" />
             </div>
             <div>
-              <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#6EE7B7]">
+              <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#A5B4FC]">
                 PART 04 · HYPER-ALIGNED PATHS &amp; ANTI-FIT PROTECTION
               </p>
               <h3 className="font-display text-lg sm:text-xl font-extrabold text-white print-text-dark">
@@ -418,14 +418,14 @@ export const CareerMasterRevelationSection: React.FC<
             return (
               <div
                 key={`${path?.path_title || 'path'}-${idx}`}
-                className="flex flex-col justify-between rounded-2xl border border-[#F59E0B]/30 bg-[#050508]/95 p-4 sm:p-5 space-y-3"
+                className="flex flex-col justify-between rounded-2xl border border-[#818CF8]/30 bg-[#050508]/95 p-4 sm:p-5 space-y-3"
               >
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="no-border-anim rounded-full border border-[#F59E0B]/45 bg-[#F59E0B]/15 px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#FEF08A]">
+                    <span className="no-border-anim rounded-full border border-[#818CF8]/45 bg-[#818CF8]/15 px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#C7D2FE]">
                       #{idx + 1} Match
                     </span>
-                    <span className="font-display text-sm font-extrabold text-[#6EE7B7]">
+                    <span className="font-display text-sm font-extrabold text-[#A5B4FC]">
                       {s(path?.match_score)}
                     </span>
                   </div>
@@ -437,12 +437,12 @@ export const CareerMasterRevelationSection: React.FC<
                       {s(p3Career.why_it_fits_your_soul)}
                     </p>
                   )}
-                  <div className="no-border-anim rounded-lg border border-[#8B5CF6]/30 bg-[#8B5CF6]/10 p-3 text-xs sm:text-sm leading-relaxed text-[#DDD6FE] break-words">
+                  <div className="no-border-anim rounded-lg border border-[#6366F1]/30 bg-[#6366F1]/10 p-3 text-xs sm:text-sm leading-relaxed text-[#DDD6FE] break-words">
                     <strong className="text-white">Psychological Price Tag:</strong>{' '}
                     {s(path?.psychological_price_tag)}
                   </div>
                   <p className="text-xs sm:text-sm leading-relaxed text-[#E2E8F0] break-words">
-                    <strong className="text-[#FEF08A]">Why You Outperform:</strong>{' '}
+                    <strong className="text-[#C7D2FE]">Why You Outperform:</strong>{' '}
                     {s(path?.why_you_will_outperform)}
                   </p>
                 </div>
@@ -450,11 +450,11 @@ export const CareerMasterRevelationSection: React.FC<
                 {p3Career && (
                   <div className="border-t border-white/[0.08] pt-3 text-xs space-y-1 text-[#94A3B8]">
                     <p className="break-words">
-                      <strong className="text-[#6EE7B7]">Timeline:</strong>{' '}
+                      <strong className="text-[#A5B4FC]">Timeline:</strong>{' '}
                       {s(p3Career.earning_timeline)}
                     </p>
                     <p className="break-words">
-                      <strong className="text-[#FDE047]">Market Scope:</strong>{' '}
+                      <strong className="text-[#A5B4FC]">Market Scope:</strong>{' '}
                       {s(p3Career.pakistani_market_scope)}
                     </p>
                   </div>
@@ -509,11 +509,11 @@ export const CareerMasterRevelationSection: React.FC<
       <section className="beam-gold-black beam-thick beam-slow sv-surface-card print-surface rounded-2xl p-4 sm:p-7 space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
           <div className="flex items-center gap-3">
-            <div className="no-border-anim flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#F59E0B]/45 bg-[#F59E0B]/15 text-[#FEF08A]">
+            <div className="no-border-anim flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#818CF8]/45 bg-[#818CF8]/15 text-[#C7D2FE]">
               <Flame className="h-5 w-5" />
             </div>
             <div>
-              <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#FDE047]">
+              <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#A5B4FC]">
                 PART 05 · 90-DAY IGNITION &amp; SMART LEARNING PRESCRIPTION
               </p>
               <h3 className="font-display text-lg sm:text-xl font-extrabold text-white print-text-dark">
@@ -527,24 +527,24 @@ export const CareerMasterRevelationSection: React.FC<
 
         {/* 90-Day Ignition Roadmap */}
         <div className="grid grid-cols-1 gap-3.5 md:grid-cols-3">
-          <div className="rounded-xl border border-[#F59E0B]/30 bg-[#050508]/95 p-4">
-            <span className="no-border-anim inline-block rounded-md border border-[#F59E0B]/40 bg-[#F59E0B]/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#FEF08A]">
+          <div className="rounded-xl border border-[#818CF8]/30 bg-[#050508]/95 p-4">
+            <span className="no-border-anim inline-block rounded-md border border-[#818CF8]/40 bg-[#818CF8]/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#C7D2FE]">
               DAYS 1–30 · FOUNDATION
             </span>
             <p className="mt-2.5 text-sm leading-relaxed text-[#E2E8F0] break-words">
               {s(roadmap90?.days_1_to_30_foundation)}
             </p>
           </div>
-          <div className="rounded-xl border border-[#8B5CF6]/30 bg-[#050508]/95 p-4">
-            <span className="no-border-anim inline-block rounded-md border border-[#8B5CF6]/40 bg-[#8B5CF6]/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#C4B5FD]">
+          <div className="rounded-xl border border-[#6366F1]/30 bg-[#050508]/95 p-4">
+            <span className="no-border-anim inline-block rounded-md border border-[#6366F1]/40 bg-[#6366F1]/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#A5B4FC]">
               DAYS 31–60 · REAL-WORLD PROOF
             </span>
             <p className="mt-2.5 text-sm leading-relaxed text-[#E2E8F0] break-words">
               {s(roadmap90?.days_31_to_60_real_world_proof)}
             </p>
           </div>
-          <div className="rounded-xl border border-[#10B981]/30 bg-[#050508]/95 p-4">
-            <span className="no-border-anim inline-block rounded-md border border-[#10B981]/40 bg-[#10B981]/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#6EE7B7]">
+          <div className="rounded-xl border border-[#818CF8]/30 bg-[#050508]/95 p-4">
+            <span className="no-border-anim inline-block rounded-md border border-[#818CF8]/40 bg-[#818CF8]/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#A5B4FC]">
               DAYS 61–90 · POSITIONING &amp; LAUNCH
             </span>
             <p className="mt-2.5 text-sm leading-relaxed text-[#E2E8F0] break-words">
@@ -554,10 +554,10 @@ export const CareerMasterRevelationSection: React.FC<
         </div>
 
         {/* Smart Learning Prescription Card */}
-        <div className="rounded-2xl border border-[#F59E0B]/45 bg-gradient-to-br from-[#F59E0B]/12 via-[#0C0B14] to-[#10B981]/10 p-4 sm:p-6 space-y-4">
+        <div className="rounded-2xl border border-[#818CF8]/45 bg-gradient-to-br from-[#818CF8]/12 via-[#0C0B14] to-[#818CF8]/10 p-4 sm:p-6 space-y-4">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0">
-              <span className="no-border-anim inline-flex items-center gap-1.5 rounded-full border border-[#F59E0B]/45 bg-[#F59E0B]/20 px-3 py-0.5 font-mono text-[10px] font-bold uppercase text-[#FEF08A]">
+              <span className="no-border-anim inline-flex items-center gap-1.5 rounded-full border border-[#818CF8]/45 bg-[#818CF8]/20 px-3 py-0.5 font-mono text-[10px] font-bold uppercase text-[#C7D2FE]">
                 <GraduationCap className="h-3.5 w-3.5 shrink-0" />
                 <span>
                   Smart Learning Prescription · {s(sl?.recommendation_type)}
@@ -567,7 +567,7 @@ export const CareerMasterRevelationSection: React.FC<
                 {s(sl?.primary_deal)}
               </h4>
               {sl?.secondary_deal && sl.secondary_deal !== 'None' && (
-                <p className="mt-0.5 text-xs sm:text-sm text-[#6EE7B7] break-words">
+                <p className="mt-0.5 text-xs sm:text-sm text-[#A5B4FC] break-words">
                   Complementary Deal: <strong>{s(sl.secondary_deal)}</strong>
                 </p>
               )}
@@ -591,7 +591,7 @@ export const CareerMasterRevelationSection: React.FC<
                 key={`${course}-${idx}`}
                 className={`no-border-anim rounded-lg border px-2.5 py-1 text-xs font-semibold ${
                   idx < 3
-                    ? 'border-[#F59E0B]/50 bg-[#F59E0B]/15 text-[#FEF08A]'
+                    ? 'border-[#818CF8]/50 bg-[#818CF8]/15 text-[#C7D2FE]'
                     : 'border-white/[0.12] bg-[#050508] text-[#CBD5E1]'
                 }`}
               >
@@ -606,39 +606,39 @@ export const CareerMasterRevelationSection: React.FC<
 
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
             <div className="no-border-anim rounded-xl border border-white/[0.08] bg-[#050508]/90 p-3.5 text-sm text-[#CBD5E1] break-words">
-              <strong className="text-[#FDE047]">IKIGAI Missing Piece:</strong>{' '}
+              <strong className="text-[#A5B4FC]">IKIGAI Missing Piece:</strong>{' '}
               {s(p4?.ikigai_and_learning_strategy?.missing_ikigai_piece)}
             </div>
             <div className="no-border-anim rounded-xl border border-white/[0.08] bg-[#050508]/90 p-3.5 text-sm text-[#CBD5E1] break-words">
-              <strong className="text-[#6EE7B7]">Drop-Off Risk &amp; Fix:</strong>{' '}
+              <strong className="text-[#A5B4FC]">Drop-Off Risk &amp; Fix:</strong>{' '}
               {s(p4?.ikigai_and_learning_strategy?.drop_off_risk_and_fix)}
             </div>
           </div>
 
-          <p className="text-sm font-semibold text-[#FEF08A] break-words">
+          <p className="text-sm font-semibold text-[#C7D2FE] break-words">
             ▶ {s(sl?.recommended_next_step)}
           </p>
         </div>
 
         {/* 6-Month Action Plan (with Month 3 Smart Learning Internship) */}
         <div className="space-y-3">
-          <p className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider text-[#C4B5FD]">
-            <Layers className="h-4 w-4 text-[#8B5CF6] shrink-0" />
+          <p className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider text-[#A5B4FC]">
+            <Layers className="h-4 w-4 text-[#6366F1] shrink-0" />
             <span>
               6-Month Ecosystem Execution Plan (Months 1–2 Training → Month 3 Smart Learning Internship → Months 4–6 Launch)
             </span>
           </p>
           <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
             <div className="rounded-xl border border-white/[0.08] bg-[#050508]/90 p-4">
-              <p className="font-display text-sm font-bold text-[#FEF08A]">
+              <p className="font-display text-sm font-bold text-[#C7D2FE]">
                 Months 1–2 · Practical Training
               </p>
               <p className="mt-1.5 text-sm leading-relaxed text-[#CBD5E1] break-words">
                 {s(ap?.months_1_to_2_learning)}
               </p>
             </div>
-            <div className="rounded-xl border border-[#10B981]/35 bg-[#10B981]/10 p-4">
-              <p className="font-display text-sm font-bold text-[#6EE7B7]">
+            <div className="rounded-xl border border-[#818CF8]/35 bg-[#818CF8]/10 p-4">
+              <p className="font-display text-sm font-bold text-[#A5B4FC]">
                 Month 3 · Smart Learning Hands-On Internship
               </p>
               <p className="mt-1.5 text-sm leading-relaxed text-[#E2E8F0] break-words">
@@ -646,7 +646,7 @@ export const CareerMasterRevelationSection: React.FC<
               </p>
             </div>
             <div className="rounded-xl border border-white/[0.08] bg-[#050508]/90 p-4">
-              <p className="font-display text-sm font-bold text-[#C4B5FD]">
+              <p className="font-display text-sm font-bold text-[#A5B4FC]">
                 Months 4–6 · Sales &amp; Marketing Launch
               </p>
               <p className="mt-1.5 text-sm leading-relaxed text-[#CBD5E1] break-words">
@@ -658,8 +658,8 @@ export const CareerMasterRevelationSection: React.FC<
 
         {/* All 7 Earning Channels + First $100/Month Milestone */}
         <div className="space-y-3">
-          <p className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider text-[#6EE7B7]">
-            <TrendingUp className="h-4 w-4 text-[#10B981] shrink-0" />
+          <p className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider text-[#A5B4FC]">
+            <TrendingUp className="h-4 w-4 text-[#818CF8] shrink-0" />
             <span>All 7 Verified Earning Channels</span>
           </p>
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
@@ -668,25 +668,25 @@ export const CareerMasterRevelationSection: React.FC<
                 key={`${channel}-${idx}`}
                 className="no-border-anim flex items-center gap-2 rounded-xl border border-white/[0.08] bg-[#050508]/90 px-3.5 py-2.5 text-xs sm:text-sm text-[#E2E8F0]"
               >
-                <Briefcase className="h-3.5 w-3.5 shrink-0 text-[#F59E0B]" />
+                <Briefcase className="h-3.5 w-3.5 shrink-0 text-[#818CF8]" />
                 <span className="break-words">{s(channel)}</span>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="no-border-anim rounded-xl border border-[#F59E0B]/40 bg-[#F59E0B]/10 p-4 text-sm leading-relaxed text-[#FEF3C7] break-words">
-          <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#FDE047]">
+        <div className="no-border-anim rounded-xl border border-[#818CF8]/40 bg-[#818CF8]/10 p-4 text-sm leading-relaxed text-[#C7D2FE] break-words">
+          <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#A5B4FC]">
             First $100/Month Realistic Milestone
           </p>
           <p className="mt-1">{s(p4?.earning_milestone_timeline)}</p>
         </div>
 
         {/* Physical Counseling CTA */}
-        <div className="no-border-anim flex flex-col justify-between gap-4 rounded-2xl border border-[#10B981]/45 bg-gradient-to-r from-[#10B981]/15 via-[#0C0B14] to-[#F59E0B]/15 p-4 sm:flex-row sm:items-center sm:p-5">
+        <div className="no-border-anim flex flex-col justify-between gap-4 rounded-2xl border border-[#818CF8]/45 bg-gradient-to-r from-[#818CF8]/15 via-[#0C0B14] to-[#818CF8]/15 p-4 sm:flex-row sm:items-center sm:p-5">
           <div className="space-y-1 min-w-0">
-            <p className="flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[#6EE7B7]">
-              <MapPin className="h-3.5 w-3.5 text-[#10B981] shrink-0" />
+            <p className="flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[#A5B4FC]">
+              <MapPin className="h-3.5 w-3.5 text-[#818CF8] shrink-0" />
               <span>Smart Learning Institute · {SMART_LEARNING_CAMPUS_ADDRESS}</span>
             </p>
             <p className="text-sm leading-relaxed text-[#E2E8F0] break-words">

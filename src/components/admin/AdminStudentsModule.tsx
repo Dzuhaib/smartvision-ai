@@ -155,7 +155,7 @@ export const AdminStudentsModule: React.FC<AdminStudentsModuleProps> = ({
                 value={localSearch}
                 onChange={(e) => setLocalSearch(e.target.value)}
                 placeholder="Search student name, city, SV-VIP code, or any Q&A answer..."
-                className="h-10 w-full rounded-xl border border-white/[0.1] bg-[#050508] pl-10 pr-4 text-xs text-white placeholder-[#94A3B8]/60 focus:border-[#F59E0B] focus:outline-none"
+                className="h-10 w-full rounded-xl border border-white/[0.1] bg-[#050508] pl-10 pr-4 text-xs text-white placeholder-[#94A3B8]/60 focus:border-[#818CF8] focus:outline-none"
               />
             </div>
 
@@ -164,7 +164,7 @@ export const AdminStudentsModule: React.FC<AdminStudentsModuleProps> = ({
                 value={deviceFilter}
                 onChange={(e) => setDeviceFilter(e.target.value)}
                 aria-label="Filter by device"
-                className="h-10 w-full rounded-xl border border-white/[0.1] bg-[#050508] px-3 text-xs text-white focus:border-[#F59E0B] focus:outline-none"
+                className="h-10 w-full rounded-xl border border-white/[0.1] bg-[#050508] px-3 text-xs text-white focus:border-[#818CF8] focus:outline-none"
               >
                 <option value="All">All Devices</option>
                 <option value="Mobile Only">Mobile Only</option>
@@ -177,7 +177,7 @@ export const AdminStudentsModule: React.FC<AdminStudentsModuleProps> = ({
                 value={educationFilter}
                 onChange={(e) => setEducationFilter(e.target.value)}
                 aria-label="Filter by education"
-                className="h-10 w-full rounded-xl border border-white/[0.1] bg-[#050508] px-3 text-xs text-white focus:border-[#F59E0B] focus:outline-none"
+                className="h-10 w-full rounded-xl border border-white/[0.1] bg-[#050508] px-3 text-xs text-white focus:border-[#818CF8] focus:outline-none"
               >
                 <option value="All">All Education</option>
                 <option value="Matric">Matric</option>
@@ -223,7 +223,7 @@ export const AdminStudentsModule: React.FC<AdminStudentsModuleProps> = ({
           <h2 className="font-display text-base font-bold text-white">
             Students &amp; Complete 7-Submit (27-Q) Psychometric Inspector
           </h2>
-          <span className="font-mono text-xs text-[#FEF08A]">
+          <span className="font-mono text-xs text-[#C7D2FE]">
             Showing {filtered.length} of {careerStudents.length} students
           </span>
         </div>
@@ -254,12 +254,12 @@ export const AdminStudentsModule: React.FC<AdminStudentsModuleProps> = ({
                     s.reportStatus === 'Published to Vault'
                       ? {
                           label: 'Published to Vault',
-                          cls: 'border-[#10B981]/40 bg-[#10B981]/15 text-[#10B981]',
+                          cls: 'border-[#818CF8]/40 bg-[#818CF8]/15 text-[#818CF8]',
                         }
                       : s.reportStatus === 'Generated' || s.adminGeneratedReport?.content
                       ? {
                           label: 'Generated',
-                          cls: 'border-[#6EE7B7]/40 bg-[#10B981]/15 text-[#6EE7B7]',
+                          cls: 'border-[#A5B4FC]/40 bg-[#818CF8]/15 text-[#A5B4FC]',
                         }
                       : {
                           label: 'Pending',
@@ -287,7 +287,7 @@ export const AdminStudentsModule: React.FC<AdminStudentsModuleProps> = ({
                         <div className="flex items-center gap-2">
                           <p className="font-semibold text-white">{s.name}</p>
                           {s.isRealUser && (
-                            <span className="rounded bg-[#10B981]/20 px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#10B981]">
+                            <span className="rounded bg-[#818CF8]/20 px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#818CF8]">
                               LIVE
                             </span>
                           )}
@@ -301,7 +301,7 @@ export const AdminStudentsModule: React.FC<AdminStudentsModuleProps> = ({
                         <p className="truncate text-[11px] text-[#94A3B8]">{s.device}</p>
                       </td>
                       <td className="px-4 py-3.5 whitespace-nowrap">
-                        <span className="font-mono font-bold text-[#FEF08A]">
+                        <span className="font-mono font-bold text-[#C7D2FE]">
                           Submit {submitNum}/10
                         </span>
                         <p className="text-[11px] text-[#94A3B8]">
@@ -312,9 +312,9 @@ export const AdminStudentsModule: React.FC<AdminStudentsModuleProps> = ({
                         <span
                           className={`rounded-md border px-2 py-1 text-[11px] font-semibold ${
                             s.status === 'Paid (PKR 99)'
-                              ? 'border-[#10B981]/40 bg-[#10B981]/15 text-[#6EE7B7]'
+                              ? 'border-[#818CF8]/40 bg-[#818CF8]/15 text-[#A5B4FC]'
                               : s.status === 'Pending Verification'
-                              ? 'border-[#F59E0B]/40 bg-[#F59E0B]/15 text-[#FEF08A]'
+                              ? 'border-[#818CF8]/40 bg-[#818CF8]/15 text-[#C7D2FE]'
                               : 'border-white/[0.1] bg-[#050508] text-[#94A3B8]'
                           }`}
                         >
@@ -333,7 +333,7 @@ export const AdminStudentsModule: React.FC<AdminStudentsModuleProps> = ({
                             {reportBadge.label}
                           </span>
                           {isAuditLocked && (
-                            <span className="inline-flex items-center gap-1 rounded border border-[#F59E0B]/45 bg-[#F59E0B]/15 px-2 py-0.5 font-mono text-[10px] font-bold text-[#FEF08A]">
+                            <span className="inline-flex items-center gap-1 rounded border border-[#818CF8]/45 bg-[#818CF8]/15 px-2 py-0.5 font-mono text-[10px] font-bold text-[#C7D2FE]">
                               <Clock className="h-3 w-3" />
                               Audit: {remLabel}
                             </span>
@@ -355,7 +355,7 @@ export const AdminStudentsModule: React.FC<AdminStudentsModuleProps> = ({
                           <button
                             type="button"
                             onClick={() => onInspectStudent(s)}
-                            className="btn-prestige no-border-anim inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-semibold text-[#FEF08A]"
+                            className="btn-prestige no-border-anim inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-semibold text-[#C7D2FE]"
                           >
                             <span>Inspect Dossier</span>
                             <ArrowRight className="h-3.5 w-3.5" />

@@ -10,6 +10,8 @@ import {
   Lightbulb,
   LogOut,
   Menu,
+  PanelLeftClose,
+  PanelLeftOpen,
   RefreshCw,
   Search,
   Settings,
@@ -371,6 +373,23 @@ export const SuperAdminDashboard: React.FC<SuperAdminDashboardProps> = ({
   const [config, setConfig] = useState<CounselorConfig>(DEFAULT_COUNSELOR_CONFIG);
   const [globalSearch, setGlobalSearch] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(() => {
+    try {
+      return window.localStorage.getItem('sv_admin_sidebar_collapsed_v1') === '1';
+    } catch {
+      return false;
+    }
+  });
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(
+        'sv_admin_sidebar_collapsed_v1',
+        sidebarCollapsed ? '1' : '0'
+      );
+    } catch {
+      /* ignore storage errors */
+    }
+  }, [sidebarCollapsed]);
   const [inspectedStudent, setInspectedStudent] =
     useState<AdminStudentRecord | null>(null);
   const [vaultOverview, setVaultOverview] = useState<AdminVaultOverview>(() =>
@@ -795,82 +814,143 @@ export const SuperAdminDashboard: React.FC<SuperAdminDashboardProps> = ({
     { id: 'settings', label: 'Settings & APIs', icon: Settings },
   ];
 
-  const renderSidebarContent = () => (
-    <div className="flex h-full flex-col justify-between p-4">
-      <div>
-        <div className="mb-6 flex items-center justify-between gap-2 px-2">
-          <div className="flex items-center gap-2.5 min-w-0">
+  const renderSidebarContent = (collapsed: boolean) => (
+    <div className="flex h-full min-h-0 flex-col">
+      {/* Brand + collapse controls */}
+      <div
+        className={`flex shrink-0 items-center gap-2 px-3 py-4 ${
+          collapsed ? 'justify-center' : 'justify-between'
+        }`}
+      >
+        {collapsed ? (
+          <button
+            type="button"
+            onClick={() => setSidebarCollapsed(false)}
+            title="Expand menu"
+            aria-label="Expand menu"
+            className="relative inline-flex"
+          >
             <img
               src="/smart-vision-logo.png"
               alt="Smart Vision AI"
-              className="w-9 h-9 shrink-0 rounded-full object-cover border border-amber-400/50 shadow-[0_0_15px_rgba(245,158,11,0.35)]"
+              className="h-9 w-9 shrink-0 rounded-full border border-[#818CF8]/40 object-cover shadow-[0_0_14px_rgba(99,102,241,0.35)]"
             />
+            <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#0C0B14] bg-[#818CF8]" />
+          </button>
+        ) : (
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="relative inline-flex">
+              <img
+                src="/smart-vision-logo.png"
+                alt="Smart Vision AI"
+                className="h-10 w-10 shrink-0 rounded-full border border-[#818CF8]/40 object-cover shadow-[0_0_16px_rgba(99,102,241,0.32)]"
+              />
+              <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-[#0C0B14] bg-[#818CF8]" />
+            </span>
             <div className="min-w-0">
-              <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-grad-gold">
-                Smart Vision OS
+              <p className="font-mono text-[9px] font-bold uppercase tracking-[0.22em] text-[#A5B4FC]">
+                Command Center
               </p>
               <h1 className="truncate font-display text-sm font-extrabold text-white">
-                Smart Vision AI Counselor
+                Smart Vision AI
               </h1>
             </div>
           </div>
+        )}
+
+        {!collapsed && (
           <button
             type="button"
-            onClick={() => setMobileMenuOpen(false)}
-            className="rounded-lg p-1.5 text-[#94A3B8] hover:text-white lg:hidden"
-            aria-label="Close sidebar"
+            onClick={() => setSidebarCollapsed(true)}
+            title="Collapse to icons"
+            aria-label="Collapse menu to icons"
+            className="hidden rounded-lg p-1.5 text-[#94A3B8] transition-colors hover:bg-white/[0.06] hover:text-white lg:inline-flex"
           >
-            <X className="h-4 w-4" />
+            <PanelLeftClose className="h-4 w-4" />
           </button>
-        </div>
+        )}
 
-        <nav className="space-y-1.5">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            const active = activeModule === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => {
-                  setActiveModule(item.id);
-                  setMobileMenuOpen(false);
-                }}
-                className={`flex w-full items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-left text-xs font-bold transition-all whitespace-nowrap ${
-                  active
-                    ? 'bg-gradient-to-r from-[#FEF08A] via-[#F59E0B] to-[#D97706] text-[#050508] shadow-[0_0_24px_rgba(245,158,11,0.3)]'
-                    : 'text-[#94A3B8] hover:bg-white/[0.04] hover:text-white'
+        <button
+          type="button"
+          onClick={() => setMobileMenuOpen(false)}
+          className="rounded-lg p-1.5 text-[#94A3B8] hover:text-white lg:hidden"
+          aria-label="Close sidebar"
+        >
+          <X className="h-4 w-4" />
+        </button>
+      </div>
+
+      <div className="sv-divider mx-3" />
+
+      {/* Scrollable navigation */}
+      <nav className="sv-admin-scroll mt-2 min-h-0 flex-1 space-y-1 overflow-y-auto px-2 pb-2">
+        {navItems.map((item) => {
+          const Icon = item.icon;
+          const active = activeModule === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => {
+                setActiveModule(item.id);
+                setMobileMenuOpen(false);
+              }}
+              data-active={active}
+              title={collapsed ? item.label : undefined}
+              aria-label={collapsed ? item.label : undefined}
+              aria-pressed={active}
+              className={`sv-admin-nav-item whitespace-nowrap ${
+                collapsed ? 'justify-center' : 'justify-between'
+              }`}
+            >
+              <span
+                className={`flex min-w-0 items-center truncate ${
+                  collapsed ? 'justify-center' : 'gap-3'
                 }`}
               >
-                <span className="flex items-center gap-3 min-w-0 truncate">
-                  <Icon className="h-4 w-4 shrink-0" />
-                  <span className="truncate">{item.label}</span>
-                </span>
-                {typeof item.badgeCount === 'number' && item.badgeCount > 0 && (
+                <Icon className="sv-nav-glyph h-4 w-4 shrink-0" />
+                {!collapsed && <span className="truncate">{item.label}</span>}
+              </span>
+              {!collapsed &&
+                typeof item.badgeCount === 'number' &&
+                item.badgeCount > 0 && (
                   <span
                     className={`shrink-0 rounded-full px-2 py-0.5 font-mono text-[10px] font-extrabold ${
                       active
-                        ? 'bg-[#050508] text-[#FEF08A]'
-                        : 'bg-[#F59E0B] text-[#050508]'
+                        ? 'bg-[#050508] text-[#C7D2FE]'
+                        : 'bg-[#818CF8] text-[#050508]'
                     }`}
                   >
                     {item.badgeCount}
                   </span>
                 )}
-              </button>
-            );
-          })}
-        </nav>
-      </div>
+              {collapsed &&
+                typeof item.badgeCount === 'number' &&
+                item.badgeCount > 0 && (
+                  <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-[#818CF8]" />
+                )}
+            </button>
+          );
+        })}
+      </nav>
 
-      <div className="border-t border-white/[0.08] pt-4">
+      {/* Pinned footer — always reachable */}
+      <div className="shrink-0 border-t border-white/[0.08] p-2.5">
         <button
           type="button"
           onClick={handleAdminLogout}
-          className="btn-prestige no-border-anim flex w-full items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-xs font-semibold transition-colors"
+          title={collapsed ? 'Logout & Exit to Website' : undefined}
+          aria-label="Logout & Exit to Website"
+          className={`btn-prestige no-border-anim flex w-full items-center rounded-xl py-2.5 text-xs font-semibold transition-colors ${
+            collapsed ? 'justify-center px-0' : 'gap-2.5 px-3.5'
+          }`}
         >
-          <LogOut className="h-4 w-4 text-[#FDE047]" />
-          <span>Logout &amp; Exit to Website</span>
+          <LogOut className="h-4 w-4 shrink-0 text-[#C7D2FE]" />
+          {!collapsed && (
+            <span className="text-left leading-tight">
+              Logout &amp; Exit to Website
+            </span>
+          )}
         </button>
       </div>
     </div>
@@ -889,27 +969,44 @@ export const SuperAdminDashboard: React.FC<SuperAdminDashboardProps> = ({
       ? logs.filter((l) => scopedSessionIds.has(l.sessionId))
       : logs;
 
+  const activeNavItem = navItems.find((item) => item.id === activeModule);
+
   return (
     <div className="bg-obsidian-grid min-h-screen flex text-[#E2E8F0]">
       {/* Desktop Left Sidebar (260px) */}
-      <aside className="hidden lg:block w-[260px] shrink-0 border-r border-white/[0.08] bg-[#0C0B14]/95 backdrop-blur-xl sticky top-0 h-screen">
-        {renderSidebarContent()}
+      <aside
+        className={`sticky top-0 hidden h-screen shrink-0 overflow-hidden border-r border-white/[0.08] bg-[#0C0B14]/95 backdrop-blur-xl transition-[width] duration-300 ease-out lg:block ${
+          sidebarCollapsed ? 'w-[74px]' : 'w-[260px]'
+        }`}
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 left-1/2 h-56 w-56 -translate-x-1/2 rounded-full bg-[#818CF8]/10 blur-[90px]"
+        />
+        <div className="relative h-full">
+          {renderSidebarContent(sidebarCollapsed)}
+        </div>
       </aside>
 
-      {/* Mobile / Tablet Slide-Over Drawer */}
+      {/* Mobile drawer */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 flex lg:hidden bg-[#050508]/80 backdrop-blur-sm">
-          <aside className="w-[260px] h-full border-r border-white/[0.1] bg-[#0C0B14]">
-            {renderSidebarContent()}
+        <div className="fixed inset-0 z-50 flex lg:hidden">
+          <aside className="h-full w-[280px] max-w-[84vw] border-r border-white/[0.1] bg-[#0C0B14] shadow-2xl">
+            {renderSidebarContent(false)}
           </aside>
-          <div className="flex-1" onClick={() => setMobileMenuOpen(false)} />
+          <button
+            type="button"
+            aria-label="Close menu"
+            className="flex-1 bg-[#050508]/75 backdrop-blur-sm"
+            onClick={() => setMobileMenuOpen(false)}
+          />
         </div>
       )}
 
       {/* Main Content Shell */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Top Admin Header */}
-        <header className="sticky top-0 z-30 border-b border-white/[0.08] bg-[#050508]/90 px-4 py-3.5 backdrop-blur-xl sm:px-6">
+        <header className="sticky top-0 z-30 border-b border-white/[0.08] bg-[#08070E]/85 px-4 py-3 backdrop-blur-xl sm:px-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <button
@@ -921,14 +1018,22 @@ export const SuperAdminDashboard: React.FC<SuperAdminDashboardProps> = ({
                 <Menu className="h-4 w-4" />
               </button>
 
-              <div className="relative w-48 sm:w-72">
-                <Search className="absolute left-3 top-2.5 h-4 w-4 text-[#94A3B8]" />
+              <div className="hidden flex-col leading-tight md:flex">
+                <span className="sv-kicker text-[9px]">Command Center</span>
+                <span className="font-display text-sm font-bold text-white">
+                  {activeNavItem?.label ?? 'Overview'}
+                </span>
+              </div>
+              <div className="hidden h-8 w-px bg-white/10 md:block" />
+
+              <div className="relative w-44 sm:w-72">
+                <Search className="absolute left-3 top-2.5 h-4 w-4 text-[#8b93a7]" />
                 <input
                   type="text"
                   value={globalSearch}
                   onChange={(e) => setGlobalSearch(e.target.value)}
                   placeholder="Live search students, cities, logs..."
-                  className="h-9 w-full rounded-xl border border-white/[0.1] bg-[#0C0B14] pl-9 pr-3 text-xs text-white placeholder-[#94A3B8]/60 focus:border-[#F59E0B] focus:outline-none"
+                  className="h-9 w-full rounded-xl border border-white/[0.1] bg-[#0C0B14] pl-9 pr-3 text-xs text-white placeholder-[#64748b] transition-colors focus:border-[#818CF8] focus:outline-none focus:ring-2 focus:ring-[#818CF8]/20"
                 />
               </div>
             </div>
@@ -945,13 +1050,13 @@ export const SuperAdminDashboard: React.FC<SuperAdminDashboardProps> = ({
                   onClick={() => setDataScope('real')}
                   className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 transition-colors whitespace-nowrap ${
                     dataScope === 'real'
-                      ? 'bg-[#10B981] text-[#050508]'
+                      ? 'bg-[#818CF8] text-[#050508]'
                       : 'text-[#94A3B8] hover:text-white'
                   }`}
                 >
                   <span
                     className={`h-1.5 w-1.5 rounded-full ${
-                      dataScope === 'real' ? 'bg-[#050508]' : 'bg-[#10B981]'
+                      dataScope === 'real' ? 'bg-[#050508]' : 'bg-[#818CF8]'
                     }`}
                   />
                   <span>Real Users Only ({realStudentsCount})</span>
@@ -961,7 +1066,7 @@ export const SuperAdminDashboard: React.FC<SuperAdminDashboardProps> = ({
                   onClick={() => setDataScope('all')}
                   className={`rounded-lg px-2.5 py-1.5 transition-colors whitespace-nowrap ${
                     dataScope === 'all'
-                      ? 'bg-gradient-to-r from-[#FEF08A] via-[#F59E0B] to-[#D97706] text-[#050508]'
+                      ? 'bg-gradient-to-r from-[#C7D2FE] via-[#818CF8] to-[#6366F1] text-[#050508]'
                       : 'text-[#94A3B8] hover:text-white'
                   }`}
                 >
@@ -970,8 +1075,8 @@ export const SuperAdminDashboard: React.FC<SuperAdminDashboardProps> = ({
               </div>
 
               {/* Live Telemetry Active Badge */}
-              <div className="hidden xl:inline-flex items-center gap-2 rounded-lg border border-[#10B981]/35 bg-[#10B981]/10 px-3 py-1.5 text-[11px] font-semibold text-[#6EE7B7]">
-                <span className="h-2 w-2 rounded-full bg-[#10B981] animate-pulse" />
+              <div className="hidden xl:inline-flex items-center gap-2 rounded-lg border border-[#818CF8]/35 bg-[#818CF8]/10 px-3 py-1.5 text-[11px] font-semibold text-[#A5B4FC]">
+                <span className="h-2 w-2 rounded-full bg-[#818CF8] animate-pulse" />
                 <span>Live Telemetry Active</span>
               </div>
 
@@ -981,7 +1086,7 @@ export const SuperAdminDashboard: React.FC<SuperAdminDashboardProps> = ({
                 className="btn-prestige no-border-anim inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold transition-colors whitespace-nowrap"
               >
                 <RefreshCw
-                  className={`h-3.5 w-3.5 text-[#FDE047] ${
+                  className={`h-3.5 w-3.5 text-[#C7D2FE] ${
                     isRefreshing ? 'animate-spin' : ''
                   }`}
                 />
@@ -1163,7 +1268,7 @@ export const SuperAdminDashboard: React.FC<SuperAdminDashboardProps> = ({
                 value={reauthPasscode}
                 onChange={(e) => setReauthPasscode(e.target.value)}
                 placeholder="Enter Admin Secret Passcode"
-                className="h-10 w-full rounded-xl border border-white/[0.14] bg-[#050508] px-3 font-mono text-xs text-white placeholder-[#94A3B8]/50 focus:border-[#F59E0B] focus:outline-none"
+                className="h-10 w-full rounded-xl border border-white/[0.14] bg-[#050508] px-3 font-mono text-xs text-white placeholder-[#94A3B8]/50 focus:border-[#818CF8] focus:outline-none"
               />
               {reauthError && (
                 <p className="rounded-lg border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs text-rose-300">

@@ -36,11 +36,11 @@ export class AppErrorBoundary extends React.Component<
     if (this.state.hasError) {
       return (
         <div className="min-h-screen bg-[#090D16] text-[#F8FAFC] flex items-center justify-center p-4">
-          <div className="w-full max-w-md rounded-2xl border border-[#F59E0B]/35 bg-[#0C0B14] p-6 sm:p-8 text-center shadow-[0_24px_70px_rgba(0,0,0,0.65)]">
+          <div className="w-full max-w-md rounded-2xl border border-[#818CF8]/35 bg-[#0C0B14] p-6 sm:p-8 text-center shadow-[0_24px_70px_rgba(0,0,0,0.65)]">
             <img
               src="/smart-vision-logo.png"
               alt="Smart Vision AI"
-              className="mx-auto w-14 h-14 rounded-full object-cover border border-amber-400/50 shadow-[0_0_15px_rgba(245,158,11,0.35)]"
+              className="mx-auto w-14 h-14 rounded-full object-cover border border-amber-indigo-400/50 shadow-[0_0_15px_rgba(129,140,248,0.35)]"
             />
             <h1 className="mt-4 font-display text-xl font-extrabold text-white">
               Smart Vision Recovery Mode

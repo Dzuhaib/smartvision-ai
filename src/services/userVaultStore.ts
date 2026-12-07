@@ -597,7 +597,7 @@ export function deriveReportTitle(
     const summary =
       ideaAnswers.coreBusinessIdea?.trim() || ideaAnswers.ideaSummary?.trim();
     if (summary) {
-      return summary.length > 56 ? `${summary.slice(0, 56)}â€¦` : summary;
+      return summary.length > 56 ? `${summary.slice(0, 56)}…` : summary;
     }
     if (ideaAnswers.ideaCategory) {
       return `${ideaAnswers.ideaCategory} Venture Blueprint`;
@@ -899,7 +899,7 @@ export const userVaultStore = {
             console.error('[UserVault] Direct account registration fallback failed:', directError);
           }
         }
-        remoteId = data?.user?.id ?? null;
+        remoteId = data?.user?.id ?? remoteId;
       } catch (err) {
         const msg = err instanceof Error ? err.message : 'Account service is unavailable.';
         return {

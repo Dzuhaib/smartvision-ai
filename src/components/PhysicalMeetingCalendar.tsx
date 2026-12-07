@@ -282,19 +282,19 @@ export const PhysicalMeetingCalendar: React.FC<PhysicalMeetingCalendarProps> = (
   return (
     <section
       id="physical-meeting-booking"
-      className="sv-surface-card beam-gold-black beam-thick beam-slow print-surface print-break-inside-avoid relative overflow-hidden rounded-2xl p-4 sm:p-8 shadow-[0_0_45px_rgba(245,158,11,0.12)]"
+      className="sv-surface-card beam-gold-black beam-thick beam-slow print-surface print-break-inside-avoid relative overflow-hidden rounded-2xl p-4 sm:p-8 shadow-[0_0_45px_rgba(129,140,248,0.12)]"
     >
-      <div className="no-print pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[#2563EB]/12 blur-[100px]" />
+      <div className="no-print pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[#4F46E5]/12 blur-[100px]" />
 
       <div className="relative z-10 flex flex-col justify-between gap-4 border-b border-white/[0.08] pb-5 sm:flex-row sm:items-center">
         <div className="flex items-start gap-3.5">
           <img
             src="/smart-vision-logo.png"
             alt="Smart Vision AI"
-            className="mt-0.5 w-10 h-10 shrink-0 rounded-full object-cover border border-amber-400/50 shadow-[0_0_15px_rgba(245,158,11,0.35)]"
+            className="mt-0.5 w-10 h-10 shrink-0 rounded-full object-cover border border-amber-indigo-400/50 shadow-[0_0_15px_rgba(129,140,248,0.35)]"
           />
           <div>
-            <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#6EE7B7]">
+            <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#A5B4FC]">
               {isIdea
                 ? `1-on-1 Venture Strategy Consultation · Included in PKR ${config.consultationFeePkr}`
                 : `1-on-1 Career Consultation · Included in PKR ${config.consultationFeePkr}`}
@@ -314,14 +314,14 @@ export const PhysicalMeetingCalendar: React.FC<PhysicalMeetingCalendarProps> = (
       </div>
 
       {existingPass ? (
-        <div className="sv-surface-elevated beam-jade-gold beam-slow relative z-10 mt-6 overflow-hidden rounded-2xl p-4 sm:p-7 shadow-[0_0_35px_rgba(16,185,129,0.16)]">
+        <div className="sv-surface-elevated beam-jade-gold beam-slow relative z-10 mt-6 overflow-hidden rounded-2xl p-4 sm:p-7 shadow-[0_0_35px_rgba(129,140,248,0.16)]">
           <div className="relative z-10 flex flex-col justify-between gap-4 border-b border-white/[0.1] pb-4 sm:flex-row sm:items-center">
             <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#10B981]/40 bg-[#10B981]/20 text-[#6EE7B7]">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#818CF8]/40 bg-[#818CF8]/20 text-[#A5B4FC]">
                 <CheckCircle2 className="h-6 w-6" />
               </div>
               <div>
-                <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#6EE7B7]">
+                <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#A5B4FC]">
                   Confirmed {formatModeLabel(existingPass.meetingType, existingPass.meetingPlatform)} Pass
                 </span>
                 <h3 className="font-display text-lg sm:text-xl font-extrabold text-white print-text-dark">
@@ -332,8 +332,8 @@ export const PhysicalMeetingCalendar: React.FC<PhysicalMeetingCalendarProps> = (
               </div>
             </div>
 
-            <div className="no-border-anim inline-flex items-center gap-2 self-start rounded-xl border border-[#F59E0B]/50 bg-[#050508] px-4 py-2 sm:self-center">
-              <Ticket className="h-4 w-4 text-[#FDE047]" />
+            <div className="no-border-anim inline-flex items-center gap-2 self-start rounded-xl border border-[#818CF8]/50 bg-[#050508] px-4 py-2 sm:self-center">
+              <Ticket className="h-4 w-4 text-[#A5B4FC]" />
               <span className="font-mono text-sm font-extrabold tracking-wider text-white">
                 {existingPass.bookingId}
               </span>
@@ -343,13 +343,13 @@ export const PhysicalMeetingCalendar: React.FC<PhysicalMeetingCalendarProps> = (
           <div className="relative z-10 mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 text-xs">
             <div className="no-border-anim rounded-xl border border-white/[0.08] bg-[#050508]/85 p-3.5">
               <p className="flex items-center gap-1.5 text-[#94A3B8]">
-                <Calendar className="h-3.5 w-3.5 text-[#C4B5FD]" />
+                <Calendar className="h-3.5 w-3.5 text-[#A5B4FC]" />
                 <span>Date &amp; Time Slot</span>
               </p>
               <p className="mt-1.5 font-mono text-sm font-bold text-white">
                 {formatReadableDate(existingPass.date)}
               </p>
-              <p className="mt-0.5 font-mono text-xs font-semibold text-[#FEF08A]">
+              <p className="mt-0.5 font-mono text-xs font-semibold text-[#C7D2FE]">
                 {existingPass.timeSlot}
               </p>
             </div>
@@ -357,9 +357,9 @@ export const PhysicalMeetingCalendar: React.FC<PhysicalMeetingCalendarProps> = (
             <div className="no-border-anim rounded-xl border border-white/[0.08] bg-[#050508]/85 p-3.5">
               <p className="flex items-center gap-1.5 text-[#94A3B8]">
                 {existingPass.meetingType === 'online' ? (
-                  <Video className="h-3.5 w-3.5 text-[#38BDF8]" />
+                  <Video className="h-3.5 w-3.5 text-[#818CF8]" />
                 ) : (
-                  <MapPin className="h-3.5 w-3.5 text-[#FDE047]" />
+                  <MapPin className="h-3.5 w-3.5 text-[#A5B4FC]" />
                 )}
                 <span>
                   {existingPass.meetingType === 'online'
@@ -382,7 +382,7 @@ export const PhysicalMeetingCalendar: React.FC<PhysicalMeetingCalendarProps> = (
 
             <div className="no-border-anim rounded-xl border border-white/[0.08] bg-[#050508]/85 p-3.5">
               <p className="flex items-center gap-1.5 text-[#94A3B8]">
-                <Users className="h-3.5 w-3.5 text-[#10B981]" />
+                <Users className="h-3.5 w-3.5 text-[#818CF8]" />
                 <span>{isIdea ? 'Session Format' : 'Parents / Guardian'}</span>
               </p>
               <p className="mt-1.5 font-display text-sm font-bold text-white">
@@ -407,7 +407,7 @@ export const PhysicalMeetingCalendar: React.FC<PhysicalMeetingCalendarProps> = (
 
             <div className="no-border-anim rounded-xl border border-white/[0.08] bg-[#050508]/85 p-3.5">
               <p className="flex items-center gap-1.5 text-[#94A3B8]">
-                <Phone className="h-3.5 w-3.5 text-[#6EE7B7]" />
+                <Phone className="h-3.5 w-3.5 text-[#A5B4FC]" />
                 <span>Contact Details</span>
               </p>
               <p className="mt-1.5 font-mono text-sm font-bold text-white">
@@ -418,7 +418,7 @@ export const PhysicalMeetingCalendar: React.FC<PhysicalMeetingCalendarProps> = (
                   {existingPass.email}
                 </p>
               )}
-              <p className="mt-0.5 truncate text-[11px] text-[#6EE7B7]">
+              <p className="mt-0.5 truncate text-[11px] text-[#A5B4FC]">
                 {existingPass.recommendedSkill}
               </p>
             </div>
@@ -448,9 +448,9 @@ export const PhysicalMeetingCalendar: React.FC<PhysicalMeetingCalendarProps> = (
                 <button
                   type="button"
                   onClick={onOpenSupport}
-                  className="btn-prestige no-border-anim inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-[#2563EB]/45 px-4 py-3 text-xs font-bold text-[#93C5FD]"
+                  className="btn-prestige no-border-anim inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-[#4F46E5]/45 px-4 py-3 text-xs font-bold text-[#93C5FD]"
                 >
-                  <LifeBuoy className="h-4 w-4 text-[#38BDF8]" />
+                  <LifeBuoy className="h-4 w-4 text-[#818CF8]" />
                   <span>Need Help? Help &amp; Support</span>
                 </button>
               )}
@@ -470,7 +470,7 @@ export const PhysicalMeetingCalendar: React.FC<PhysicalMeetingCalendarProps> = (
           {/* Step 1: Consultation Format Selector (Physical vs Online) */}
           <div className="space-y-3">
             <label className="flex items-center gap-2 text-xs sm:text-sm font-bold text-white">
-              <Globe className="h-4 w-4 text-[#38BDF8]" />
+              <Globe className="h-4 w-4 text-[#818CF8]" />
               <span>
                 1. {isRoman ? 'Consultation Mode Chunein' : 'Select Consultation Format'}
               </span>
@@ -485,14 +485,14 @@ export const PhysicalMeetingCalendar: React.FC<PhysicalMeetingCalendarProps> = (
                 }}
                 className={`no-border-anim flex items-start gap-3 rounded-2xl border p-4 text-left transition-all ${
                   meetingType === 'physical'
-                    ? 'border-[#F59E0B] bg-gradient-to-br from-[#F59E0B]/20 to-[#0C0B14] shadow-[0_0_24px_rgba(245,158,11,0.2)]'
+                    ? 'border-[#818CF8] bg-gradient-to-br from-[#818CF8]/20 to-[#0C0B14] shadow-[0_0_24px_rgba(129,140,248,0.2)]'
                     : 'border-white/[0.1] bg-[#050508]/85 hover:border-white/25'
                 }`}
               >
                 <div
                   className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${
                     meetingType === 'physical'
-                      ? 'border-[#F59E0B]/60 bg-[#F59E0B]/20 text-[#FEF08A]'
+                      ? 'border-[#818CF8]/60 bg-[#818CF8]/20 text-[#C7D2FE]'
                       : 'border-white/10 bg-white/5 text-[#94A3B8]'
                   }`}
                 >
@@ -516,14 +516,14 @@ export const PhysicalMeetingCalendar: React.FC<PhysicalMeetingCalendarProps> = (
                 }}
                 className={`no-border-anim flex items-start gap-3 rounded-2xl border p-4 text-left transition-all ${
                   meetingType === 'online'
-                    ? 'border-[#2563EB] bg-gradient-to-br from-[#2563EB]/25 to-[#0C0B14] shadow-[0_0_24px_rgba(37,99,235,0.25)]'
+                    ? 'border-[#4F46E5] bg-gradient-to-br from-[#4F46E5]/25 to-[#0C0B14] shadow-[0_0_24px_rgba(79,70,229,0.25)]'
                     : 'border-white/[0.1] bg-[#050508]/85 hover:border-white/25'
                 }`}
               >
                 <div
                   className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${
                     meetingType === 'online'
-                      ? 'border-[#38BDF8]/60 bg-[#2563EB]/25 text-[#93C5FD]'
+                      ? 'border-[#818CF8]/60 bg-[#4F46E5]/25 text-[#93C5FD]'
                       : 'border-white/10 bg-white/5 text-[#94A3B8]'
                   }`}
                 >
@@ -541,7 +541,7 @@ export const PhysicalMeetingCalendar: React.FC<PhysicalMeetingCalendarProps> = (
             </div>
 
             {meetingType === 'online' && (
-              <div className="rounded-2xl border border-[#2563EB]/35 bg-[#0C0B14]/90 p-3.5 sm:p-4">
+              <div className="rounded-2xl border border-[#4F46E5]/35 bg-[#0C0B14]/90 p-3.5 sm:p-4">
                 <p className="text-xs font-bold text-[#93C5FD] mb-2.5">
                   Choose Your Preferred Online Video Platform
                 </p>
@@ -551,15 +551,15 @@ export const PhysicalMeetingCalendar: React.FC<PhysicalMeetingCalendarProps> = (
                     onClick={() => setOnlinePlatform('google_meet')}
                     className={`no-border-anim flex items-center justify-between rounded-xl border px-4 py-3 text-left transition-all ${
                       onlinePlatform === 'google_meet'
-                        ? 'border-[#38BDF8] bg-[#2563EB]/20 text-white shadow-[0_0_16px_rgba(56,189,248,0.2)]'
+                        ? 'border-[#818CF8] bg-[#4F46E5]/20 text-white shadow-[0_0_16px_rgba(129,140,248,0.2)]'
                         : 'border-white/10 bg-[#050508] text-[#CBD5E1] hover:border-white/25'
                     }`}
                   >
                     <span className="flex items-center gap-2.5 font-bold text-xs sm:text-sm">
-                      <Video className="h-4 w-4 text-[#34D399]" />
+                      <Video className="h-4 w-4 text-[#818CF8]" />
                       <span>Google Meet</span>
                     </span>
-                    <span className="font-mono text-[10px] font-bold uppercase text-[#6EE7B7]">
+                    <span className="font-mono text-[10px] font-bold uppercase text-[#A5B4FC]">
                       Instant Browser Link
                     </span>
                   </button>
@@ -569,12 +569,12 @@ export const PhysicalMeetingCalendar: React.FC<PhysicalMeetingCalendarProps> = (
                     onClick={() => setOnlinePlatform('zoom')}
                     className={`no-border-anim flex items-center justify-between rounded-xl border px-4 py-3 text-left transition-all ${
                       onlinePlatform === 'zoom'
-                        ? 'border-[#38BDF8] bg-[#2563EB]/20 text-white shadow-[0_0_16px_rgba(56,189,248,0.2)]'
+                        ? 'border-[#818CF8] bg-[#4F46E5]/20 text-white shadow-[0_0_16px_rgba(129,140,248,0.2)]'
                         : 'border-white/10 bg-[#050508] text-[#CBD5E1] hover:border-white/25'
                     }`}
                   >
                     <span className="flex items-center gap-2.5 font-bold text-xs sm:text-sm">
-                      <Video className="h-4 w-4 text-[#60A5FA]" />
+                      <Video className="h-4 w-4 text-[#818CF8]" />
                       <span>Zoom Meeting</span>
                     </span>
                     <span className="font-mono text-[10px] font-bold uppercase text-[#93C5FD]">
@@ -590,7 +590,7 @@ export const PhysicalMeetingCalendar: React.FC<PhysicalMeetingCalendarProps> = (
           <div>
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <label className="flex items-center gap-2 text-xs sm:text-sm font-bold text-white">
-                <Calendar className="h-4 w-4 text-[#FDE047]" />
+                <Calendar className="h-4 w-4 text-[#A5B4FC]" />
                 <span>
                   2. {isRoman ? 'Meeting Ki Date Chunein (Mon–Sat)' : 'Select Appointment Date (Mon–Sat)'}
                 </span>
@@ -604,7 +604,7 @@ export const PhysicalMeetingCalendar: React.FC<PhysicalMeetingCalendarProps> = (
                   min={minDateIso}
                   value={selectedDate}
                   onChange={(e) => handleDateInputChange(e.target.value)}
-                  className="h-9 rounded-lg border border-white/[0.12] bg-[#050508] px-2.5 font-mono text-xs text-white focus:border-[#F59E0B] focus:outline-none [color-scheme:dark]"
+                  className="h-9 rounded-lg border border-white/[0.12] bg-[#050508] px-2.5 font-mono text-xs text-white focus:border-[#818CF8] focus:outline-none [color-scheme:dark]"
                 />
               </div>
             </div>
@@ -625,8 +625,8 @@ export const PhysicalMeetingCalendar: React.FC<PhysicalMeetingCalendarProps> = (
                       day.isSunday
                         ? 'cursor-not-allowed border-white/[0.04] bg-[#050508]/40 opacity-40'
                         : isSelected
-                        ? 'border-[#F59E0B] bg-gradient-to-br from-[#F59E0B]/25 to-[#FDE047]/15 text-white shadow-[0_0_20px_rgba(245,158,11,0.28)]'
-                        : 'border-white/[0.1] bg-[#050508]/85 text-[#E2E8F0] hover:border-[#F59E0B]/50'
+                        ? 'border-[#818CF8] bg-gradient-to-br from-[#818CF8]/25 to-[#A5B4FC]/15 text-white shadow-[0_0_20px_rgba(129,140,248,0.28)]'
+                        : 'border-white/[0.1] bg-[#050508]/85 text-[#E2E8F0] hover:border-[#818CF8]/50'
                     }`}
                   >
                     <span className="text-[10px] font-semibold uppercase text-[#94A3B8]">
@@ -635,7 +635,7 @@ export const PhysicalMeetingCalendar: React.FC<PhysicalMeetingCalendarProps> = (
                     <span className="mt-0.5 font-mono text-base font-extrabold text-white">
                       {day.dateNum}
                     </span>
-                    <span className="text-[10px] text-[#6EE7B7]">
+                    <span className="text-[10px] text-[#A5B4FC]">
                       {day.isSunday ? 'Closed' : day.monthShort}
                     </span>
                   </button>
@@ -649,7 +649,7 @@ export const PhysicalMeetingCalendar: React.FC<PhysicalMeetingCalendarProps> = (
             <div className="lg:col-span-5 space-y-4">
               <div>
                 <label className="flex items-center gap-2 text-xs sm:text-sm font-bold text-white">
-                  <Clock className="h-4 w-4 text-[#C4B5FD]" />
+                  <Clock className="h-4 w-4 text-[#A5B4FC]" />
                   <span>
                     3. {isRoman ? 'Preferred Time Slot Chunein' : 'Select Preferred Time Slot'}
                   </span>
@@ -664,7 +664,7 @@ export const PhysicalMeetingCalendar: React.FC<PhysicalMeetingCalendarProps> = (
                         onClick={() => setSelectedSlot(slot)}
                         className={`no-border-anim flex items-center justify-center rounded-xl border px-3 py-3 font-mono text-xs font-bold transition-all ${
                           active
-                            ? 'border-[#8B5CF6] bg-[#8B5CF6]/18 text-[#C4B5FD] shadow-[0_0_20px_rgba(139,92,246,0.22)]'
+                            ? 'border-[#6366F1] bg-[#6366F1]/18 text-[#A5B4FC] shadow-[0_0_20px_rgba(99,102,241,0.22)]'
                             : 'border-white/[0.1] bg-[#050508] text-[#E2E8F0] hover:border-white/25'
                         }`}
                       >
@@ -678,9 +678,9 @@ export const PhysicalMeetingCalendar: React.FC<PhysicalMeetingCalendarProps> = (
               <div>
                 <p className="flex items-center gap-2 text-xs sm:text-sm font-bold text-white">
                   {meetingType === 'online' ? (
-                    <Video className="h-4 w-4 text-[#38BDF8]" />
+                    <Video className="h-4 w-4 text-[#818CF8]" />
                   ) : (
-                    <MapPin className="h-4 w-4 text-[#FDE047]" />
+                    <MapPin className="h-4 w-4 text-[#A5B4FC]" />
                   )}
                   <span>
                     {meetingType === 'online'
@@ -688,7 +688,7 @@ export const PhysicalMeetingCalendar: React.FC<PhysicalMeetingCalendarProps> = (
                       : 'Campus Location'}
                   </span>
                 </p>
-                <div className="no-border-anim mt-2 rounded-xl border border-[#F59E0B]/40 bg-[#050508] px-4 py-3 text-xs sm:text-sm font-semibold text-white">
+                <div className="no-border-anim mt-2 rounded-xl border border-[#818CF8]/40 bg-[#050508] px-4 py-3 text-xs sm:text-sm font-semibold text-white">
                   {meetingType === 'online'
                     ? onlinePlatform === 'zoom'
                       ? 'Zoom Video Consultation (Invite sent via Email & Phone)'
@@ -704,7 +704,7 @@ export const PhysicalMeetingCalendar: React.FC<PhysicalMeetingCalendarProps> = (
                   htmlFor="meeting-fullname-input"
                   className="flex items-center gap-2 text-xs sm:text-sm font-bold text-white"
                 >
-                  <User className="h-4 w-4 text-[#6EE7B7]" />
+                  <User className="h-4 w-4 text-[#A5B4FC]" />
                   <span>Full Name *</span>
                 </label>
                 <input
@@ -714,7 +714,7 @@ export const PhysicalMeetingCalendar: React.FC<PhysicalMeetingCalendarProps> = (
                   value={fullNameInput}
                   onChange={(e) => setFullNameInput(e.target.value)}
                   placeholder="Enter your full name"
-                  className="mt-2 h-11 w-full rounded-xl border border-white/[0.12] bg-[#050508] px-4 text-sm text-white placeholder-[#94A3B8]/50 focus:border-[#F59E0B] focus:outline-none"
+                  className="mt-2 h-11 w-full rounded-xl border border-white/[0.12] bg-[#050508] px-4 text-sm text-white placeholder-[#94A3B8]/50 focus:border-[#818CF8] focus:outline-none"
                 />
               </div>
 
@@ -723,7 +723,7 @@ export const PhysicalMeetingCalendar: React.FC<PhysicalMeetingCalendarProps> = (
                   htmlFor="meeting-email-input"
                   className="flex items-center gap-2 text-xs sm:text-sm font-bold text-white"
                 >
-                  <Mail className="h-4 w-4 text-[#38BDF8]" />
+                  <Mail className="h-4 w-4 text-[#818CF8]" />
                   <span>Email Address *</span>
                 </label>
                 <input
@@ -733,7 +733,7 @@ export const PhysicalMeetingCalendar: React.FC<PhysicalMeetingCalendarProps> = (
                   value={emailInput}
                   onChange={(e) => setEmailInput(e.target.value)}
                   placeholder="name@example.com"
-                  className="mt-2 h-11 w-full rounded-xl border border-white/[0.12] bg-[#050508] px-4 text-sm text-white placeholder-[#94A3B8]/50 focus:border-[#F59E0B] focus:outline-none"
+                  className="mt-2 h-11 w-full rounded-xl border border-white/[0.12] bg-[#050508] px-4 text-sm text-white placeholder-[#94A3B8]/50 focus:border-[#818CF8] focus:outline-none"
                 />
               </div>
 
@@ -742,7 +742,7 @@ export const PhysicalMeetingCalendar: React.FC<PhysicalMeetingCalendarProps> = (
                   htmlFor="meeting-phone-input"
                   className="flex items-center gap-2 text-xs sm:text-sm font-bold text-white"
                 >
-                  <Phone className="h-4 w-4 text-[#10B981]" />
+                  <Phone className="h-4 w-4 text-[#818CF8]" />
                   <span>Phone / WhatsApp Number *</span>
                 </label>
                 <input
@@ -752,7 +752,7 @@ export const PhysicalMeetingCalendar: React.FC<PhysicalMeetingCalendarProps> = (
                   value={phoneInput}
                   onChange={(e) => setPhoneInput(e.target.value)}
                   placeholder="03XX-XXXXXXX"
-                  className="mt-2 h-11 w-full rounded-xl border border-white/[0.12] bg-[#050508] px-4 font-mono text-sm text-white placeholder-[#94A3B8]/50 focus:border-[#F59E0B] focus:outline-none"
+                  className="mt-2 h-11 w-full rounded-xl border border-white/[0.12] bg-[#050508] px-4 font-mono text-sm text-white placeholder-[#94A3B8]/50 focus:border-[#818CF8] focus:outline-none"
                 />
               </div>
 
@@ -761,7 +761,7 @@ export const PhysicalMeetingCalendar: React.FC<PhysicalMeetingCalendarProps> = (
                   htmlFor="meeting-city-input"
                   className="flex items-center gap-2 text-xs sm:text-sm font-bold text-white"
                 >
-                  <MapPin className="h-4 w-4 text-[#FDE047]" />
+                  <MapPin className="h-4 w-4 text-[#A5B4FC]" />
                   <span>City *</span>
                 </label>
                 <input
@@ -771,7 +771,7 @@ export const PhysicalMeetingCalendar: React.FC<PhysicalMeetingCalendarProps> = (
                   value={cityInput}
                   onChange={(e) => setCityInput(e.target.value)}
                   placeholder="e.g. Lahore, Karachi, Wah Cantt"
-                  className="mt-2 h-11 w-full rounded-xl border border-white/[0.12] bg-[#050508] px-4 text-sm text-white placeholder-[#94A3B8]/50 focus:border-[#F59E0B] focus:outline-none"
+                  className="mt-2 h-11 w-full rounded-xl border border-white/[0.12] bg-[#050508] px-4 text-sm text-white placeholder-[#94A3B8]/50 focus:border-[#818CF8] focus:outline-none"
                 />
               </div>
             </div>
@@ -784,7 +784,7 @@ export const PhysicalMeetingCalendar: React.FC<PhysicalMeetingCalendarProps> = (
                 type="checkbox"
                 checked={bringingParents}
                 onChange={(e) => setBringingParents(e.target.checked)}
-                className="h-4.5 w-4.5 rounded border-white/20 bg-[#0C0B14] accent-[#F59E0B]"
+                className="h-4.5 w-4.5 rounded border-white/20 bg-[#0C0B14] accent-[#818CF8]"
               />
               <span className="font-medium">
                 {isIdea
@@ -798,9 +798,9 @@ export const PhysicalMeetingCalendar: React.FC<PhysicalMeetingCalendarProps> = (
                 <button
                   type="button"
                   onClick={onOpenSupport}
-                  className="btn-prestige no-border-anim inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-[#2563EB]/45 px-4 py-3.5 text-xs sm:text-sm font-bold text-[#93C5FD] whitespace-nowrap"
+                  className="btn-prestige no-border-anim inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-[#4F46E5]/45 px-4 py-3.5 text-xs sm:text-sm font-bold text-[#93C5FD] whitespace-nowrap"
                 >
-                  <LifeBuoy className="h-4 w-4 text-[#38BDF8]" />
+                  <LifeBuoy className="h-4 w-4 text-[#818CF8]" />
                   <span>Help &amp; Support</span>
                 </button>
               )}

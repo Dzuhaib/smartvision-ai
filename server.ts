@@ -768,7 +768,17 @@ async function startServer() {
     const submitted = String(
       (req.body as { passcode?: unknown })?.passcode || ''
     ).trim();
-    const expected = (process.env.ADMIN_PASSCODE || 'SLI@Wah2026').trim();
+    const expected = (process.env.ADMIN_PASSCODE || '').trim();
+
+    if (!expected) {
+      res.status(503).json({
+        ok: false,
+        configured: false,
+        error:
+          'Admin passcode is not configured on the server. Set ADMIN_PASSCODE in your .env file.',
+      });
+      return;
+    }
 
     if (!submitted || !timingSafeMatch(submitted, expected)) {
       const current = adminAttemptBuckets.get(clientIp) || {
@@ -811,9 +821,7 @@ async function startServer() {
 
   app.get('/api/public-supabase-config', (_req, res) => {
     refreshServerEnvIfNeeded();
-    const supabaseUrl =
-      (process.env.VITE_SUPABASE_URL || '').trim() ||
-      'https://zfiohcprylsjgmmkrtzw.supabase.co';
+    const supabaseUrl = (process.env.VITE_SUPABASE_URL || '').trim();
     const supabaseAnonKey = (process.env.VITE_SUPABASE_ANON_KEY || '').trim();
     res.json({
       supabaseUrl,

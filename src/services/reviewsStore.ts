@@ -137,7 +137,7 @@ function buildDeviceFingerprint(): string {
   context.font = '14px Arial';
   context.fillStyle = '#263238';
   context.fillRect(0, 0, canvas.width, canvas.height);
-  context.fillStyle = '#f59e0b';
+  context.fillStyle = '#818CF8';
   context.fillText('Smart Vision review check', 4, 4);
 
   return [

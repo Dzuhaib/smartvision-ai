@@ -211,7 +211,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 h1 { font-size: 28pt; letter-spacing: -0.5px; }
-h2 { font-size: 20pt; letter-spacing: -0.3px; border-bottom: 2px solid #B45309; padding-bottom: 4px; }
+h2 { font-size: 20pt; letter-spacing: -0.3px; border-bottom: 2px solid #4338CA; padding-bottom: 4px; }
 h3 { font-size: 14pt; color: #1E293B; }
 h4 { font-size: 12pt; color: #334155; }
 
@@ -220,10 +220,10 @@ p { margin: 0 0 10px 0; text-align: justify; }
 strong { font-weight: 700; color: #0F172A; }
 em { font-style: italic; color: #1E293B; }
 
-/* Gold accent color: #B45309 (Amber-700) */
-.accent-gold { color: #B45309; }
-.bg-gold { background: #B45309; color: #FFFFFF; }
-.border-gold { border-color: #B45309; }
+/* Gold accent color: #4338CA (Amber-700) */
+.accent-gold { color: #4338CA; }
+.bg-gold { background: #4338CA; color: #FFFFFF; }
+.border-gold { border-color: #4338CA; }
 
 /* ============================================================================
    BRAND HEADER
@@ -265,7 +265,7 @@ em { font-style: italic; color: #1E293B; }
    ============================================================================ */
 
 .motivational-banner {
-  background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+  background: linear-gradient(135deg, #C7D2FE 0%, #C7D2FE 100%);
   border: 1px solid #FCD34D;
   border-radius: 8px;
   padding: 16px 20px;
@@ -361,13 +361,13 @@ em { font-style: italic; color: #1E293B; }
 .strength-card {
   background: #FFFFFF;
   border: 1px solid #E2E8F0;
-  border-left: 4px solid #B45309;
+  border-left: 4px solid #4338CA;
   border-radius: 6px;
   padding: 14px;
   transition: box-shadow 0.2s;
 }
 
-.strength-card:hover { box-shadow: 0 4px 12px rgba(180, 83, 9, 0.15); }
+.strength-card:hover { box-shadow: 0 4px 12px rgba(67,56,202, 0.15); }
 
 .strength-title {
   font-size: 11pt;
@@ -410,7 +410,7 @@ em { font-style: italic; color: #1E293B; }
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: #B45309;
+  background: #4338CA;
   color: #FFFFFF;
   font-weight: 800;
   font-size: 11pt;
@@ -428,7 +428,7 @@ em { font-style: italic; color: #1E293B; }
 .career-match {
   font-size: 10pt;
   font-weight: 600;
-  color: #B45309;
+  color: #4338CA;
   margin-bottom: 10px;
 }
 
@@ -553,7 +553,7 @@ em { font-style: italic; color: #1E293B; }
   font-weight: 600;
   padding: 4px 10px;
   border-radius: 999px;
-  background: #B45309;
+  background: #4338CA;
   color: #FFFFFF;
   text-transform: uppercase;
 }
@@ -575,8 +575,8 @@ em { font-style: italic; color: #1E293B; }
 }
 
 .sl-course-tag.primary {
-  background: #FEF3C7;
-  color: #B45309;
+  background: #C7D2FE;
+  color: #4338CA;
   border: 1px solid #FCD34D;
 }
 
@@ -605,7 +605,7 @@ em { font-style: italic; color: #1E293B; }
 .sl-next-step {
   font-size: 9pt;
   font-weight: 600;
-  color: #B45309;
+  color: #4338CA;
 }
 
 /* ============================================================================
@@ -621,7 +621,7 @@ em { font-style: italic; color: #1E293B; }
 .action-phase {
   background: #FFFFFF;
   border: 1px solid #E2E8F0;
-  border-left: 4px solid #B45309;
+  border-left: 4px solid #4338CA;
   border-radius: 6px;
   padding: 14px;
 }
@@ -642,8 +642,8 @@ em { font-style: italic; color: #1E293B; }
 .action-phase-duration {
   font-size: 8pt;
   font-weight: 600;
-  color: #B45309;
-  background: #FEF3C7;
+  color: #4338CA;
+  background: #C7D2FE;
   padding: 2px 8px;
   border-radius: 999px;
 }
@@ -682,7 +682,7 @@ em { font-style: italic; color: #1E293B; }
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #B45309;
+  background: #4338CA;
   color: #FFFFFF;
   font-weight: 700;
   font-size: 8pt;
@@ -723,7 +723,7 @@ em { font-style: italic; color: #1E293B; }
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #B45309;
+  background: #4338CA;
   color: #FFFFFF;
   font-weight: 800;
   border-radius: 50%;
@@ -774,7 +774,7 @@ em { font-style: italic; color: #1E293B; }
   font-size: 14pt;
   font-weight: 800;
   margin-bottom: 8px;
-  color: #FDE68A;
+  color: #C7D2FE;
 }
 
 .cta-address {
@@ -786,7 +786,7 @@ em { font-style: italic; color: #1E293B; }
 
 .cta-button {
   display: inline-block;
-  background: #B45309;
+  background: #4338CA;
   color: #FFFFFF;
   font-weight: 700;
   font-size: 10pt;
@@ -890,7 +890,7 @@ function renderPage1(report: Page1PersonalityAndNLP, isUrduScript: boolean): str
 
       <div class="section-card">
         <h3 class="accent-gold">NLP Personality Type</h3>
-        <p class="${cssClass}" style="font-size: 13pt; font-weight: 600; color: #B45309; margin: 0;">${escapeHtml(report.nlp_personality_type)}</p>
+        <p class="${cssClass}" style="font-size: 13pt; font-weight: 600; color: #4338CA; margin: 0;">${escapeHtml(report.nlp_personality_type)}</p>
       </div>
 
       <div class="section-card">
@@ -938,7 +938,7 @@ function renderPage2(report: Page2PositiveStrengthsAndCognitiveDNA, isUrduScript
 
   return `
     <div class="page-content">
-      <div class="section-card" style="background: #FEF3C7; border-color: #FCD34D;">
+      <div class="section-card" style="background: #C7D2FE; border-color: #FCD34D;">
         <h3 class="accent-gold" style="margin: 0;">Zero-Negativity Framing</h3>
         <p class="${cssClass}" style="margin: 8px 0 0 0; font-size: 10pt;">${escapeHtml(report.zero_negativity_framing_note)}</p>
       </div>
@@ -954,15 +954,15 @@ function renderPage2(report: Page2PositiveStrengthsAndCognitiveDNA, isUrduScript
         <h3 class="accent-gold">Cognitive DNA</h3>
         <div class="grid-3">
           <div>
-            <p style="font-size: 9pt; font-weight: 700; color: #B45309; margin-bottom: 6px;">Thinking Style</p>
+            <p style="font-size: 9pt; font-weight: 700; color: #4338CA; margin-bottom: 6px;">Thinking Style</p>
             <p class="${cssClass}" style="font-size: 9pt; line-height: 1.6;">${escapeHtml(report.cognitive_dna.thinking_style)}</p>
           </div>
           <div>
-            <p style="font-size: 9pt; font-weight: 700; color: #B45309; margin-bottom: 6px;">Discipline Audit</p>
+            <p style="font-size: 9pt; font-weight: 700; color: #4338CA; margin-bottom: 6px;">Discipline Audit</p>
             <p class="${cssClass}" style="font-size: 9pt; line-height: 1.6;">${escapeHtml(report.cognitive_dna.discipline_score_and_audit)}</p>
           </div>
           <div>
-            <p style="font-size: 9pt; font-weight: 700; color: #B45309; margin-bottom: 6px;">Emotional Resilience & Grit</p>
+            <p style="font-size: 9pt; font-weight: 700; color: #4338CA; margin-bottom: 6px;">Emotional Resilience & Grit</p>
             <p class="${cssClass}" style="font-size: 9pt; line-height: 1.6;">${escapeHtml(report.cognitive_dna.emotional_resilience_and_grit)}</p>
           </div>
         </div>
@@ -1045,11 +1045,11 @@ function renderPage4(
       <h3 class="accent-gold">${isFounder ? 'IKIGAI & Strategic Leverage' : 'IKIGAI & Learning Strategy'}</h3>
       <div class="grid-2">
         <div>
-          <p style="font-size: 9pt; font-weight: 700; color: #B45309; margin-bottom: 6px;">Missing IKIGAI Piece</p>
+          <p style="font-size: 9pt; font-weight: 700; color: #4338CA; margin-bottom: 6px;">Missing IKIGAI Piece</p>
           <p class="${cssClass}" style="font-size: 9pt; line-height: 1.6;">${escapeHtml(report.ikigai_and_learning_strategy.missing_ikigai_piece)}</p>
         </div>
         <div>
-          <p style="font-size: 9pt; font-weight: 700; color: #B45309; margin-bottom: 6px;">Drop-off Risk & Fix</p>
+          <p style="font-size: 9pt; font-weight: 700; color: #4338CA; margin-bottom: 6px;">Drop-off Risk & Fix</p>
           <p class="${cssClass}" style="font-size: 9pt; line-height: 1.6;">${escapeHtml(report.ikigai_and_learning_strategy.drop_off_risk_and_fix)}</p>
         </div>
       </div>
@@ -1140,7 +1140,7 @@ function renderPage4(
     : '🎯 First $100/Month Milestone';
 
   const milestoneHtml = `
-    <div class="section-card" style="background: #FEF3C7; border-color: #FCD34D;">
+    <div class="section-card" style="background: #C7D2FE; border-color: #FCD34D;">
       <h3 class="accent-gold" style="margin: 0 0 8px 0;">${milestoneHeading}</h3>
       <p class="${cssClass}" style="margin: 0; font-size: 10pt;">${escapeHtml(report.earning_milestone_timeline)}</p>
     </div>

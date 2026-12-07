@@ -2,7 +2,7 @@ import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import { SupabaseSyncConfig } from '../types/telemetry';
 
 export const SUPABASE_CONFIG_STORAGE_KEY = 'sv_supabase_config_v1';
-export const DEFAULT_SUPABASE_URL = 'https://zfiohcprylsjgmmkrtzw.supabase.co';
+export const DEFAULT_SUPABASE_URL = '';
 
 export type AdminEdgeAction =
   | 'verify_passcode'

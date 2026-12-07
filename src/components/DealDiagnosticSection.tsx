@@ -169,21 +169,21 @@ export const DealDiagnosticSection: React.FC<DealDiagnosticSectionProps> = ({
       {/* PART A: PRIMARY RECOMMENDATION — FATIMA ZARA'S PRESCRIBED 2–3 SPECIFIC COURSES */}
       <section
         className={`beam-violet-gold beam-thick beam-slow sv-surface-card print-surface relative overflow-hidden rounded-2xl p-6 sm:p-8 transition-all ${
-          isPrescribedSelected ? 'shadow-[0_0_45px_rgba(139,92,246,0.18)]' : ''
+          isPrescribedSelected ? 'shadow-[0_0_45px_rgba(99,102,241,0.18)]' : ''
         }`}
       >
         <div
           aria-hidden="true"
-          className="no-print pointer-events-none absolute -top-24 right-0 h-56 w-56 rounded-full bg-[#8B5CF6]/12 blur-[100px]"
+          className="no-print pointer-events-none absolute -top-24 right-0 h-56 w-56 rounded-full bg-[#6366F1]/12 blur-[100px]"
         />
 
         <div className="relative z-10">
           <div className="flex flex-col justify-between gap-4 border-b border-white/[0.08] pb-5 sm:flex-row sm:items-center">
             <div>
               <div className="flex flex-wrap items-center gap-2 text-xs font-mono font-bold">
-                <span className="text-[#C4B5FD]">PART A · PRIMARY RECOMMENDATION</span>
+                <span className="text-[#A5B4FC]">PART A · PRIMARY RECOMMENDATION</span>
                 <span aria-hidden="true" className="text-[#CBD5E1]/50">·</span>
-                <span className="text-[#FDE047]">Fatima Zara Prescribed Fast Track</span>
+                <span className="text-[#A5B4FC]">Fatima Zara Prescribed Fast Track</span>
               </div>
               <h2 className="mt-1.5 font-display text-xl sm:text-2xl font-extrabold text-white print-text-dark">
                 {isRoman
@@ -198,13 +198,13 @@ export const DealDiagnosticSection: React.FC<DealDiagnosticSectionProps> = ({
             </div>
 
             <div className="flex flex-wrap items-center gap-3 shrink-0">
-              <div className="flex items-center gap-2.5 rounded-xl border border-[#8B5CF6]/35 bg-[#050508]/90 px-4 py-2.5">
-                <Target className="h-5 w-5 text-[#C4B5FD]" />
+              <div className="flex items-center gap-2.5 rounded-xl border border-[#6366F1]/35 bg-[#050508]/90 px-4 py-2.5">
+                <Target className="h-5 w-5 text-[#A5B4FC]" />
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-wider text-[#CBD5E1]">
                     AI Profile Match
                   </p>
-                  <p className="font-mono text-base font-extrabold text-[#C4B5FD]">
+                  <p className="font-mono text-base font-extrabold text-[#A5B4FC]">
                     {matchPercent}% {isRoman ? 'Fit' : 'Match'}
                   </p>
                 </div>
@@ -216,8 +216,8 @@ export const DealDiagnosticSection: React.FC<DealDiagnosticSectionProps> = ({
                 onClick={() => setSelectedTrainingOption({ type: 'prescribed' })}
                 className={`no-print inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2.5 text-xs font-bold transition-all ${
                   isPrescribedSelected
-                    ? 'border-[#8B5CF6] bg-[#8B5CF6]/20 text-[#C4B5FD]'
-                    : 'border-white/[0.14] bg-[#050508] text-[#E2E8F0] hover:border-[#8B5CF6]/50'
+                    ? 'border-[#6366F1] bg-[#6366F1]/20 text-[#A5B4FC]'
+                    : 'border-white/[0.14] bg-[#050508] text-[#E2E8F0] hover:border-[#6366F1]/50'
                 }`}
               >
                 <CheckCircle2 className="h-4 w-4" />
@@ -241,20 +241,20 @@ export const DealDiagnosticSection: React.FC<DealDiagnosticSectionProps> = ({
             {tier1Steps.map((step) => (
               <div
                 key={step.stepNumber}
-                className="flex flex-col justify-between rounded-2xl border border-white/[0.1] bg-[#050508]/90 p-5 print-surface hover:border-[#F59E0B]/45 transition-colors"
+                className="flex flex-col justify-between rounded-2xl border border-white/[0.1] bg-[#050508]/90 p-5 print-surface hover:border-[#818CF8]/45 transition-colors"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 text-[11px] font-mono">
-                    <span className="font-bold text-[#FDE047]">
+                    <span className="font-bold text-[#A5B4FC]">
                       {step.phaseLabel[language]}
                     </span>
-                    <span className="text-[#C4B5FD]">
+                    <span className="text-[#A5B4FC]">
                       {step.roleLabel[language]}
                     </span>
                   </div>
 
                   <div className="mt-3 flex items-start gap-2.5">
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#F59E0B]/45 bg-[#F59E0B]/15 font-mono text-xs font-extrabold text-[#FEF08A]">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#818CF8]/45 bg-[#818CF8]/15 font-mono text-xs font-extrabold text-[#C7D2FE]">
                       0{step.stepNumber}
                     </span>
                     <h3 className="font-display text-base sm:text-lg font-bold text-white print-text-dark">
@@ -269,8 +269,8 @@ export const DealDiagnosticSection: React.FC<DealDiagnosticSectionProps> = ({
 
                 <div className="mt-4 flex items-center justify-between border-t border-white/[0.06] pt-3 text-[11px] font-mono text-[#CBD5E1]">
                   <span>{step.durationLabel[language]}</span>
-                  <span className="inline-flex items-center gap-1 text-[#6EE7B7]">
-                    <CheckCircle2 className="h-3.5 w-3.5 text-[#10B981]" />
+                  <span className="inline-flex items-center gap-1 text-[#A5B4FC]">
+                    <CheckCircle2 className="h-3.5 w-3.5 text-[#818CF8]" />
                     {step.stepNumber === 1 ? 'Core Skill' : 'Growth Skill'}
                   </span>
                 </div>
@@ -279,15 +279,15 @@ export const DealDiagnosticSection: React.FC<DealDiagnosticSectionProps> = ({
           </div>
 
           {/* Personalized "Why Fatima Zara Selected These 2–3 Courses For You" */}
-          <div className="mt-5 rounded-xl border border-[#F59E0B]/30 bg-gradient-to-r from-[#F59E0B]/10 via-[#0C0B14] to-[#8B5CF6]/10 p-4 sm:p-5 print-surface">
+          <div className="mt-5 rounded-xl border border-[#818CF8]/30 bg-gradient-to-r from-[#818CF8]/10 via-[#0C0B14] to-[#6366F1]/10 p-4 sm:p-5 print-surface">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="inline-flex items-center gap-2 font-display text-sm sm:text-base font-bold text-white print-text-dark">
-                <Sparkles className="h-4 w-4 text-[#FDE047]" />
+                <Sparkles className="h-4 w-4 text-[#A5B4FC]" />
                 <span>
                   Why Fatima Zara Selected These {tier1Steps.length} Courses For You:
                 </span>
               </p>
-              <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-[#C4B5FD]">
+              <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-[#A5B4FC]">
                 <span>{answers.device || 'Laptop / PC'}</span>
                 <span aria-hidden="true">·</span>
                 <span>{answers.dailyHours || '3–4 Hours Daily'}</span>
@@ -311,8 +311,8 @@ export const DealDiagnosticSection: React.FC<DealDiagnosticSectionProps> = ({
         <div className="border-b border-white/[0.08] pb-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#FDE047]">
-                <Layers className="h-4 w-4 text-[#F59E0B]" />
+              <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#A5B4FC]">
+                <Layers className="h-4 w-4 text-[#818CF8]" />
                 <span>PART B · VERIFIED EXECUTION PARTNER</span>
               </div>
               <h2 className="mt-1.5 font-display text-xl sm:text-2xl font-extrabold text-white print-text-dark">
@@ -320,7 +320,7 @@ export const DealDiagnosticSection: React.FC<DealDiagnosticSectionProps> = ({
               </h2>
             </div>
 
-            <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#10B981]/35 bg-[#10B981]/10 px-3 py-1.5 font-mono text-xs font-bold text-[#6EE7B7]">
+            <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#818CF8]/35 bg-[#818CF8]/10 px-3 py-1.5 font-mono text-xs font-bold text-[#A5B4FC]">
               <Sparkles className="h-3.5 w-3.5" />
               <span>Top {activeDealList.length} Matching Deals Only</span>
             </span>
@@ -351,17 +351,17 @@ export const DealDiagnosticSection: React.FC<DealDiagnosticSectionProps> = ({
                 }
                 className={`group flex flex-col justify-between rounded-2xl border p-5 text-left transition-all print-surface ${
                   isDealSelected
-                    ? 'beam-gold-black beam-fast border-[#F59E0B]/60 bg-gradient-to-br from-[#F59E0B]/16 via-[#0C0B14] to-[#10B981]/10 shadow-[0_0_32px_rgba(245,158,11,0.22)]'
-                    : 'border-white/[0.1] bg-[#050508]/85 hover:border-[#F59E0B]/45'
+                    ? 'beam-gold-black beam-fast border-[#818CF8]/60 bg-gradient-to-br from-[#818CF8]/16 via-[#0C0B14] to-[#818CF8]/10 shadow-[0_0_32px_rgba(129,140,248,0.22)]'
+                    : 'border-white/[0.1] bg-[#050508]/85 hover:border-[#818CF8]/45'
                 }`}
               >
                 <div className="relative z-10 w-full">
                   <div className="flex items-center justify-between gap-2 text-[11px] font-mono">
-                    <span className="font-bold text-[#FEF08A]">
+                    <span className="font-bold text-[#C7D2FE]">
                       {deal.badge[language]}
                     </span>
                     {idx === 0 && (
-                      <span className="rounded bg-[#10B981]/15 border border-[#10B981]/30 px-2 py-0.5 font-bold text-[#6EE7B7]">
+                      <span className="rounded bg-[#818CF8]/15 border border-[#818CF8]/30 px-2 py-0.5 font-bold text-[#A5B4FC]">
                         {isRoman ? 'Top Match' : 'Top Match'}
                       </span>
                     )}
@@ -380,7 +380,7 @@ export const DealDiagnosticSection: React.FC<DealDiagnosticSectionProps> = ({
                         ? 'Mobile + PC'
                         : 'Laptop / PC'}
                     </span>
-                    <span className="font-bold text-[#6EE7B7]">
+                    <span className="font-bold text-[#A5B4FC]">
                       {deal.earningRange}
                     </span>
                   </div>
@@ -397,11 +397,11 @@ export const DealDiagnosticSection: React.FC<DealDiagnosticSectionProps> = ({
                           className="flex items-center justify-between gap-2 text-xs text-[#E2E8F0] print-text-dark"
                         >
                           <span className="flex items-center gap-1.5 truncate">
-                            <Check className="h-3.5 w-3.5 shrink-0 text-[#10B981]" />
+                            <Check className="h-3.5 w-3.5 shrink-0 text-[#818CF8]" />
                             <span className="truncate">{courseName}</span>
                           </span>
                           {isInPrescribed && (
-                            <span className="shrink-0 font-mono text-[10px] font-bold text-[#6EE7B7]">
+                            <span className="shrink-0 font-mono text-[10px] font-bold text-[#A5B4FC]">
                               {isRoman ? 'Prescribed' : 'Prescribed'}
                             </span>
                           )}
@@ -414,7 +414,7 @@ export const DealDiagnosticSection: React.FC<DealDiagnosticSectionProps> = ({
                 <div className="relative z-10 mt-5 flex w-full items-center justify-between gap-2 border-t border-white/[0.08] pt-3.5 text-xs font-bold">
                   <span
                     className={
-                      isDealSelected ? 'text-[#FEF08A]' : 'text-[#94A3B8] group-hover:text-white'
+                      isDealSelected ? 'text-[#C7D2FE]' : 'text-[#94A3B8] group-hover:text-white'
                     }
                   >
                     {isDealSelected
@@ -428,7 +428,7 @@ export const DealDiagnosticSection: React.FC<DealDiagnosticSectionProps> = ({
                   <span
                     className={`flex h-6 w-6 items-center justify-center rounded-full border ${
                       isDealSelected
-                        ? 'border-[#F59E0B] bg-gradient-to-br from-[#FEF08A] to-[#F59E0B] text-[#050508]'
+                        ? 'border-[#818CF8] bg-gradient-to-br from-[#C7D2FE] to-[#818CF8] text-[#050508]'
                         : 'border-white/20 text-transparent'
                     }`}
                   >
@@ -451,7 +451,7 @@ export const DealDiagnosticSection: React.FC<DealDiagnosticSectionProps> = ({
           <section className="sv-surface-card beam-jade-gold beam-slow print-surface rounded-2xl p-6">
             <div className="relative z-10 flex items-start justify-between gap-3 border-b border-white/[0.08] pb-4">
               <div>
-                <p className="font-mono text-[11px] font-bold text-[#6EE7B7]">
+                <p className="font-mono text-[11px] font-bold text-[#A5B4FC]">
                   SAVED SESSION DIAGNOSTIC NOTE
                 </p>
                 <h3 className="mt-1 font-display text-lg font-extrabold text-white print-text-dark">
@@ -459,7 +459,7 @@ export const DealDiagnosticSection: React.FC<DealDiagnosticSectionProps> = ({
                 </h3>
               </div>
 
-              <span className="shrink-0 rounded-lg border border-[#10B981]/40 bg-[#10B981]/15 px-2.5 py-1 font-mono text-xs font-bold text-[#6EE7B7]">
+              <span className="shrink-0 rounded-lg border border-[#818CF8]/40 bg-[#818CF8]/15 px-2.5 py-1 font-mono text-xs font-bold text-[#A5B4FC]">
                 {selectionAudit.statusLabel[language]}
               </span>
             </div>
@@ -504,12 +504,12 @@ export const DealDiagnosticSection: React.FC<DealDiagnosticSectionProps> = ({
       </div>
 
       {/* PART C: INTERACTIVE TRAINING SELECTOR, DETERMINISTIC VIP VOUCHER & SMART LEARNING SLIP CTA */}
-      <section className="sv-surface-card beam-gold-black beam-thick beam-slow sv-metallic-sweep print-surface relative overflow-hidden rounded-2xl p-6 sm:p-7 shadow-[0_0_45px_rgba(245,158,11,0.14)]">
+      <section className="sv-surface-card beam-gold-black beam-thick beam-slow sv-metallic-sweep print-surface relative overflow-hidden rounded-2xl p-6 sm:p-7 shadow-[0_0_45px_rgba(129,140,248,0.14)]">
         <div className="relative z-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-start">
           <div className="space-y-4 flex-1">
             <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono font-bold">
-              <span className="inline-flex items-center gap-1.5 text-[#6EE7B7]">
-                <Award className="h-4 w-4 text-[#10B981]" />
+              <span className="inline-flex items-center gap-1.5 text-[#A5B4FC]">
+                <Award className="h-4 w-4 text-[#818CF8]" />
                 <span>PART C · TRAINING &amp; SCHOLARSHIP SELECTION</span>
               </span>
               <span aria-hidden="true" className="text-[#94A3B8]">
@@ -541,7 +541,7 @@ export const DealDiagnosticSection: React.FC<DealDiagnosticSectionProps> = ({
                 onClick={() => setSelectedTrainingOption({ type: 'prescribed' })}
                 className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2.5 text-xs font-bold transition-all ${
                   isPrescribedSelected
-                    ? 'border-[#10B981] bg-[#10B981]/15 text-[#6EE7B7]'
+                    ? 'border-[#818CF8] bg-[#818CF8]/15 text-[#A5B4FC]'
                     : 'border-white/[0.12] bg-[#050508]/85 text-[#CBD5E1] hover:border-white/30'
                 }`}
               >
@@ -567,7 +567,7 @@ export const DealDiagnosticSection: React.FC<DealDiagnosticSectionProps> = ({
                     }
                     className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2.5 text-xs font-bold transition-all ${
                       active
-                        ? 'border-[#F59E0B] bg-[#F59E0B]/18 text-[#FEF08A]'
+                        ? 'border-[#818CF8] bg-[#818CF8]/18 text-[#C7D2FE]'
                         : 'border-white/[0.12] bg-[#050508]/85 text-[#CBD5E1] hover:border-white/30'
                     }`}
                   >
@@ -582,7 +582,7 @@ export const DealDiagnosticSection: React.FC<DealDiagnosticSectionProps> = ({
 
             {/* Active Selection Summary */}
             <div className="rounded-xl border border-white/[0.08] bg-[#050508]/85 p-4 print-surface">
-              <p className="font-mono text-[11px] font-bold text-[#6EE7B7]">
+              <p className="font-mono text-[11px] font-bold text-[#A5B4FC]">
                 {isRoman ? 'SELECTED TRAINING TRACK:' : 'SELECTED TRAINING TRACK:'}
               </p>
               <p className="mt-1 font-display text-sm sm:text-base font-bold text-white print-text-dark">
@@ -596,7 +596,7 @@ export const DealDiagnosticSection: React.FC<DealDiagnosticSectionProps> = ({
 
           {/* Voucher & Slip CTA Box */}
           <div className="flex flex-col gap-3 sm:min-w-[320px] lg:max-w-[360px]">
-            <div className="flex items-center justify-between gap-3 rounded-xl border border-[#F59E0B]/50 bg-[#050508] px-4 py-3">
+            <div className="flex items-center justify-between gap-3 rounded-xl border border-[#818CF8]/50 bg-[#050508] px-4 py-3">
               <div>
                 <p className="font-mono text-[10px] uppercase tracking-wider text-[#94A3B8]">
                   VIP Scholarship Voucher (PKR {vipDiscountPkr.toLocaleString()} Off)
@@ -608,7 +608,7 @@ export const DealDiagnosticSection: React.FC<DealDiagnosticSectionProps> = ({
               <button
                 type="button"
                 onClick={handleCopyDeterministicVoucher}
-                className="no-print inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#FEF08A] via-[#F59E0B] to-[#D97706] px-3.5 py-2 text-xs font-extrabold text-[#050508] hover:brightness-110 transition-all whitespace-nowrap"
+                className="no-print inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#C7D2FE] via-[#818CF8] to-[#6366F1] px-3.5 py-2 text-xs font-extrabold text-[#050508] hover:brightness-110 transition-all whitespace-nowrap"
               >
                 {copiedVipCode ? (
                   <>
@@ -653,12 +653,12 @@ export const DealDiagnosticSection: React.FC<DealDiagnosticSectionProps> = ({
               >
                 {vaultLockedNotice ? (
                   <>
-                    <ShieldCheck className="h-3.5 w-3.5 text-[#10B981]" />
+                    <ShieldCheck className="h-3.5 w-3.5 text-[#818CF8]" />
                     <span>{isRoman ? 'Saved in Vault!' : 'Locked in Vault!'}</span>
                   </>
                 ) : (
                   <>
-                    <Lock className="h-3.5 w-3.5 text-[#FDE047]" />
+                    <Lock className="h-3.5 w-3.5 text-[#A5B4FC]" />
                     <span>{isRoman ? 'Save in My Vault' : 'Save in My Vault'}</span>
                   </>
                 )}
@@ -677,8 +677,8 @@ export const DealDiagnosticSection: React.FC<DealDiagnosticSectionProps> = ({
         </div>
 
         <div className="relative z-10 mt-4 flex flex-wrap items-center gap-4 border-t border-white/[0.08] pt-3.5 text-[11px] text-[#94A3B8] print-text-muted">
-          <span className="inline-flex items-center gap-1.5 text-[#6EE7B7]">
-            <BookOpen className="h-3.5 w-3.5 text-[#10B981]" />
+          <span className="inline-flex items-center gap-1.5 text-[#A5B4FC]">
+            <BookOpen className="h-3.5 w-3.5 text-[#818CF8]" />
             <span>
               {isRoman
                 ? `Valid for: Fatima Zara's ${tier1Steps.length} Prescribed Courses OR Selected Smart Learning Deal`
@@ -702,13 +702,13 @@ export const DealDiagnosticSection: React.FC<DealDiagnosticSectionProps> = ({
           aria-labelledby="smart-learning-slip-title"
           className="no-print fixed inset-0 z-50 flex items-center justify-center bg-[#050508]/85 p-4 backdrop-blur-md"
         >
-          <div className="sv-surface-elevated beam-prism-8 beam-thick beam-slow w-full max-w-lg overflow-hidden rounded-2xl shadow-[0_0_60px_rgba(245,158,11,0.2)]">
-            <div className="relative z-10 h-1.5 w-full bg-gradient-to-r from-[#8B5CF6] via-[#FDE047] to-[#10B981]" />
+          <div className="sv-surface-elevated beam-prism-8 beam-thick beam-slow w-full max-w-lg overflow-hidden rounded-2xl shadow-[0_0_60px_rgba(129,140,248,0.2)]">
+            <div className="relative z-10 h-1.5 w-full bg-gradient-to-r from-[#6366F1] via-[#A5B4FC] to-[#818CF8]" />
             <div className="relative z-10 p-6">
               <div className="flex items-start justify-between gap-4 border-b border-white/[0.08] pb-4">
                 <div>
-                  <p className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold text-[#6EE7B7]">
-                    <FileCheck2 className="h-3.5 w-3.5 text-[#10B981]" />
+                  <p className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold text-[#A5B4FC]">
+                    <FileCheck2 className="h-3.5 w-3.5 text-[#818CF8]" />
                     <span>OFFICIAL TRAINING &amp; SCHOLARSHIP SLIP</span>
                   </p>
                   <h3
@@ -745,14 +745,14 @@ export const DealDiagnosticSection: React.FC<DealDiagnosticSectionProps> = ({
                     <p className="font-mono text-[10px] uppercase tracking-wider text-[#94A3B8]">
                       Report / Transaction ID
                     </p>
-                    <p className="mt-1 font-mono text-xs sm:text-sm font-bold text-[#6EE7B7] break-all">
+                    <p className="mt-1 font-mono text-xs sm:text-sm font-bold text-[#A5B4FC] break-all">
                       {displayReportId}
                     </p>
                   </div>
                 </div>
 
                 <div className="rounded-xl border border-white/[0.08] bg-[#050508] p-4">
-                  <p className="font-mono text-[10px] uppercase tracking-wider text-[#FEF08A]">
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-[#C7D2FE]">
                     {isRoman ? 'Selected Track' : 'Selected Track'}
                   </p>
                   <p className="mt-1 font-display text-base font-extrabold text-white">
@@ -764,23 +764,23 @@ export const DealDiagnosticSection: React.FC<DealDiagnosticSectionProps> = ({
                         key={mod}
                         className="flex items-start gap-2 text-xs text-[#E2E8F0]"
                       >
-                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#10B981]" />
+                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#818CF8]" />
                         <span>{mod}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="flex items-center justify-between gap-3 rounded-xl border border-[#F59E0B]/45 bg-[#F59E0B]/10 p-4">
+                <div className="flex items-center justify-between gap-3 rounded-xl border border-[#818CF8]/45 bg-[#818CF8]/10 p-4">
                   <div>
-                    <p className="font-mono text-[10px] uppercase tracking-wider text-[#FEF08A]">
+                    <p className="font-mono text-[10px] uppercase tracking-wider text-[#C7D2FE]">
                       Applied VIP Scholarship Voucher
                     </p>
                     <p className="mt-0.5 font-mono text-lg font-extrabold tracking-wider text-white">
                       {deterministicVoucherCode}
                     </p>
                   </div>
-                  <span className="rounded-lg border border-[#10B981]/40 bg-[#10B981]/15 px-3 py-1 font-mono text-xs font-bold text-[#6EE7B7]">
+                  <span className="rounded-lg border border-[#818CF8]/40 bg-[#818CF8]/15 px-3 py-1 font-mono text-xs font-bold text-[#A5B4FC]">
                     PKR {vipDiscountPkr.toLocaleString()} Discount
                   </span>
                 </div>

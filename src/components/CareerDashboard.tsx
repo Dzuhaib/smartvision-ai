@@ -363,13 +363,13 @@ export const CareerDashboard: React.FC<CareerDashboardProps> = ({
     ];
     return (
       <div className="no-print mx-auto max-w-6xl px-3 sm:px-6 pt-4">
-        <div className="no-border-anim rounded-2xl border border-[#8B5CF6]/45 bg-[#0C0B14]/95 px-4 py-3.5 shadow-[0_12px_32px_rgba(139,92,246,0.16)]">
+        <div className="no-border-anim rounded-2xl border border-[#6366F1]/45 bg-[#0C0B14]/95 px-4 py-3.5 shadow-[0_12px_32px_rgba(99,102,241,0.16)]">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2.5 text-xs font-bold text-[#F8FAFC]">
-              <RefreshCw className="h-4 w-4 animate-spin text-[#C4B5FD]" />
+              <RefreshCw className="h-4 w-4 animate-spin text-[#A5B4FC]" />
               <span>{careerAgentProgress.message}</span>
             </div>
-            <span className="no-border-anim rounded-full border border-[#F59E0B]/40 bg-[#F59E0B]/12 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#FEF08A]">
+            <span className="no-border-anim rounded-full border border-[#818CF8]/40 bg-[#818CF8]/12 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#C7D2FE]">
               Executive Blueprint Synthesis · {careerAgentProgress.stage}/3
             </span>
           </div>
@@ -382,9 +382,9 @@ export const CareerDashboard: React.FC<CareerDashboardProps> = ({
                   key={s.stage}
                   className={`no-border-anim rounded-xl border px-3 py-1.5 font-mono text-[10px] font-semibold transition-colors ${
                     done
-                      ? 'border-[#10B981]/45 bg-[#10B981]/12 text-[#6EE7B7]'
+                      ? 'border-[#818CF8]/45 bg-[#818CF8]/12 text-[#A5B4FC]'
                       : current
-                      ? 'border-[#8B5CF6]/60 bg-[#8B5CF6]/18 text-[#F8FAFC]'
+                      ? 'border-[#6366F1]/60 bg-[#6366F1]/18 text-[#F8FAFC]'
                       : 'border-white/[0.08] bg-[#050508]/70 text-[#94A3B8]'
                   }`}
                 >
@@ -433,12 +433,12 @@ export const CareerDashboard: React.FC<CareerDashboardProps> = ({
   ) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-10 sm:py-16">
-        <div className="beam-gold-black beam-thick sv-surface-card rounded-2xl bg-[#050508] p-6 sm:p-8 text-center shadow-[0_24px_70px_rgba(245,158,11,0.18)]">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#F59E0B]/45 bg-[#F59E0B]/15 text-[#FEF08A]">
+        <div className="beam-gold-black beam-thick sv-surface-card rounded-2xl bg-[#050508] p-6 sm:p-8 text-center shadow-[0_24px_70px_rgba(129,140,248,0.18)]">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#818CF8]/45 bg-[#818CF8]/15 text-[#C7D2FE]">
             <Lock className="h-7 w-7" />
           </div>
-          <div className="no-border-anim mt-4 inline-flex items-center gap-2 rounded-full border border-[#F59E0B]/45 bg-[#F59E0B]/15 px-3.5 py-1.5 text-xs font-bold text-[#FEF08A]">
-            <Sparkles className="h-3.5 w-3.5 text-[#F59E0B]" />
+          <div className="no-border-anim mt-4 inline-flex items-center gap-2 rounded-full border border-[#818CF8]/45 bg-[#818CF8]/15 px-3.5 py-1.5 text-xs font-bold text-[#C7D2FE]">
+            <Sparkles className="h-3.5 w-3.5 text-[#818CF8]" />
             <span>
               Payment Submitted — Manual Verification in Progress (Report unlocks upon Admin approval).
             </span>
@@ -462,7 +462,7 @@ export const CareerDashboard: React.FC<CareerDashboardProps> = ({
             </div>
             <div className="flex items-center justify-between">
               <span className="text-[#94A3B8]">Transaction ID (TID):</span>
-              <span className="font-mono font-bold text-[#FEF08A]">
+              <span className="font-mono font-bold text-[#C7D2FE]">
                 {activeSession?.transactionId || 'Pending'}
               </span>
             </div>
@@ -492,7 +492,7 @@ export const CareerDashboard: React.FC<CareerDashboardProps> = ({
                 onClick={onOpenSupport}
                 className="btn-prestige no-border-anim inline-flex items-center gap-2 rounded-xl px-4 py-3 text-xs font-bold"
               >
-                <LifeBuoy className="h-4 w-4 text-[#38BDF8]" />
+                <LifeBuoy className="h-4 w-4 text-[#818CF8]" />
                 <span>Payment Help / Receipt Issue? Help &amp; Support</span>
               </button>
             )}
@@ -625,15 +625,15 @@ export const CareerDashboard: React.FC<CareerDashboardProps> = ({
       <div
         aria-hidden="true"
         className={`no-print pointer-events-none absolute -top-28 left-1/3 h-[420px] w-[420px] rounded-full blur-[140px] ${
-          isIdeaMode ? 'bg-[#10B981]/12' : 'bg-[#8B5CF6]/12'
+          isIdeaMode ? 'bg-[#818CF8]/12' : 'bg-[#6366F1]/12'
         }`}
       />
 
       {/* STICKY BILINGUAL REPORT TOGGLE PILL */}
-      <div className="no-print sticky top-[101px] lg:top-[64px] z-30 mb-4 border-b border-[#F59E0B]/18 bg-[#050508]/95 px-3 py-2.5 backdrop-blur-xl">
+      <div className="no-print sticky top-[101px] lg:top-[64px] z-30 mb-4 border-b border-[#818CF8]/18 bg-[#050508]/95 px-3 py-2.5 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-1 sm:px-3">
           <div className="flex items-center gap-2 font-mono text-[11px] font-bold text-[#CBD5E1]">
-            <Languages className="h-3.5 w-3.5 text-[#FDE047]" />
+            <Languages className="h-3.5 w-3.5 text-[#A5B4FC]" />
             <span>
               {isIdeaMode
                 ? '8-Module Venture Decision Intelligence Report'
@@ -644,14 +644,14 @@ export const CareerDashboard: React.FC<CareerDashboardProps> = ({
           <div
             role="group"
             aria-label="Report language toggle"
-            className="no-border-anim inline-flex items-center rounded-xl border border-[#F59E0B]/25 bg-[#0C0B14] p-1 text-xs font-bold"
+            className="no-border-anim inline-flex items-center rounded-xl border border-[#818CF8]/25 bg-[#0C0B14] p-1 text-xs font-bold"
           >
             <button
               type="button"
               onClick={() => setReportLangTab('en')}
               className={`rounded-lg px-3.5 py-1.5 transition-all ${
                 reportLangTab === 'en'
-                  ? 'bg-gradient-to-r from-[#FEF08A] via-[#F59E0B] to-[#D97706] text-[#050508] font-extrabold shadow-[0_0_16px_rgba(245,158,11,0.35)]'
+                  ? 'bg-gradient-to-r from-[#C7D2FE] via-[#818CF8] to-[#6366F1] text-[#050508] font-extrabold shadow-[0_0_16px_rgba(129,140,248,0.35)]'
                   : 'text-[#CBD5E1] hover:text-white'
               }`}
             >
@@ -663,8 +663,8 @@ export const CareerDashboard: React.FC<CareerDashboardProps> = ({
               className={`rounded-lg px-3.5 py-1.5 transition-all ${
                 reportLangTab === 'roman'
                   ? isIdeaMode
-                    ? 'bg-gradient-to-r from-[#6EE7B7] to-[#10B981] text-[#050508] font-extrabold shadow-[0_0_16px_rgba(16,185,129,0.35)]'
-                    : 'bg-gradient-to-r from-[#C4B5FD] to-[#8B5CF6] text-[#050508] font-extrabold shadow-[0_0_16px_rgba(139,92,246,0.35)]'
+                    ? 'bg-gradient-to-r from-[#A5B4FC] to-[#818CF8] text-[#050508] font-extrabold shadow-[0_0_16px_rgba(129,140,248,0.35)]'
+                    : 'bg-gradient-to-r from-[#A5B4FC] to-[#6366F1] text-[#050508] font-extrabold shadow-[0_0_16px_rgba(99,102,241,0.35)]'
                   : 'text-[#CBD5E1] hover:text-white'
               }`}
             >
@@ -682,7 +682,7 @@ export const CareerDashboard: React.FC<CareerDashboardProps> = ({
               <img
                 src="/smart-vision-logo.png"
                 alt="Smart Vision AI"
-                className="h-12 w-12 shrink-0 rounded-full object-cover border border-amber-500/60"
+                className="h-12 w-12 shrink-0 rounded-full object-cover border border-amber-indigo-500/60"
               />
               <div>
                 <h1 className="font-display text-2xl font-extrabold text-slate-900">
@@ -712,13 +712,13 @@ export const CareerDashboard: React.FC<CareerDashboardProps> = ({
 
         {/* STEALTH BLUEPRINT SYNTHESIS PROGRESS BANNER */}
         {!isIdeaMode && careerAgentProgress?.active && (
-          <div className="no-print no-border-anim rounded-2xl border border-[#8B5CF6]/45 bg-[#0C0B14]/95 px-4 py-3.5 shadow-[0_12px_32px_rgba(139,92,246,0.16)]">
+          <div className="no-print no-border-anim rounded-2xl border border-[#6366F1]/45 bg-[#0C0B14]/95 px-4 py-3.5 shadow-[0_12px_32px_rgba(99,102,241,0.16)]">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2.5 text-xs font-bold text-[#F8FAFC]">
-                <RefreshCw className="h-4 w-4 animate-spin text-[#C4B5FD]" />
+                <RefreshCw className="h-4 w-4 animate-spin text-[#A5B4FC]" />
                 <span>{careerAgentProgress.message}</span>
               </div>
-              <span className="no-border-anim rounded-full border border-[#F59E0B]/40 bg-[#F59E0B]/12 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#FEF08A]">
+              <span className="no-border-anim rounded-full border border-[#818CF8]/40 bg-[#818CF8]/12 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#C7D2FE]">
                 Executive Blueprint Synthesis · {careerAgentProgress.stage}/3
               </span>
             </div>
@@ -735,9 +735,9 @@ export const CareerDashboard: React.FC<CareerDashboardProps> = ({
                     key={s.stage}
                     className={`no-border-anim rounded-xl border px-3 py-1.5 font-mono text-[10px] font-semibold transition-colors ${
                       done
-                        ? 'border-[#10B981]/45 bg-[#10B981]/12 text-[#6EE7B7]'
+                        ? 'border-[#818CF8]/45 bg-[#818CF8]/12 text-[#A5B4FC]'
                         : current
-                        ? 'border-[#8B5CF6]/60 bg-[#8B5CF6]/18 text-[#F8FAFC]'
+                        ? 'border-[#6366F1]/60 bg-[#6366F1]/18 text-[#F8FAFC]'
                         : 'border-white/[0.08] bg-[#050508]/70 text-[#94A3B8]'
                     }`}
                   >
@@ -758,14 +758,14 @@ export const CareerDashboard: React.FC<CareerDashboardProps> = ({
                 careerDiagnosticBundle?.generationSource === 'deterministic_fallback' &&
                 careerDiagnosticBundle?.generationError))
         ) && (
-          <div className="hidden no-print flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#F59E0B]/45 bg-[#F59E0B]/10 px-4 py-3 text-xs text-[#FEF3C7]">
+          <div className="hidden no-print flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#818CF8]/45 bg-[#818CF8]/10 px-4 py-3 text-xs text-[#C7D2FE]">
             <div className="flex items-start gap-2.5">
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#FDE047]" />
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#A5B4FC]" />
               <div>
                 <p className="font-bold text-white">
                   Deep calibration server busy — click below to complete synthesis
                 </p>
-                <p className="mt-0.5 text-[11px] text-[#FEF3C7]/90">
+                <p className="mt-0.5 text-[11px] text-[#C7D2FE]/90">
                   {language === 'roman'
                     ? 'Aapka buniyadi blueprint mehfooz hai. Mukammal executive synthesis dobara run karne ke liye Retry Synthesis dabayein.'
                     : 'Your diagnostic baseline is active below. Tap Retry Synthesis to complete your full executive synthesis.'}
@@ -782,7 +782,7 @@ export const CareerDashboard: React.FC<CareerDashboardProps> = ({
                 className="btn-prestige no-border-anim inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-colors disabled:opacity-50"
               >
                 <RefreshCw
-                  className={`h-3.5 w-3.5 text-[#FDE047] ${isRetryingAi ? 'animate-spin' : ''}`}
+                  className={`h-3.5 w-3.5 text-[#A5B4FC] ${isRetryingAi ? 'animate-spin' : ''}`}
                 />
                 <span>{isRetryingAi ? 'Completing Synthesis...' : 'Retry Synthesis'}</span>
               </button>
@@ -794,10 +794,10 @@ export const CareerDashboard: React.FC<CareerDashboardProps> = ({
         <section className="beam-gold-black beam-thick beam-slow sv-surface-card print-surface rounded-2xl px-4 pb-5 pt-6 sm:px-7 sm:pb-7 sm:pt-7">
           <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
             <div>
-              <div className="flex flex-wrap items-center gap-2 text-xs text-[#FDE047] print-text-muted">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-[#A5B4FC] print-text-muted">
                 <span>{displayCity}</span>
                 <span aria-hidden="true" className="text-[#CBD5E1]/50">·</span>
-                <span className="text-[#C4B5FD]">
+                <span className="text-[#A5B4FC]">
                   {isIdeaMode
                     ? ideaBlueprint.ideaCategory
                     : resolvedAnswers.education || 'Student'}
@@ -811,15 +811,15 @@ export const CareerDashboard: React.FC<CareerDashboardProps> = ({
                 {!isIdeaMode && careerDiagnosticBundle && (
                   <>
                     <span aria-hidden="true" className="text-[#CBD5E1]/50">·</span>
-                    <span className="no-border-anim inline-flex items-center gap-1 rounded-full border border-[#8B5CF6]/45 bg-[#8B5CF6]/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#DDD6FE]">
+                    <span className="no-border-anim inline-flex items-center gap-1 rounded-full border border-[#6366F1]/45 bg-[#6366F1]/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#DDD6FE]">
                       RIASEC: {careerDiagnosticBundle.dossier.riasecProfile?.topTwoCode || 'IA'}
                     </span>
-                    <span className="no-border-anim inline-flex items-center gap-1.5 rounded-full border border-[#F59E0B]/50 bg-gradient-to-r from-[#F59E0B]/20 to-[#10B981]/20 px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#FEF08A]">
-                      <Award className="h-3 w-3 text-[#6EE7B7]" />
+                    <span className="no-border-anim inline-flex items-center gap-1.5 rounded-full border border-[#818CF8]/50 bg-gradient-to-r from-[#818CF8]/20 to-[#818CF8]/20 px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#C7D2FE]">
+                      <Award className="h-3 w-3 text-[#A5B4FC]" />
                       <span>Top 8% Rare Wiring · High Execution Potential</span>
                     </span>
-                    <span className="no-border-anim inline-flex items-center gap-1.5 rounded-full border border-[#8B5CF6]/45 bg-[#8B5CF6]/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#DDD6FE]">
-                      <Sparkles className="h-3 w-3 text-[#C4B5FD]" />
+                    <span className="no-border-anim inline-flex items-center gap-1.5 rounded-full border border-[#6366F1]/45 bg-[#6366F1]/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#DDD6FE]">
+                      <Sparkles className="h-3 w-3 text-[#A5B4FC]" />
                       <span>Verified Executive Blueprint</span>
                     </span>
                   </>
@@ -827,7 +827,7 @@ export const CareerDashboard: React.FC<CareerDashboardProps> = ({
                 {(activeSession?.transactionId || activeSessionTransactionId) && (
                   <>
                     <span aria-hidden="true" className="text-[#CBD5E1]/50">·</span>
-                    <span className="inline-flex items-center gap-1 font-mono text-[#6EE7B7]">
+                    <span className="inline-flex items-center gap-1 font-mono text-[#A5B4FC]">
                       <ShieldCheck className="h-3 w-3" />
                       Unlocked Report ({activeSession?.transactionId || activeSessionTransactionId})
                     </span>
@@ -844,7 +844,7 @@ export const CareerDashboard: React.FC<CareerDashboardProps> = ({
                   : `${firstName}'s 5-Part Career Diagnostic Blueprint`}
               </h1>
               {!isIdeaMode && careerDiagnosticBundle && (
-                <p className="mt-1.5 text-xs sm:text-[13px] text-[#6EE7B7]/95 print-text-muted">
+                <p className="mt-1.5 text-xs sm:text-[13px] text-[#A5B4FC]/95 print-text-muted">
                   {reportLangTab === 'roman'
                     ? '100 mein se sirf 8 students mein yeh structured people-and-systems execution profile pai jati hai.'
                     : 'Only 8 out of 100 students share this structured people-and-systems execution profile.'}
@@ -879,7 +879,7 @@ export const CareerDashboard: React.FC<CareerDashboardProps> = ({
                     onClick={scrollToMeetingBooking}
                     className="btn-prestige no-border-anim inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold whitespace-nowrap"
                   >
-                    <Calendar className="h-4 w-4 text-[#FDE047]" />
+                    <Calendar className="h-4 w-4 text-[#A5B4FC]" />
                     <span>Book Physical / Online Consultation</span>
                   </button>
 
@@ -889,7 +889,7 @@ export const CareerDashboard: React.FC<CareerDashboardProps> = ({
                       onClick={onOpenVault}
                       className="btn-prestige no-border-anim inline-flex flex-1 sm:flex-initial items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold whitespace-nowrap"
                     >
-                      <FolderLock className="h-3.5 w-3.5 text-[#C4B5FD]" />
+                      <FolderLock className="h-3.5 w-3.5 text-[#A5B4FC]" />
                       <span>My Vault</span>
                     </button>
                   )}
@@ -910,7 +910,7 @@ export const CareerDashboard: React.FC<CareerDashboardProps> = ({
                     onClick={scrollToMeetingBooking}
                     className="btn-prestige no-border-anim inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold whitespace-nowrap"
                   >
-                    <Calendar className="h-4 w-4 text-[#FDE047]" />
+                    <Calendar className="h-4 w-4 text-[#A5B4FC]" />
                     <span>Book Physical / Online Consultation</span>
                   </button>
 
@@ -929,7 +929,7 @@ export const CareerDashboard: React.FC<CareerDashboardProps> = ({
                       onClick={onOpenVault}
                       className="btn-prestige no-border-anim inline-flex flex-1 sm:flex-initial items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold whitespace-nowrap"
                     >
-                      <FolderLock className="h-3.5 w-3.5 text-[#C4B5FD]" />
+                      <FolderLock className="h-3.5 w-3.5 text-[#A5B4FC]" />
                       <span>My Vault</span>
                     </button>
                   )}
@@ -945,14 +945,14 @@ export const CareerDashboard: React.FC<CareerDashboardProps> = ({
                   >
                     {onStartNewCheck ? (
                       <>
-                        <Plus className="h-3.5 w-3.5 text-[#FDE047]" />
+                        <Plus className="h-3.5 w-3.5 text-[#A5B4FC]" />
                         <span>
                           + New Idea Check (PKR {config.consultationFeePkr})
                         </span>
                       </>
                     ) : (
                       <>
-                        <RotateCcw className="h-3.5 w-3.5 text-[#FDE047]" />
+                        <RotateCcw className="h-3.5 w-3.5 text-[#A5B4FC]" />
                         <span>{copy.rerunInterview}</span>
                       </>
                     )}
@@ -965,10 +965,10 @@ export const CareerDashboard: React.FC<CareerDashboardProps> = ({
 
         {/* VIP VOUCHER BANNER (HIDDEN FOR DEDICATED NON-IT CAREER STUDENTS) */}
         {!nonItCheck.hide && (
-          <section className="beam-gold-black beam-thick beam-slow sv-metallic-sweep sv-surface-card print-surface relative rounded-2xl bg-gradient-to-r from-[#F59E0B]/15 via-[#0C0B14] to-[#8B5CF6]/14 p-4 sm:p-6 shadow-[0_0_40px_rgba(245,158,11,0.16)]">
+          <section className="beam-gold-black beam-thick beam-slow sv-metallic-sweep sv-surface-card print-surface relative rounded-2xl bg-gradient-to-r from-[#818CF8]/15 via-[#0C0B14] to-[#6366F1]/14 p-4 sm:p-6 shadow-[0_0_40px_rgba(129,140,248,0.16)]">
             <div className="relative z-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
               <div>
-                <p className="font-mono text-xs font-bold text-[#FDE047]">
+                <p className="font-mono text-xs font-bold text-[#A5B4FC]">
                   SV-VIP SCHOLARSHIP VOUCHER · PKR {config.vipDiscountPkr.toLocaleString()} OFF
                 </p>
                 <h2 className="mt-1 font-display text-lg sm:text-xl font-extrabold text-white print-text-dark">
@@ -980,7 +980,7 @@ export const CareerDashboard: React.FC<CareerDashboardProps> = ({
               </div>
 
               <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-                <div className="no-border-anim rounded-xl border border-[#F59E0B]/55 bg-[#050508] px-3.5 sm:px-4 py-2.5 font-mono text-sm sm:text-base font-bold tracking-wider text-[#FEF08A] print-text-dark">
+                <div className="no-border-anim rounded-xl border border-[#818CF8]/55 bg-[#050508] px-3.5 sm:px-4 py-2.5 font-mono text-sm sm:text-base font-bold tracking-wider text-[#C7D2FE] print-text-dark">
                   {voucherCode}
                 </div>
                 <button
@@ -1008,10 +1008,10 @@ export const CareerDashboard: React.FC<CareerDashboardProps> = ({
         {/* ADVISOR-PUBLISHED PERSONALIZED REPORT IF PUBLISHED FROM ADMIN STUDIO */}
         {adminPublishedReport?.content &&
           adminPublishedReport.mode === counselorMode && (
-            <section className="beam-jade-gold beam-thick beam-slow sv-surface-card print-surface relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#10B981]/12 via-[#0C0B14] to-[#F59E0B]/10 p-5 sm:p-7 shadow-[0_0_45px_rgba(16,185,129,0.16)]">
-              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#F59E0B]/15 pb-4">
+            <section className="beam-jade-gold beam-thick beam-slow sv-surface-card print-surface relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#818CF8]/12 via-[#0C0B14] to-[#818CF8]/10 p-5 sm:p-7 shadow-[0_0_45px_rgba(129,140,248,0.16)]">
+              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#818CF8]/15 pb-4">
                 <div>
-                  <span className="no-border-anim inline-flex items-center gap-1.5 rounded-full border border-[#10B981]/50 bg-[#10B981]/20 px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#6EE7B7]">
+                  <span className="no-border-anim inline-flex items-center gap-1.5 rounded-full border border-[#818CF8]/50 bg-[#818CF8]/20 px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#A5B4FC]">
                     <Sparkles className="h-3 w-3" />
                     <span>SENIOR ADVISOR REVIEW PUBLISHED</span>
                   </span>
@@ -1053,8 +1053,8 @@ export const CareerDashboard: React.FC<CareerDashboardProps> = ({
               </div>
 
               {adminPublishedReport.customCoachingNotes && (
-                <div className="mt-4 rounded-xl border border-[#F59E0B]/40 bg-[#F59E0B]/10 px-4 py-3">
-                  <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#FDE047]">
+                <div className="mt-4 rounded-xl border border-[#818CF8]/40 bg-[#818CF8]/10 px-4 py-3">
+                  <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#A5B4FC]">
                     Custom Advisor Coaching Note
                   </p>
                   <p className="mt-1 whitespace-pre-wrap text-xs sm:text-sm leading-relaxed text-white">
@@ -1095,7 +1095,7 @@ export const CareerDashboard: React.FC<CareerDashboardProps> = ({
             />
 
             {/* HOOK 2: COST OF WAITING 12 MONTHS LOSS-AVERSION CARD */}
-            <section className="no-border-anim rounded-2xl border border-rose-500/45 bg-gradient-to-r from-rose-950/60 via-[#0C0B14] to-[#F59E0B]/15 p-4 sm:p-6 shadow-[0_14px_38px_rgba(244,63,94,0.14)]">
+            <section className="no-border-anim rounded-2xl border border-rose-500/45 bg-gradient-to-r from-rose-950/60 via-[#0C0B14] to-[#818CF8]/15 p-4 sm:p-6 shadow-[0_14px_38px_rgba(244,63,94,0.14)]">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
                 <div className="no-border-anim flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-rose-400/50 bg-rose-500/20 text-rose-300">
                   <AlertTriangle className="h-5 w-5" />
@@ -1157,11 +1157,11 @@ export const CareerDashboard: React.FC<CareerDashboardProps> = ({
         {!isIdeaMode && (
           <div className="no-print space-y-5">
             {/* Hook 3: Challenge Your Circle */}
-            <section className="no-border-anim rounded-2xl border border-[#8B5CF6]/40 bg-gradient-to-r from-[#8B5CF6]/14 via-[#0C0B14] to-[#10B981]/12 p-4 sm:p-6">
+            <section className="no-border-anim rounded-2xl border border-[#6366F1]/40 bg-gradient-to-r from-[#6366F1]/14 via-[#0C0B14] to-[#818CF8]/12 p-4 sm:p-6">
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                 <div className="space-y-1.5 min-w-0">
-                  <span className="no-border-anim inline-flex items-center gap-1.5 rounded-full border border-[#8B5CF6]/45 bg-[#8B5CF6]/20 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#DDD6FE]">
-                    <Users className="h-3 w-3 text-[#C4B5FD]" />
+                  <span className="no-border-anim inline-flex items-center gap-1.5 rounded-full border border-[#6366F1]/45 bg-[#6366F1]/20 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#DDD6FE]">
+                    <Users className="h-3 w-3 text-[#A5B4FC]" />
                     <span>Challenge Your Circle (Build Your Team)</span>
                   </span>
                   <h3 className="font-display text-base sm:text-lg font-extrabold text-white">
@@ -1205,12 +1205,12 @@ export const CareerDashboard: React.FC<CareerDashboardProps> = ({
                   >
                     {copiedCircleLink ? (
                       <>
-                        <Check className="h-3.5 w-3.5 text-[#6EE7B7]" />
+                        <Check className="h-3.5 w-3.5 text-[#A5B4FC]" />
                         <span>Link Copied</span>
                       </>
                     ) : (
                       <>
-                        <Copy className="h-3.5 w-3.5 text-[#FDE047]" />
+                        <Copy className="h-3.5 w-3.5 text-[#A5B4FC]" />
                         <span>Copy Invite Link</span>
                       </>
                     )}
@@ -1220,22 +1220,22 @@ export const CareerDashboard: React.FC<CareerDashboardProps> = ({
             </section>
 
             {/* Hook 4: Official VIP Counseling Pass */}
-            <section className="no-border-anim rounded-2xl border border-[#F59E0B]/55 bg-gradient-to-br from-[#0F172A] via-[#0C0B14] to-[#1E293B] p-4 sm:p-6 shadow-[0_18px_46px_rgba(245,158,11,0.16)]">
+            <section className="no-border-anim rounded-2xl border border-[#818CF8]/55 bg-gradient-to-br from-[#0F172A] via-[#0C0B14] to-[#1E293B] p-4 sm:p-6 shadow-[0_18px_46px_rgba(129,140,248,0.16)]">
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                 <div className="space-y-1.5 min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="no-border-anim inline-flex items-center gap-1.5 rounded-full border border-[#F59E0B]/55 bg-[#F59E0B]/20 px-3 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#FEF08A]">
-                      <ShieldCheck className="h-3.5 w-3.5 text-[#FDE047]" />
+                    <span className="no-border-anim inline-flex items-center gap-1.5 rounded-full border border-[#818CF8]/55 bg-[#818CF8]/20 px-3 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#C7D2FE]">
+                      <ShieldCheck className="h-3.5 w-3.5 text-[#A5B4FC]" />
                       <span>48-Hour Priority Counseling &amp; Scholarship Pass</span>
                     </span>
-                    <span className="no-border-anim rounded-md border border-white/15 bg-white/5 px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#6EE7B7]">
+                    <span className="no-border-anim rounded-md border border-white/15 bg-white/5 px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#A5B4FC]">
                       Dossier ID: SV-SLI-2026
                     </span>
                   </div>
                   <h3 className="font-display text-lg sm:text-xl font-extrabold text-white">
                     Smart Learning Institute
                   </h3>
-                  <p className="text-xs sm:text-sm font-medium text-[#FEF08A]">
+                  <p className="text-xs sm:text-sm font-medium text-[#C7D2FE]">
                     Wah Cantt, Barrier No. 3, Ahmad Nagar Stop
                   </p>
                   <p className="text-xs text-[#CBD5E1]">

@@ -301,11 +301,11 @@ export const AdminReviewsModule: React.FC<AdminReviewsModuleProps> = ({
               {stats.total}
             </p>
           </div>
-          <div className="rounded-xl border border-[#10B981]/30 bg-[#0B0E17] px-3.5 py-2.5">
+          <div className="rounded-xl border border-[#818CF8]/30 bg-[#0B0E17] px-3.5 py-2.5">
             <p className="font-mono text-[10px] uppercase text-[#94A3B8]">
               Visible
             </p>
-            <p className="font-mono text-base font-extrabold tabular-nums text-[#10B981]">
+            <p className="font-mono text-base font-extrabold tabular-nums text-[#818CF8]">
               {stats.visibleCount}
             </p>
           </div>
@@ -321,7 +321,7 @@ export const AdminReviewsModule: React.FC<AdminReviewsModuleProps> = ({
       </div>
 
       {saveToast && (
-        <div className="flex items-center gap-2 rounded-xl border border-[#10B981]/45 bg-[#10B981]/15 px-4 py-3 text-xs font-semibold text-[#10B981]">
+        <div className="flex items-center gap-2 rounded-xl border border-[#818CF8]/45 bg-[#818CF8]/15 px-4 py-3 text-xs font-semibold text-[#818CF8]">
           <CheckCircle2 className="h-4 w-4 shrink-0" />
           <span>{saveToast}</span>
         </div>
@@ -485,7 +485,7 @@ export const AdminReviewsModule: React.FC<AdminReviewsModuleProps> = ({
                           <Star
                             className={`h-5 w-5 transition-colors ${
                               active
-                                ? 'fill-[#FBBF24] text-[#FF9500] drop-shadow-[0_0_8px_rgba(255,149,0,0.65)]'
+                                ? 'fill-[#818CF8] text-[#FF9500] drop-shadow-[0_0_8px_rgba(255,149,0,0.65)]'
                                 : 'text-[#475569]'
                             }`}
                           />
@@ -560,7 +560,7 @@ export const AdminReviewsModule: React.FC<AdminReviewsModuleProps> = ({
                   }
                   className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors ${
                     form.isVerified
-                      ? 'border-[#10B981]/50 bg-[#10B981]/15 text-[#10B981]'
+                      ? 'border-[#818CF8]/50 bg-[#818CF8]/15 text-[#818CF8]'
                       : 'border-white/[0.1] bg-[#06070B] text-[#94A3B8]'
                   }`}
                 >
@@ -702,7 +702,7 @@ export const AdminReviewsModule: React.FC<AdminReviewsModuleProps> = ({
                             key={idx}
                             className={`h-3.5 w-3.5 ${
                               idx < item.rating
-                                ? 'fill-[#FBBF24] text-[#FF9500]'
+                                ? 'fill-[#818CF8] text-[#FF9500]'
                                 : 'text-[#334155]'
                             }`}
                           />
@@ -725,7 +725,7 @@ export const AdminReviewsModule: React.FC<AdminReviewsModuleProps> = ({
                         </span>
                       )}
                       {item.isVerified && (
-                        <span className="rounded-md border border-[#10B981]/35 bg-[#10B981]/10 px-2 py-0.5 font-mono text-[10px] font-bold text-[#10B981]">
+                        <span className="rounded-md border border-[#818CF8]/35 bg-[#818CF8]/10 px-2 py-0.5 font-mono text-[10px] font-bold text-[#818CF8]">
                           ✓ Verified
                         </span>
                       )}
@@ -776,7 +776,7 @@ export const AdminReviewsModule: React.FC<AdminReviewsModuleProps> = ({
                       </>
                     ) : (
                       <>
-                        <Eye className="h-3.5 w-3.5 text-[#10B981]" />
+                        <Eye className="h-3.5 w-3.5 text-[#818CF8]" />
                         <span>Show</span>
                       </>
                     )}

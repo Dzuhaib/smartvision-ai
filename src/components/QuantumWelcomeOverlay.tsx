@@ -304,11 +304,11 @@ export const QuantumWelcomeOverlay: React.FC<QuantumWelcomeOverlayProps> = ({
     const petalPalettes = [
       { color: '#F43F5E', highlight: '#FDA4AF' }, // Crimson Rose
       { color: '#E11D48', highlight: '#FECDD3' }, // Deep Rose
-      { color: '#FF9500', highlight: '#FDE68A' }, // Warm Marigold
-      { color: '#F59E0B', highlight: '#FEF08A' }, // Golden Marigold
+      { color: '#FF9500', highlight: '#C7D2FE' }, // Warm Marigold
+      { color: '#818CF8', highlight: '#C7D2FE' }, // Golden Marigold
     ];
-    const zariColors = ['#FFD700', '#FFB703', '#FDE68A', '#FFFBEB'];
-    const cyanColors = ['#00F5D4', '#38BDF8', '#A5F3FC', '#FFFFFF'];
+    const zariColors = ['#FFD700', '#FFB703', '#C7D2FE', '#FFFBEB'];
+    const cyanColors = ['#00F5D4', '#818CF8', '#A5F3FC', '#FFFFFF'];
 
     const spawnPetalWave = (
       cx: number,
@@ -460,7 +460,7 @@ export const QuantumWelcomeOverlay: React.FC<QuantumWelcomeOverlayProps> = ({
         ambientGrad.addColorStop(1, 'rgba(6, 7, 11, 0)');
       } else {
         ambientGrad.addColorStop(0, 'rgba(0, 245, 212, 0.26)');
-        ambientGrad.addColorStop(0.42, 'rgba(56, 189, 248, 0.12)');
+        ambientGrad.addColorStop(0.42, 'rgba(129,140,248, 0.12)');
         ambientGrad.addColorStop(0.72, 'rgba(255, 183, 3, 0.07)');
         ambientGrad.addColorStop(1, 'rgba(6, 7, 11, 0)');
       }
@@ -514,7 +514,7 @@ export const QuantumWelcomeOverlay: React.FC<QuantumWelcomeOverlayProps> = ({
           {
             r: portalRadius * (0.92 + 0.28 * ignitionProgress),
             speed: 0.0007 * spinBoost,
-            color: '#38BDF8',
+            color: '#818CF8',
             segments: 12,
             width: 1.8,
           },
@@ -775,7 +775,7 @@ export const QuantumWelcomeOverlay: React.FC<QuantumWelcomeOverlayProps> = ({
         // Double Hexagonal Vault Shields
         ctx.save();
         drawHexagon(ctx, cx, cy, shieldRadius);
-        ctx.strokeStyle = elapsedMs >= 2600 ? '#10B981' : '#00F5D4';
+        ctx.strokeStyle = elapsedMs >= 2600 ? '#818CF8' : '#00F5D4';
         ctx.lineWidth = 2.8;
         ctx.globalAlpha = 0.65 + 0.35 * scanScale;
         ctx.stroke();
@@ -784,7 +784,7 @@ export const QuantumWelcomeOverlay: React.FC<QuantumWelcomeOverlayProps> = ({
         ctx.strokeStyle =
           elapsedMs >= 2600
             ? 'rgba(255, 215, 0, 0.65)'
-            : 'rgba(56, 189, 248, 0.55)';
+            : 'rgba(129,140,248, 0.55)';
         ctx.lineWidth = 1.6;
         ctx.stroke();
 
@@ -800,7 +800,7 @@ export const QuantumWelcomeOverlay: React.FC<QuantumWelcomeOverlayProps> = ({
           const beamGrad = ctx.createLinearGradient(0, scanY - 32, 0, scanY + 32);
           beamGrad.addColorStop(0, 'rgba(0, 245, 212, 0)');
           beamGrad.addColorStop(0.5, 'rgba(0, 245, 212, 0.55)');
-          beamGrad.addColorStop(1, 'rgba(16, 185, 129, 0)');
+          beamGrad.addColorStop(1, 'rgba(129,140,248, 0)');
           ctx.fillStyle = beamGrad;
           ctx.fillRect(cx - shieldRadius, scanY - 32, shieldRadius * 2, 64);
 
@@ -847,7 +847,7 @@ export const QuantumWelcomeOverlay: React.FC<QuantumWelcomeOverlayProps> = ({
             drawHexagon(ctx, cx, cy, pulseR);
             ctx.strokeStyle =
               idx === 0
-                ? `rgba(16, 185, 129, ${fade * 0.9})`
+                ? `rgba(129,140,248, ${fade * 0.9})`
                 : `rgba(255, 215, 0, ${fade * 0.75})`;
             ctx.lineWidth = 4 * fade;
             ctx.stroke();
@@ -984,7 +984,7 @@ export const QuantumWelcomeOverlay: React.FC<QuantumWelcomeOverlayProps> = ({
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.24) 0%, rgba(245, 158, 11, 0.2) 34%, rgba(139, 92, 246, 0.14) 60%, rgba(5, 5, 8, 0) 84%)',
+            'radial-gradient(circle at 50% 50%, rgba(129,140,248, 0.24) 0%, rgba(129,140,248, 0.2) 34%, rgba(99,102,241, 0.14) 60%, rgba(5, 5, 8, 0) 84%)',
         }}
       />
       <div
@@ -992,7 +992,7 @@ export const QuantumWelcomeOverlay: React.FC<QuantumWelcomeOverlayProps> = ({
         className="pointer-events-none absolute -top-24 -left-24 h-[520px] w-[520px] rounded-full opacity-90"
         style={{
           background:
-            'radial-gradient(circle, rgba(16, 185, 129, 0.24) 0%, rgba(139, 92, 246, 0.12) 42%, rgba(5, 5, 8, 0) 72%)',
+            'radial-gradient(circle, rgba(129,140,248, 0.24) 0%, rgba(99,102,241, 0.12) 42%, rgba(5, 5, 8, 0) 72%)',
         }}
       />
       <div
@@ -1000,7 +1000,7 @@ export const QuantumWelcomeOverlay: React.FC<QuantumWelcomeOverlayProps> = ({
         className="pointer-events-none absolute -bottom-24 -right-24 h-[540px] w-[540px] rounded-full opacity-90"
         style={{
           background:
-            'radial-gradient(circle, rgba(245, 158, 11, 0.26) 0%, rgba(244, 63, 94, 0.12) 44%, rgba(5, 5, 8, 0) 74%)',
+            'radial-gradient(circle, rgba(129,140,248, 0.26) 0%, rgba(244, 63, 94, 0.12) 44%, rgba(5, 5, 8, 0) 74%)',
         }}
       />
 
@@ -1012,12 +1012,12 @@ export const QuantumWelcomeOverlay: React.FC<QuantumWelcomeOverlayProps> = ({
       />
 
       {/* Upgraded Luminous Obsidian + Prism Holographic HUD Card */}
-      <div className="sv-surface-elevated beam-prism-8 beam-thick beam-fast relative z-10 w-full max-w-lg rounded-2xl px-6 py-7 sm:px-8 sm:py-9 text-center shadow-[0_0_65px_rgba(245,158,11,0.25),0_0_95px_rgba(139,92,246,0.2)] backdrop-blur-md">
+      <div className="sv-surface-elevated beam-prism-8 beam-thick beam-fast relative z-10 w-full max-w-lg rounded-2xl px-6 py-7 sm:px-8 sm:py-9 text-center shadow-[0_0_65px_rgba(129,140,248,0.25),0_0_95px_rgba(99,102,241,0.2)] backdrop-blur-md">
         <div className="relative z-10">
           {/* Top Glowing Pill Badge */}
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#F59E0B]/55 bg-[#050508]/90 px-4 py-1.5 shadow-[0_0_28px_rgba(245,158,11,0.28)]">
-            <span className="h-2 w-2 rounded-full bg-[#10B981] shadow-[0_0_10px_#10B981] animate-pulse" />
-            <span className="font-mono text-[10px] sm:text-[11px] font-bold tracking-wider text-[#6EE7B7]">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#818CF8]/55 bg-[#050508]/90 px-4 py-1.5 shadow-[0_0_28px_rgba(129,140,248,0.28)]">
+            <span className="h-2 w-2 rounded-full bg-[#818CF8] shadow-[0_0_10px_#818CF8] animate-pulse" />
+            <span className="font-mono text-[10px] sm:text-[11px] font-bold tracking-wider text-[#A5B4FC]">
               {badgeText}
             </span>
           </div>
@@ -1027,7 +1027,7 @@ export const QuantumWelcomeOverlay: React.FC<QuantumWelcomeOverlayProps> = ({
             className="mt-5 font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-white text-balance"
             style={{
               textShadow:
-                '0 0 28px rgba(245, 158, 11, 0.42), 0 0 48px rgba(139, 92, 246, 0.26)',
+                '0 0 28px rgba(129,140,248, 0.42), 0 0 48px rgba(99,102,241, 0.26)',
             }}
           >
             {headingText}
@@ -1042,12 +1042,12 @@ export const QuantumWelcomeOverlay: React.FC<QuantumWelcomeOverlayProps> = ({
           <div className="mt-6 h-2 w-full rounded-full bg-white/[0.12] p-[1px] shadow-inner">
             <div
               ref={progressBarRef}
-              className="relative h-full rounded-full bg-gradient-to-r from-[#8B5CF6] via-[#FDE047] to-[#10B981]"
+              className="relative h-full rounded-full bg-gradient-to-r from-[#6366F1] via-[#A5B4FC] to-[#818CF8]"
               style={{ width: '0%' }}
             >
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute right-0 top-1/2 h-3.5 w-3.5 -translate-y-1/2 translate-x-1/2 rounded-full bg-white shadow-[0_0_10px_#FFFFFF,0_0_20px_#FDE047,0_0_28px_#10B981]"
+                className="sv-keep-light pointer-events-none absolute right-0 top-1/2 h-3.5 w-3.5 -translate-y-1/2 translate-x-1/2 rounded-full bg-white shadow-[0_0_10px_#FFFFFF,0_0_20px_#A5B4FC,0_0_28px_#818CF8]"
               />
             </div>
           </div>

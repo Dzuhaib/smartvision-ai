@@ -66,13 +66,13 @@ export const CourseEnrollmentDrawer: React.FC<CourseEnrollmentDrawerProps> = ({
       aria-labelledby="drawer-course-title"
       className="no-print fixed inset-0 z-50 flex justify-end bg-[#050508]/80 backdrop-blur-sm"
     >
-      <div className="relative flex h-full w-full max-w-lg flex-col border-l border-[#F59E0B]/25 bg-[#0C0B14] shadow-2xl">
+      <div className="relative flex h-full w-full max-w-lg flex-col border-l border-[#818CF8]/25 bg-[#0C0B14] shadow-2xl">
         {/* Top Accent */}
-        <div className="h-1 w-full bg-gradient-to-r from-[#8B5CF6] via-[#FDE047] to-[#10B981]" />
+        <div className="h-1 w-full bg-gradient-to-r from-[#6366F1] via-[#A5B4FC] to-[#818CF8]" />
 
         <div className="flex items-center justify-between border-b border-white/[0.08] px-6 py-4">
           <div>
-            <p className="text-xs font-semibold text-[#6EE7B7]">
+            <p className="text-xs font-semibold text-[#A5B4FC]">
               Smart Learning Official Enrollment
             </p>
             <h2
@@ -96,7 +96,7 @@ export const CourseEnrollmentDrawer: React.FC<CourseEnrollmentDrawerProps> = ({
           {status === 'confirmed' ? (
             <div className="sv-surface-card beam-jade-gold beam-slow rounded-2xl p-6 text-center">
               <div className="relative z-10">
-                <CheckCircle2 className="mx-auto h-12 w-12 text-[#10B981]" />
+                <CheckCircle2 className="mx-auto h-12 w-12 text-[#818CF8]" />
                 <h3 className="mt-4 font-display text-xl font-extrabold text-white">
                   {language === 'roman'
                     ? `Mubarak Ho, ${studentName}! Seat Reserve Ho Gayi`
@@ -115,11 +115,11 @@ export const CourseEnrollmentDrawer: React.FC<CourseEnrollmentDrawerProps> = ({
                   </div>
                   <div className="flex justify-between">
                     <span className="text-[#94A3B8]">VIP Voucher Applied</span>
-                    <span className="font-mono font-bold text-[#FEF08A]">{voucherCode}</span>
+                    <span className="font-mono font-bold text-[#C7D2FE]">{voucherCode}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-[#94A3B8]">Net Fee Payable</span>
-                    <span className="font-mono font-bold text-[#6EE7B7]">
+                    <span className="font-mono font-bold text-[#A5B4FC]">
                       PKR {netPrice.toLocaleString()}
                     </span>
                   </div>
@@ -151,13 +151,13 @@ export const CourseEnrollmentDrawer: React.FC<CourseEnrollmentDrawerProps> = ({
                       <span className="text-xs text-[#94A3B8] line-through font-mono">
                         PKR {course.originalPricePkr.toLocaleString()}
                       </span>
-                      <p className="font-mono text-2xl font-extrabold text-[#6EE7B7]">
+                      <p className="font-mono text-2xl font-extrabold text-[#A5B4FC]">
                         PKR {netPrice.toLocaleString()}
                       </p>
                     </div>
                     <div className="text-right">
-                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#FEF08A]">
-                        <Sparkles className="h-3.5 w-3.5 text-[#FDE047]" />
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#C7D2FE]">
+                        <Sparkles className="h-3.5 w-3.5 text-[#A5B4FC]" />
                         <span>PKR {config.vipDiscountPkr.toLocaleString()} Off</span>
                       </span>
                       <p className="font-mono text-xs text-white">{voucherCode}</p>
@@ -174,7 +174,7 @@ export const CourseEnrollmentDrawer: React.FC<CourseEnrollmentDrawerProps> = ({
                 <ul className="mt-2.5 space-y-2">
                   {course.highlights.map((item) => (
                     <li key={item} className="flex items-start gap-2 text-xs text-[#E2E8F0]">
-                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#10B981]" />
+                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#818CF8]" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -194,7 +194,7 @@ export const CourseEnrollmentDrawer: React.FC<CourseEnrollmentDrawerProps> = ({
                     value={phoneInput}
                     onChange={(e) => setPhoneInput(e.target.value)}
                     placeholder="03XX-XXXXXXX"
-                    className="mt-1.5 h-11 w-full rounded-xl border border-white/[0.12] bg-[#050508] px-4 font-mono text-sm text-white placeholder-[#94A3B8]/50 focus:border-[#F59E0B] focus:outline-none"
+                    className="mt-1.5 h-11 w-full rounded-xl border border-white/[0.12] bg-[#050508] px-4 font-mono text-sm text-white placeholder-[#94A3B8]/50 focus:border-[#818CF8] focus:outline-none"
                   />
                 </div>
 
@@ -210,7 +210,7 @@ export const CourseEnrollmentDrawer: React.FC<CourseEnrollmentDrawerProps> = ({
                         onClick={() => setPaymentMethod(m)}
                         className={`rounded-lg border py-2 text-xs font-semibold capitalize transition-colors ${
                           paymentMethod === m
-                            ? 'border-[#F59E0B] bg-[#F59E0B]/20 text-[#FEF08A]'
+                            ? 'border-[#818CF8] bg-[#818CF8]/20 text-[#C7D2FE]'
                             : 'border-white/[0.08] bg-[#050508] text-[#94A3B8]'
                         }`}
                       >

@@ -842,8 +842,8 @@ export const UserVaultModal: React.FC<UserVaultModalProps> = ({
       aria-labelledby="user-vault-title"
       className="fixed inset-0 z-50 flex items-center justify-center bg-[#050508]/85 p-3 sm:p-6 backdrop-blur-md overflow-y-auto"
     >
-      <div className="sv-surface-elevated beam-gold-black beam-thick beam-slow relative my-auto w-full max-w-4xl overflow-hidden rounded-2xl shadow-[0_0_70px_rgba(245,158,11,0.16)]">
-        <div className="relative z-10 h-1 w-full bg-gradient-to-r from-[#8B5CF6] via-[#FDE047] to-[#10B981]" />
+      <div className="sv-surface-elevated beam-gold-black beam-thick beam-slow relative my-auto w-full max-w-4xl overflow-hidden rounded-2xl shadow-[0_0_70px_rgba(129,140,248,0.16)]">
+        <div className="relative z-10 h-1 w-full bg-gradient-to-r from-[#6366F1] via-[#A5B4FC] to-[#818CF8]" />
 
         <div className="relative z-10 max-h-[88vh] overflow-y-auto p-5 sm:p-7">
           {/* Header */}
@@ -852,11 +852,11 @@ export const UserVaultModal: React.FC<UserVaultModalProps> = ({
               <img
                 src="/smart-vision-logo.png"
                 alt="Smart Vision AI"
-                className="mt-0.5 w-10 h-10 shrink-0 rounded-full object-cover border border-amber-400/50 shadow-[0_0_15px_rgba(245,158,11,0.35)]"
+                className="mt-0.5 w-10 h-10 shrink-0 rounded-full object-cover border border-amber-indigo-400/50 shadow-[0_0_15px_rgba(129,140,248,0.35)]"
               />
               <div>
-                <div className="inline-flex items-center gap-2 font-mono text-[11px] font-bold text-[#6EE7B7]">
-                  <ShieldCheck className="h-3.5 w-3.5 text-[#FDE047]" />
+                <div className="inline-flex items-center gap-2 font-mono text-[11px] font-bold text-[#A5B4FC]">
+                  <ShieldCheck className="h-3.5 w-3.5 text-[#A5B4FC]" />
                   <span>
                     Private User Vault · {contactSummary || 'Verified Member'}
                   </span>
@@ -889,13 +889,13 @@ export const UserVaultModal: React.FC<UserVaultModalProps> = ({
           </div>
 
           {/* Primary Vault Section Switcher: Saved Reports vs Account & Password */}
-          <div className="mt-4 inline-flex rounded-xl border border-[#F59E0B]/25 bg-[#050508] p-1">
+          <div className="mt-4 inline-flex rounded-xl border border-[#818CF8]/25 bg-[#050508] p-1">
             <button
               type="button"
               onClick={() => setSectionTab('reports')}
               className={`min-h-[40px] inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold transition-colors ${
                 sectionTab === 'reports'
-                  ? 'bg-gradient-to-r from-[#8B5CF6] to-[#10B981] text-[#050508]'
+                  ? 'bg-gradient-to-r from-[#6366F1] to-[#818CF8] text-[#050508]'
                   : 'text-[#94A3B8] hover:text-white'
               }`}
             >
@@ -910,7 +910,7 @@ export const UserVaultModal: React.FC<UserVaultModalProps> = ({
               }}
               className={`min-h-[40px] inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold transition-colors ${
                 sectionTab === 'account'
-                  ? 'bg-gradient-to-r from-[#FEF08A] via-[#F59E0B] to-[#D97706] text-[#050508]'
+                  ? 'bg-gradient-to-r from-[#C7D2FE] via-[#818CF8] to-[#6366F1] text-[#050508]'
                   : 'text-[#94A3B8] hover:text-white'
               }`}
             >
@@ -924,7 +924,7 @@ export const UserVaultModal: React.FC<UserVaultModalProps> = ({
               {/* Account Credentials Summary */}
               <div className="rounded-xl border border-white/[0.08] bg-[#050508]/90 p-5 md:col-span-5 space-y-4">
                 <div>
-                  <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#6EE7B7]">
+                  <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#A5B4FC]">
                     Registered Profile
                   </p>
                   <h3 className="mt-1 font-display text-base font-bold text-white">
@@ -934,7 +934,7 @@ export const UserVaultModal: React.FC<UserVaultModalProps> = ({
 
                 <div className="space-y-3 text-xs">
                   <div className="flex items-center gap-2.5 rounded-lg border border-white/[0.07] bg-[#0C0B14] px-3 py-2.5">
-                    <AtSign className="h-4 w-4 text-[#C4B5FD] shrink-0" />
+                    <AtSign className="h-4 w-4 text-[#A5B4FC] shrink-0" />
                     <div className="min-w-0">
                       <p className="text-[10px] text-[#94A3B8]">Username</p>
                       <p className="truncate font-mono font-semibold text-white">
@@ -944,7 +944,7 @@ export const UserVaultModal: React.FC<UserVaultModalProps> = ({
                   </div>
 
                   <div className="flex items-center gap-2.5 rounded-lg border border-white/[0.07] bg-[#0C0B14] px-3 py-2.5">
-                    <Phone className="h-4 w-4 text-[#FDE047] shrink-0" />
+                    <Phone className="h-4 w-4 text-[#A5B4FC] shrink-0" />
                     <div className="min-w-0">
                       <p className="text-[10px] text-[#94A3B8]">11-Digit Mobile</p>
                       <p className="truncate font-mono font-semibold text-white">
@@ -1009,7 +1009,7 @@ export const UserVaultModal: React.FC<UserVaultModalProps> = ({
                       value={currentPassword}
                       onChange={(e) => setCurrentPassword(e.target.value)}
                       placeholder="Enter current password"
-                      className="mt-1 h-11 w-full rounded-xl border border-white/[0.12] bg-[#0C0B14] px-3 text-xs text-white placeholder-[#94A3B8]/50 focus:border-[#F59E0B] focus:outline-none"
+                      className="mt-1 h-11 w-full rounded-xl border border-white/[0.12] bg-[#0C0B14] px-3 text-xs text-white placeholder-[#94A3B8]/50 focus:border-[#818CF8] focus:outline-none"
                     />
                   </div>
 
@@ -1024,7 +1024,7 @@ export const UserVaultModal: React.FC<UserVaultModalProps> = ({
                       value={newPassword}
                       onChange={(e) => setNewPassword(e.target.value)}
                       placeholder="Enter new password"
-                      className="mt-1 h-11 w-full rounded-xl border border-white/[0.12] bg-[#0C0B14] px-3 text-xs text-white placeholder-[#94A3B8]/50 focus:border-[#F59E0B] focus:outline-none"
+                      className="mt-1 h-11 w-full rounded-xl border border-white/[0.12] bg-[#0C0B14] px-3 text-xs text-white placeholder-[#94A3B8]/50 focus:border-[#818CF8] focus:outline-none"
                     />
                   </div>
 
@@ -1039,7 +1039,7 @@ export const UserVaultModal: React.FC<UserVaultModalProps> = ({
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       placeholder="Re-enter new password"
-                      className="mt-1 h-11 w-full rounded-xl border border-white/[0.12] bg-[#0C0B14] px-3 text-xs text-white placeholder-[#94A3B8]/50 focus:border-[#F59E0B] focus:outline-none"
+                      className="mt-1 h-11 w-full rounded-xl border border-white/[0.12] bg-[#0C0B14] px-3 text-xs text-white placeholder-[#94A3B8]/50 focus:border-[#818CF8] focus:outline-none"
                     />
                   </div>
 
@@ -1047,7 +1047,7 @@ export const UserVaultModal: React.FC<UserVaultModalProps> = ({
                     <div
                       className={`rounded-xl border px-3.5 py-2.5 text-xs font-medium ${
                         pwdStatus.type === 'success'
-                          ? 'border-[#10B981]/45 bg-[#10B981]/15 text-[#D1FAE5]'
+                          ? 'border-[#818CF8]/45 bg-[#818CF8]/15 text-[#D1FAE5]'
                           : 'border-[#F43F5E]/45 bg-[#F43F5E]/12 text-[#FECDD3]'
                       }`}
                     >
@@ -1116,7 +1116,7 @@ export const UserVaultModal: React.FC<UserVaultModalProps> = ({
                     onClick={() => setFilter(tab.id)}
                     className={`min-h-[40px] rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ${
                       filter === tab.id
-                        ? 'bg-gradient-to-r from-[#FEF08A] via-[#F59E0B] to-[#D97706] text-[#050508] font-extrabold'
+                        ? 'bg-gradient-to-r from-[#C7D2FE] via-[#818CF8] to-[#6366F1] text-[#050508] font-extrabold'
                         : 'border border-white/[0.1] bg-[#050508] text-[#94A3B8] hover:text-white'
                     }`}
                   >
@@ -1222,13 +1222,13 @@ export const UserVaultModal: React.FC<UserVaultModalProps> = ({
                       : isPendingReview
                       ? {
                           text: 'Payment Submitted — Manual Verification in Progress (Report unlocks upon Admin approval).',
-                          cls: 'border-[#F59E0B]/50 bg-[#F59E0B]/15 text-[#FEF08A]',
+                          cls: 'border-[#818CF8]/50 bg-[#818CF8]/15 text-[#C7D2FE]',
                           icon: Clock,
                         }
                       : isAuditLocked
                       ? {
                           text: `Deep Audit · ${remFormatted} left`,
-                          cls: 'border-[#F59E0B]/50 bg-[#F59E0B]/15 text-[#FEF08A]',
+                          cls: 'border-[#818CF8]/50 bg-[#818CF8]/15 text-[#C7D2FE]',
                           icon: Clock,
                         }
                       : isApprovedUnlocked
@@ -1239,12 +1239,12 @@ export const UserVaultModal: React.FC<UserVaultModalProps> = ({
                               : `Report Unlocked ✓ (Paid PKR ${
                                   session.amountPaidPkr || feePkr
                                 })`,
-                          cls: 'border-[#10B981]/45 bg-[#10B981]/15 text-[#6EE7B7]',
+                          cls: 'border-[#818CF8]/45 bg-[#818CF8]/15 text-[#A5B4FC]',
                           icon: CheckCircle2,
                         }
                       : {
                           text: `In Progress (Q${displayQuestionNumber})`,
-                          cls: 'border-[#8B5CF6]/45 bg-[#8B5CF6]/15 text-[#C4B5FD]',
+                          cls: 'border-[#6366F1]/45 bg-[#6366F1]/15 text-[#A5B4FC]',
                           icon: Clock,
                         };
 
@@ -1284,8 +1284,8 @@ export const UserVaultModal: React.FC<UserVaultModalProps> = ({
                           isRejected
                             ? 'border-rose-500/45 bg-rose-950/20'
                             : isActive
-                            ? 'border-[#F59E0B]/55 bg-[#131120]'
-                            : 'border-white/[0.08] bg-[#050508]/85 hover:border-[#8B5CF6]/40'
+                            ? 'border-[#818CF8]/55 bg-[#131120]'
+                            : 'border-white/[0.08] bg-[#050508]/85 hover:border-[#6366F1]/40'
                         }`}
                       >
                         <div className="min-w-0 flex-1">
@@ -1293,8 +1293,8 @@ export const UserVaultModal: React.FC<UserVaultModalProps> = ({
                             <span
                               className={`inline-flex items-center gap-1 rounded px-2 py-0.5 font-mono font-bold ${
                                 isIdea
-                                  ? 'bg-[#10B981]/15 text-[#6EE7B7]'
-                                  : 'bg-[#8B5CF6]/15 text-[#C4B5FD]'
+                                  ? 'bg-[#818CF8]/15 text-[#A5B4FC]'
+                                  : 'bg-[#6366F1]/15 text-[#A5B4FC]'
                               }`}
                             >
                               {isIdea ? (
@@ -1326,7 +1326,7 @@ export const UserVaultModal: React.FC<UserVaultModalProps> = ({
                               !isAuditLocked &&
                               !isRejected &&
                               !isPendingReview && (
-                                <span className="inline-flex items-center gap-1 rounded border border-[#10B981]/50 bg-[#10B981]/15 px-2 py-0.5 font-semibold text-[#6EE7B7]">
+                                <span className="inline-flex items-center gap-1 rounded border border-[#818CF8]/50 bg-[#818CF8]/15 px-2 py-0.5 font-semibold text-[#A5B4FC]">
                                   <CheckCircle2 className="h-3 w-3" />
                                   <span>Advisor Report Published ✓</span>
                                 </span>
@@ -1357,13 +1357,13 @@ export const UserVaultModal: React.FC<UserVaultModalProps> = ({
                                     ? 'Multi-Pass Audit Jari Hai'
                                     : 'Multi-Pass Decision Audit Running'}
                                 </span>
-                                <span className="font-bold text-[#FEF08A]">
+                                <span className="font-bold text-[#C7D2FE]">
                                   {auditPct.toFixed(1)}%
                                 </span>
                               </div>
                               <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/[0.08]">
                                 <div
-                                  className="h-full rounded-full bg-gradient-to-r from-[#8B5CF6] via-[#F59E0B] to-[#10B981] transition-all duration-700"
+                                  className="h-full rounded-full bg-gradient-to-r from-[#6366F1] via-[#818CF8] to-[#818CF8] transition-all duration-700"
                                   style={{ width: `${auditPct}%` }}
                                 />
                               </div>
@@ -1401,10 +1401,10 @@ export const UserVaultModal: React.FC<UserVaultModalProps> = ({
                               isRejected
                                 ? 'amber-cta text-[#050508]'
                                 : isAuditLocked || isPendingReview
-                                ? 'border border-[#F59E0B]/50 bg-[#F59E0B]/15 text-[#FEF08A] hover:bg-[#F59E0B] hover:text-[#050508]'
+                                ? 'border border-[#818CF8]/50 bg-[#818CF8]/15 text-[#C7D2FE] hover:bg-[#818CF8] hover:text-[#050508]'
                                 : isApprovedUnlocked
-                                ? 'border border-[#10B981]/50 bg-[#10B981]/15 text-[#6EE7B7] hover:bg-[#10B981] hover:text-[#050508]'
-                                : 'border border-[#8B5CF6]/50 bg-[#8B5CF6]/15 text-[#C4B5FD] hover:bg-[#8B5CF6] hover:text-[#050508]'
+                                ? 'border border-[#818CF8]/50 bg-[#818CF8]/15 text-[#A5B4FC] hover:bg-[#818CF8] hover:text-[#050508]'
+                                : 'border border-[#6366F1]/50 bg-[#6366F1]/15 text-[#A5B4FC] hover:bg-[#6366F1] hover:text-[#050508]'
                             }`}
                           >
                             <span>{actionLabel}</span>
@@ -1442,12 +1442,12 @@ export const UserVaultModal: React.FC<UserVaultModalProps> = ({
           aria-labelledby="vault-new-check-title"
           className="fixed inset-0 z-[90] flex items-center justify-center bg-[#050508]/85 p-4 backdrop-blur-md"
         >
-          <div className="sv-surface-elevated beam-prism-8 beam-thick beam-slow relative w-full max-w-md overflow-hidden rounded-2xl shadow-[0_0_60px_rgba(245,158,11,0.2)]">
-            <div className="relative z-10 h-1 w-full bg-gradient-to-r from-[#8B5CF6] via-[#FDE047] to-[#10B981]" />
+          <div className="sv-surface-elevated beam-prism-8 beam-thick beam-slow relative w-full max-w-md overflow-hidden rounded-2xl shadow-[0_0_60px_rgba(129,140,248,0.2)]">
+            <div className="relative z-10 h-1 w-full bg-gradient-to-r from-[#6366F1] via-[#A5B4FC] to-[#818CF8]" />
             <div className="relative z-10 p-5 sm:p-6">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-start gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#F59E0B]/40 bg-[#F59E0B]/15 text-[#FDE047]">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#818CF8]/40 bg-[#818CF8]/15 text-[#A5B4FC]">
                     <AlertTriangle className="h-5 w-5" />
                   </div>
                   <h3
@@ -1517,7 +1517,7 @@ export const UserVaultModal: React.FC<UserVaultModalProps> = ({
           className="fixed inset-0 z-[95] flex items-center justify-center bg-[#050508]/90 p-4 backdrop-blur-md"
         >
           <div className="sv-surface-elevated beam-rose-gold beam-thick beam-slow relative w-full max-w-md overflow-hidden rounded-2xl shadow-[0_0_70px_rgba(244,63,94,0.22)]">
-            <div className="relative z-10 h-1 w-full bg-gradient-to-r from-[#F43F5E] via-[#F59E0B] to-[#8B5CF6]" />
+            <div className="relative z-10 h-1 w-full bg-gradient-to-r from-[#F43F5E] via-[#818CF8] to-[#6366F1]" />
             <div className="relative z-10 p-5 sm:p-6">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-start gap-3">
@@ -1533,7 +1533,7 @@ export const UserVaultModal: React.FC<UserVaultModalProps> = ({
                         ? 'Report Hamesha Ke Liye Delete Karein?'
                         : 'Permanently Delete This Report?'}
                     </h3>
-                    <p className="mt-1 truncate text-xs font-medium text-[#FEF08A]">
+                    <p className="mt-1 truncate text-xs font-medium text-[#C7D2FE]">
                       {deriveSafeSessionTitle(
                         deleteTarget.title,
                         deleteTarget.mode,

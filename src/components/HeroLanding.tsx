@@ -1,994 +1,27 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import {
   ArrowRight,
   Award,
   Briefcase,
   Check,
+  CheckCircle2,
   ChevronDown,
   GraduationCap,
   LifeBuoy,
   Lightbulb,
   Lock,
+  ShieldCheck,
   Smartphone,
+  Sparkles,
+  Target,
   TrendingUp,
+  Zap,
 } from 'lucide-react';
-import {
-  CounselorMode,
-  Language,
-} from '../types/career';
-import { ASSET_PATHS, UI_COPY } from '../data/careerData';
+import { CounselorMode, Language } from '../types/career';
+import { UI_COPY } from '../data/careerData';
 import { telemetryStore } from '../services/telemetryStore';
 import { VerifiedReviewsSection } from './VerifiedReviewsSection';
-
-const HERO_ANIMATION_STYLES = `
-  @keyframes svHeroAuraPulse {
-    0%, 100% {
-      opacity: 0.42;
-    }
-    50% {
-      opacity: 1;
-    }
-  }
-
-  @keyframes svHeroAuraSecondary {
-    0%, 100% {
-      opacity: 0.36;
-    }
-    50% {
-      opacity: 1;
-    }
-  }
-
-  @keyframes svHeroGridShimmer {
-    0%, 100% {
-      opacity: 0.16;
-    }
-    50% {
-      opacity: 0.55;
-    }
-  }
-
-  @keyframes svSectionBacklight {
-    0%, 100% {
-      opacity: 0.52;
-    }
-    50% {
-      opacity: 1;
-    }
-  }
-
-  @keyframes svOrbitRingCW {
-    0% {
-      transform: translate3d(0, 0, 0) rotate(-28deg) scaleY(0.58) rotateZ(0deg);
-    }
-    100% {
-      transform: translate3d(0, 0, 0) rotate(-28deg) scaleY(0.58) rotateZ(360deg);
-    }
-  }
-
-  @keyframes svOrbitRingCCW {
-    0% {
-      transform: translate3d(0, 0, 0) rotate(34deg) scaleY(0.58) rotateZ(360deg);
-    }
-    100% {
-      transform: translate3d(0, 0, 0) rotate(34deg) scaleY(0.58) rotateZ(0deg);
-    }
-  }
-
-  @keyframes svOrbitNodeA {
-    0% {
-      transform: translate3d(0, 0, 0) rotate(0deg) translateX(27px) rotate(0deg);
-    }
-    100% {
-      transform: translate3d(0, 0, 0) rotate(360deg) translateX(27px) rotate(-360deg);
-    }
-  }
-
-  @keyframes svOrbitNodeB {
-    0% {
-      transform: translate3d(0, 0, 0) rotate(360deg) translateX(23px) rotate(-360deg);
-    }
-    100% {
-      transform: translate3d(0, 0, 0) rotate(0deg) translateX(23px) rotate(0deg);
-    }
-  }
-
-  @keyframes svOrbitNodeC {
-    0% {
-      transform: translate3d(0, 0, 0) rotate(120deg) translateX(29px) rotate(-120deg);
-    }
-    100% {
-      transform: translate3d(0, 0, 0) rotate(480deg) translateX(29px) rotate(-480deg);
-    }
-  }
-
-  @keyframes svCoreGlyphPulse {
-    0%, 100% {
-      transform: scale3d(0.96, 0.96, 1);
-      opacity: 0.9;
-    }
-    50% {
-      transform: scale3d(1.1, 1.1, 1);
-      opacity: 1;
-    }
-  }
-
-  @keyframes svRadarSweep {
-    0% {
-      transform: translate3d(0, 0, 0) rotate(0deg);
-    }
-    100% {
-      transform: translate3d(0, 0, 0) rotate(360deg);
-    }
-  }
-
-  @keyframes svRadarReverse {
-    0% {
-      transform: translate3d(0, 0, 0) rotate(360deg);
-    }
-    100% {
-      transform: translate3d(0, 0, 0) rotate(0deg);
-    }
-  }
-
-  @keyframes svSonarRipple {
-    0% {
-      transform: scale3d(0.45, 0.45, 1);
-      opacity: 0.95;
-    }
-    100% {
-      transform: scale3d(1.16, 1.16, 1);
-      opacity: 0;
-    }
-  }
-
-  .sv-hero-orb-amber {
-    background: radial-gradient(circle, rgba(216, 169, 91, 0.24) 0%, rgba(109, 74, 255, 0.12) 48%, transparent 74%);
-    animation: svHeroAuraPulse 4.4s ease-in-out infinite;
-    will-change: opacity;
-  }
-
-  .sv-hero-orb-cyan {
-    background: radial-gradient(circle, rgba(139, 124, 255, 0.26) 0%, rgba(45, 212, 191, 0.14) 48%, transparent 74%);
-    animation: svHeroAuraSecondary 5.2s ease-in-out infinite;
-    will-change: opacity;
-  }
-
-  .sv-hero-grid-breath {
-    background-image:
-      linear-gradient(to right, rgba(139, 124, 255, 0.14) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(216, 169, 91, 0.12) 1px, transparent 1px);
-    background-size: 38px 38px;
-    mask-image: radial-gradient(ellipse 82% 72% at 50% 48%, #000 38%, transparent 84%);
-    -webkit-mask-image: radial-gradient(ellipse 82% 72% at 50% 48%, #000 38%, transparent 84%);
-    animation: svHeroGridShimmer 4.4s ease-in-out infinite;
-    will-change: opacity;
-  }
-
-  /* Bright GPU Section Backlighting Behind Card Grids */
-  .sv-section-backlight-dual {
-    background:
-      radial-gradient(ellipse 48% 58% at 24% 55%, rgba(139, 124, 255, 0.16) 0%, transparent 72%),
-      radial-gradient(ellipse 48% 58% at 76% 55%, rgba(216, 169, 91, 0.15) 0%, transparent 72%);
-    animation: svSectionBacklight 4.8s ease-in-out infinite;
-    will-change: opacity;
-  }
-
-  .sv-section-backlight-cyan {
-    background:
-      radial-gradient(ellipse 62% 60% at 50% 56%, rgba(45, 212, 191, 0.14) 0%, rgba(139, 124, 255, 0.12) 45%, transparent 75%);
-    animation: svSectionBacklight 4.6s ease-in-out infinite;
-    will-change: opacity;
-  }
-
-  .sv-section-backlight-amber {
-    background:
-      radial-gradient(ellipse 55% 60% at 30% 52%, rgba(216, 169, 91, 0.18) 0%, transparent 72%),
-      radial-gradient(ellipse 55% 60% at 72% 58%, rgba(45, 212, 191, 0.14) 0%, transparent 72%);
-    animation: svSectionBacklight 5s ease-in-out infinite;
-    will-change: opacity;
-  }
-
-  /* High-Level Obsidian Surface Boxes (Thick 2px/2.5px Orbiting Beams handled via .beam-*) */
-  .sv-luminous-box {
-    position: relative;
-    background: linear-gradient(155deg, rgba(19, 17, 32, 0.94) 0%, rgba(5, 5, 8, 0.98) 100%);
-    box-shadow:
-      0 14px 36px -10px rgba(0, 0, 0, 0.9),
-      0 0 32px -6px rgba(139, 92, 246, 0.16),
-      0 0 36px -10px rgba(245, 158, 11, 0.14);
-    transition: transform 0.22s ease, box-shadow 0.22s ease;
-  }
-
-  .sv-luminous-box::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    background: radial-gradient(
-      280px circle at var(--mx, 50%) var(--my, 0%),
-      rgba(139, 92, 246, 0.18),
-      rgba(245, 158, 11, 0.12) 45%,
-      transparent 75%
-    );
-    opacity: 0.85;
-    transition: opacity 0.22s ease;
-  }
-
-  .sv-luminous-box:hover {
-    transform: translateY(-2px);
-    box-shadow:
-      0 18px 40px -10px rgba(0, 0, 0, 0.95),
-      0 0 42px -2px rgba(139, 92, 246, 0.24),
-      0 0 44px -6px rgba(245, 158, 11, 0.24);
-  }
-
-  .sv-luminous-box-amber {
-    position: relative;
-    background: linear-gradient(155deg, rgba(19, 17, 32, 0.95) 0%, rgba(5, 5, 8, 0.98) 100%);
-    box-shadow:
-      0 14px 36px -10px rgba(0, 0, 0, 0.9),
-      0 0 34px -4px rgba(245, 158, 11, 0.22),
-      0 0 34px -8px rgba(139, 92, 246, 0.18);
-    transition: transform 0.22s ease, box-shadow 0.22s ease;
-  }
-
-  .sv-luminous-box-amber::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    background: radial-gradient(
-      290px circle at var(--mx, 50%) var(--my, 0%),
-      rgba(245, 158, 11, 0.2),
-      rgba(139, 92, 246, 0.12) 45%,
-      transparent 75%
-    );
-    opacity: 0.85;
-  }
-
-  .sv-luminous-box-amber:hover {
-    transform: translateY(-2px);
-    box-shadow:
-      0 18px 40px -10px rgba(0, 0, 0, 0.95),
-      0 0 44px -2px rgba(245, 158, 11, 0.34),
-      0 0 40px -6px rgba(139, 92, 246, 0.26);
-  }
-
-  /* Full Uncut Circular Mode A & Mode B Badges */
-  .sv-mode-badge {
-    position: relative;
-    width: 66px;
-    height: 66px;
-    min-width: 66px;
-    min-height: 66px;
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-    overflow: visible !important;
-  }
-
-  .sv-mode-badge .orbit-ring.ring-1 {
-    position: absolute;
-    inset: 2px;
-    border-radius: 9999px;
-    border: 2px solid rgba(139, 124, 255, 0.9);
-    border-top-color: #F5E6C4;
-    border-bottom-color: rgba(216, 169, 91, 0.95);
-    box-shadow: 0 0 14px rgba(139, 124, 255, 0.45);
-    animation: svOrbitRingCW 3.4s linear infinite;
-    will-change: transform;
-  }
-
-  .sv-mode-badge .orbit-ring.ring-2 {
-    position: absolute;
-    inset: 2px;
-    border-radius: 9999px;
-    border: 2px solid rgba(230, 194, 122, 0.92);
-    border-left-color: #FFFFFF;
-    border-right-color: rgba(139, 124, 255, 0.85);
-    box-shadow: 0 0 14px rgba(216, 169, 91, 0.4);
-    animation: svOrbitRingCCW 2.8s linear infinite;
-    will-change: transform;
-  }
-
-  .sv-mode-badge .core-glyph {
-    position: relative;
-    z-index: 2;
-    width: 30px;
-    height: 30px;
-    border-radius: 9999px;
-    display: grid;
-    place-items: center;
-    background: radial-gradient(circle, rgba(139, 124, 255, 0.42), rgba(17, 15, 30, 0.96));
-    border: 1px solid rgba(230, 194, 122, 0.85);
-    color: #E6C27A;
-    box-shadow: 0 0 18px rgba(216, 169, 91, 0.55);
-    animation: svCoreGlyphPulse 2.2s ease-in-out infinite;
-    will-change: transform, opacity;
-  }
-
-  .sv-mode-badge .orbit-node {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 5.5px;
-    height: 5.5px;
-    margin-top: -2.75px;
-    margin-left: -2.75px;
-    border-radius: 9999px;
-    pointer-events: none;
-    will-change: transform;
-  }
-
-  .sv-mode-badge .orbit-node.n1 {
-    background: #8B7CFF;
-    box-shadow: 0 0 10px #8B7CFF, 0 0 16px #8B7CFF;
-    animation: svOrbitNodeA 2.4s linear infinite;
-  }
-
-  .sv-mode-badge .orbit-node.n2 {
-    background: #E6C27A;
-    box-shadow: 0 0 10px #D8A95B, 0 0 16px #D8A95B;
-    animation: svOrbitNodeB 2.1s linear infinite;
-  }
-
-  .sv-mode-badge .orbit-node.n3 {
-    width: 4.5px;
-    height: 4.5px;
-    margin-top: -2.25px;
-    margin-left: -2.25px;
-    background: #2DD4BF;
-    box-shadow: 0 0 10px #2DD4BF;
-    animation: svOrbitNodeC 3.1s linear infinite;
-  }
-
-  .sv-mode-badge .scanner-ring {
-    position: absolute;
-    inset: 2px;
-    border-radius: 9999px;
-    border: 1.5px solid rgba(45, 212, 191, 0.65);
-    box-shadow: 0 0 16px rgba(45, 212, 191, 0.3);
-    overflow: hidden;
-  }
-
-  .sv-mode-badge .scanner-ring::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 9999px;
-    background: conic-gradient(
-      from 0deg,
-      rgba(45, 212, 191, 0.85) 0deg,
-      rgba(244, 162, 140, 0.25) 70deg,
-      transparent 135deg,
-      transparent 360deg
-    );
-    animation: svRadarSweep 2s linear infinite;
-    will-change: transform;
-  }
-
-  .sv-mode-badge .scanner-ring::after {
-    content: '';
-    position: absolute;
-    inset: 6px;
-    border-radius: 9999px;
-    border: 1.25px dashed rgba(244, 162, 140, 0.8);
-    animation: svRadarReverse 4.8s linear infinite;
-    will-change: transform;
-  }
-
-  .sv-mode-badge .scanner-ring span {
-    position: absolute;
-    inset: 4px;
-    border-radius: 9999px;
-    border: 1.5px solid rgba(45, 212, 191, 0.75);
-    animation: svSonarRipple 2.2s ease-out infinite;
-    will-change: transform, opacity;
-  }
-
-  .sv-mode-badge .scanner-ring span:nth-child(2) {
-    animation-delay: 0.73s;
-  }
-
-  .sv-mode-badge .scanner-ring span:nth-child(3) {
-    animation-delay: 1.46s;
-  }
-
-  .sv-mode-badge .score-orbit {
-    position: relative;
-    z-index: 2;
-    width: 28px;
-    height: 28px;
-    border-radius: 9999px;
-    display: grid;
-    place-items: center;
-    background: radial-gradient(circle, rgba(45, 212, 191, 0.42), rgba(17, 15, 30, 0.96));
-    border: 1px solid rgba(45, 212, 191, 0.85);
-    box-shadow: 0 0 18px rgba(45, 212, 191, 0.55);
-    animation: svCoreGlyphPulse 2s ease-in-out infinite;
-    will-change: transform, opacity;
-  }
-
-  .sv-mode-badge .scan-line {
-    position: absolute;
-    inset: 2px;
-    border-radius: 9999px;
-    pointer-events: none;
-    animation: svRadarSweep 2s linear infinite;
-    will-change: transform;
-  }
-
-  .sv-mode-badge .scan-line::before {
-    content: '';
-    position: absolute;
-    top: 2px;
-    left: 50%;
-    width: 5.5px;
-    height: 5.5px;
-    margin-left: -2.75px;
-    border-radius: 9999px;
-    background: #2DD4BF;
-    box-shadow: 0 0 10px #2DD4BF, 0 0 16px #F4A28C;
-  }
-`;
-
-// Simplified geographic continent regions [latMin, latMax, lonMin, lonMax, densityWeight]
-const CONTINENT_REGIONS: Array<[number, number, number, number, number]> = [
-  // Asia & Pakistan / South Asia / Middle East
-  [23, 37, 61, 77, 1.3],   // Pakistan & Indus Region (extra bright)
-  [8, 34, 70, 92, 1.0],    // South Asia
-  [12, 38, 35, 62, 1.0],   // Middle East & Arabian Peninsula
-  [35, 70, 55, 140, 0.9],  // Central & North Asia
-  [18, 45, 95, 135, 1.0],  // East Asia
-  [-8, 18, 95, 125, 0.85], // Southeast Asia
-  // Europe
-  [36, 62, -9, 38, 1.0],
-  [56, 70, 5, 32, 0.85],
-  // Africa
-  [10, 35, -16, 36, 1.0],
-  [-12, 12, 8, 42, 1.0],
-  [-34, -12, 14, 38, 0.95],
-  // North America
-  [25, 65, -135, -62, 0.95],
-  [10, 26, -106, -78, 0.85],
-  // South America
-  [-15, 10, -78, -36, 0.95],
-  [-52, -15, -73, -42, 0.9],
-  // Australia
-  [-36, -13, 114, 152, 0.9],
-];
-
-interface GlobeDot {
-  lat: number;
-  lon: number;
-  isPakistanHub: boolean;
-  twinklePhase: number;
-}
-
-interface OrbitingUserNode {
-  id: number;
-  label: string;
-  orbitAngle: number;
-  orbitSpeed: number;
-  orbitRadiusFactor: number;
-  verticalFactor: number;
-  isFemale: boolean;
-  isGold: boolean;
-  pulseEnergy: number;
-}
-
-interface LaserConnection {
-  fromIdx: number;
-  toIdx: number;
-  progress: number;
-  speed: number;
-  isGold: boolean;
-  arcLift: number;
-}
-
-const buildWorldDots = (): GlobeDot[] => {
-  const dots: GlobeDot[] = [];
-  const latStep = 4.6;
-  const lonStep = 4.8;
-
-  for (let lat = -64; lat <= 74; lat += latStep) {
-    const cosLat = Math.max(0.25, Math.cos((lat * Math.PI) / 180));
-    const adjustedLonStep = lonStep / cosLat;
-
-    for (let lon = -180; lon < 180; lon += adjustedLonStep) {
-      let matched = false;
-      let isPakistanHub = false;
-
-      for (let r = 0; r < CONTINENT_REGIONS.length; r++) {
-        const [latMin, latMax, lonMin, lonMax] = CONTINENT_REGIONS[r];
-        if (lat >= latMin && lat <= latMax && lon >= lonMin && lon <= lonMax) {
-          // Organic coastline jitter using deterministic trig wave
-          const coastNoise =
-            Math.sin(lat * 0.23 + lon * 0.17) * 2.4 + Math.cos(lon * 0.31 - lat * 0.19) * 2.1;
-          if (
-            lat >= latMin + Math.max(0, coastNoise * 0.5) &&
-            lat <= latMax - Math.max(0, -coastNoise * 0.5)
-          ) {
-            matched = true;
-            if (r === 0) isPakistanHub = true;
-            break;
-          }
-        }
-      }
-
-      if (matched) {
-        dots.push({
-          lat: (lat * Math.PI) / 180,
-          lon: (lon * Math.PI) / 180,
-          isPakistanHub,
-          twinklePhase: (lat * 13 + lon * 7) * 0.05,
-        });
-      }
-    }
-  }
-  return dots;
-};
-
-const createGlowSprite = (innerColor: string, midColor: string): HTMLCanvasElement => {
-  const sprite = document.createElement('canvas');
-  sprite.width = 32;
-  sprite.height = 32;
-  const sCtx = sprite.getContext('2d');
-  if (sCtx) {
-    const grad = sCtx.createRadialGradient(16, 16, 0, 16, 16, 16);
-    grad.addColorStop(0, innerColor);
-    grad.addColorStop(0.42, midColor);
-    grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-    sCtx.fillStyle = grad;
-    sCtx.fillRect(0, 0, 32, 32);
-  }
-  return sprite;
-};
-
-const HolographicWorldNetwork: React.FC = () => {
-  const ref = useRef<HTMLCanvasElement>(null);
-
-  useEffect(() => {
-    const canvas = ref.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d', { alpha: true });
-    if (!ctx) return;
-
-    const cyanSprite = createGlowSprite('rgba(235, 250, 255, 1)', 'rgba(45, 212, 191, 0.72)');
-    const goldSprite = createGlowSprite('rgba(255, 248, 225, 1)', 'rgba(216, 169, 91, 0.78)');
-    const worldDots = buildWorldDots();
-
-    const userNodes: OrbitingUserNode[] = [
-      { id: 0, label: 'SV-PK · LAHORE', orbitAngle: 0.15, orbitSpeed: 0.22, orbitRadiusFactor: 1.24, verticalFactor: -0.52, isFemale: true, isGold: false, pulseEnergy: 0.4 },
-      { id: 1, label: 'SV-PK · KARACHI', orbitAngle: 0.95, orbitSpeed: 0.22, orbitRadiusFactor: 1.28, verticalFactor: 0.36, isFemale: false, isGold: true, pulseEnergy: 0.2 },
-      { id: 2, label: 'SV-PK · ISLAMABAD', orbitAngle: 1.78, orbitSpeed: 0.22, orbitRadiusFactor: 1.2, verticalFactor: -0.78, isFemale: false, isGold: false, pulseEnergy: 0.6 },
-      { id: 3, label: 'SV-AE · DUBAI', orbitAngle: 2.55, orbitSpeed: 0.22, orbitRadiusFactor: 1.3, verticalFactor: -0.18, isFemale: true, isGold: true, pulseEnergy: 0.1 },
-      { id: 4, label: 'SV-SA · RIYADH', orbitAngle: 3.35, orbitSpeed: 0.22, orbitRadiusFactor: 1.25, verticalFactor: 0.62, isFemale: false, isGold: false, pulseEnergy: 0.3 },
-      { id: 5, label: 'SV-UK · LONDON', orbitAngle: 4.12, orbitSpeed: 0.22, orbitRadiusFactor: 1.26, verticalFactor: -0.34, isFemale: true, isGold: false, pulseEnergy: 0.5 },
-      { id: 6, label: 'SV-PK · MULTAN', orbitAngle: 4.92, orbitSpeed: 0.22, orbitRadiusFactor: 1.22, verticalFactor: 0.74, isFemale: true, isGold: true, pulseEnergy: 0.2 },
-      { id: 7, label: 'SV-US · NEW YORK', orbitAngle: 5.68, orbitSpeed: 0.22, orbitRadiusFactor: 1.29, verticalFactor: 0.12, isFemale: false, isGold: false, pulseEnergy: 0.4 },
-    ];
-
-    const lasers: LaserConnection[] = [
-      { fromIdx: 0, toIdx: 1, progress: 0.15, speed: 0.68, isGold: false, arcLift: 34 },
-      { fromIdx: 2, toIdx: 3, progress: 0.52, speed: 0.62, isGold: true, arcLift: 40 },
-      { fromIdx: 4, toIdx: 6, progress: 0.78, speed: 0.74, isGold: false, arcLift: 30 },
-      { fromIdx: 5, toIdx: 0, progress: 0.33, speed: 0.58, isGold: true, arcLift: 38 },
-    ];
-
-    let raf = 0;
-    let mx = 0;
-    let my = 0;
-    let width = 0;
-    let height = 0;
-    let isVisible = true;
-    let lastTime = performance.now();
-    const startTime = lastTime;
-
-    const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      const w = canvas.clientWidth;
-      const h = canvas.clientHeight;
-      if (w > 0 && h > 0 && (w !== width || h !== height)) {
-        width = w;
-        height = h;
-        canvas.width = Math.round(w * dpr);
-        canvas.height = Math.round(h * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-    };
-
-    const move = (e: MouseEvent) => {
-      mx = (e.clientX / window.innerWidth - 0.5) * 16;
-      my = (e.clientY / window.innerHeight - 0.5) * 12;
-    };
-
-    const drawUserAvatarNode = (
-      x: number,
-      y: number,
-      scale: number,
-      alpha: number,
-      node: OrbitingUserNode,
-      elapsed: number
-    ) => {
-      const r = 19 * scale;
-      const surge = node.pulseEnergy;
-      const primaryColor = node.isGold ? '#E6C27A' : '#2DD4BF';
-      const secondaryColor = node.isGold ? 'rgba(216, 169, 91, 0.9)' : 'rgba(139, 124, 255, 0.95)';
-
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.globalAlpha = Math.max(0.18, Math.min(1, alpha));
-
-      // Expanding energy ripple when laser hits this user
-      if (surge > 0.05) {
-        ctx.save();
-        ctx.strokeStyle = primaryColor;
-        ctx.globalAlpha = alpha * surge * 0.75;
-        ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        ctx.arc(0, 0, r * (1.15 + (1 - surge) * 0.7), 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.restore();
-      }
-
-      // Glowing radial aura behind avatar
-      const halo = ctx.createRadialGradient(0, 0, r * 0.15, 0, 0, r * (1.75 + surge * 0.45));
-      halo.addColorStop(0, node.isGold ? 'rgba(216, 169, 91, 0.36)' : 'rgba(139, 124, 255, 0.34)');
-      halo.addColorStop(0.6, 'rgba(17, 15, 30, 0.55)');
-      halo.addColorStop(1, 'transparent');
-      ctx.fillStyle = halo;
-      ctx.beginPath();
-      ctx.arc(0, 0, r * 1.9, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Dark glass circular core
-      ctx.fillStyle = 'rgba(12, 10, 22, 0.88)';
-      ctx.beginPath();
-      ctx.arc(0, 0, r, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Outer segmented holographic HUD ring
-      ctx.strokeStyle = primaryColor;
-      ctx.lineWidth = (1.5 + surge * 1.1) * scale;
-      ctx.beginPath();
-      ctx.arc(0, 0, r, -0.75 * Math.PI + elapsed * 0.6, 0.65 * Math.PI + elapsed * 0.6);
-      ctx.stroke();
-
-      ctx.strokeStyle = secondaryColor;
-      ctx.lineWidth = 1.1 * scale;
-      ctx.beginPath();
-      ctx.arc(0, 0, r * 1.18, 0.2 * Math.PI - elapsed * 0.45, 1.1 * Math.PI - elapsed * 0.45);
-      ctx.stroke();
-
-      // Holographic Human Silhouette (Head + Shoulders inside circular clip)
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(0, 0, r * 0.88, 0, Math.PI * 2);
-      ctx.clip();
-
-      const bodyGrad = ctx.createLinearGradient(0, -r * 0.6, 0, r * 0.9);
-      bodyGrad.addColorStop(0, '#FFFFFF');
-      bodyGrad.addColorStop(0.45, node.isGold ? '#F3D58D' : '#C4B5FD');
-      bodyGrad.addColorStop(1, node.isGold ? '#B57A38' : '#2DD4BF');
-      ctx.fillStyle = bodyGrad;
-
-      // Shoulders
-      ctx.beginPath();
-      ctx.ellipse(0, r * 0.72, r * 0.62, r * 0.44, 0, Math.PI, Math.PI * 2);
-      ctx.fill();
-
-      // Head
-      ctx.beginPath();
-      ctx.arc(0, -r * 0.14, r * 0.29, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Hair contour for female nodes
-      if (node.isFemale) {
-        ctx.beginPath();
-        ctx.arc(0, -r * 0.12, r * 0.34, Math.PI * 0.88, Math.PI * 2.12);
-        ctx.lineTo(r * 0.33, r * 0.24);
-        ctx.lineTo(-r * 0.33, r * 0.24);
-        ctx.closePath();
-        ctx.fill();
-      }
-
-      // Glowing platform bar under silhouette
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fillRect(-r * 0.62, r * 0.56, r * 1.24, 1.6 * scale);
-      ctx.restore();
-
-      // Radial telemetry tick + micro tag on front-facing nodes
-      if (scale > 0.88 && width >= 640) {
-        const dir = x >= width * 0.5 ? 1 : -1;
-        ctx.strokeStyle = 'rgba(216, 169, 91, 0.48)';
-        ctx.lineWidth = 0.9;
-        ctx.beginPath();
-        ctx.moveTo(dir * r * 1.2, -r * 0.35);
-        ctx.lineTo(dir * (r * 1.2 + 16), -r * 0.65);
-        ctx.lineTo(dir * (r * 1.2 + 58), -r * 0.65);
-        ctx.stroke();
-
-        ctx.fillStyle = node.isGold ? 'rgba(243, 213, 141, 0.88)' : 'rgba(196, 181, 253, 0.88)';
-        ctx.font = '600 8.5px ui-monospace, SFMono-Regular, Menlo, monospace';
-        ctx.textAlign = dir === 1 ? 'left' : 'right';
-        ctx.fillText(node.label, dir * (r * 1.2 + 18), -r * 0.65 - 3);
-      }
-
-      ctx.restore();
-    };
-
-    const draw = (now: number) => {
-      if (!isVisible) {
-        raf = 0;
-        return;
-      }
-
-      if (!width || !height) {
-        resize();
-        raf = requestAnimationFrame(draw);
-        return;
-      }
-
-      const dt = Math.min((now - lastTime) / 1000, 0.05);
-      lastTime = now;
-      const elapsed = (now - startTime) / 1000;
-      const isMobile = width < 640;
-
-      // Exact center of the Hero section (centered in open mobile stage & aligned above Mode A/B cards on desktop)
-      const cx = width * (isMobile ? 0.5 : 0.31) + mx;
-      const cy = isMobile
-        ? Math.min(Math.max(height * 0.22, 335), 385) + my
-        : height * 0.235 + my;
-      const globeRadius = isMobile
-        ? Math.min(width * 0.265, 106)
-        : Math.min(width * 0.132, height * 0.225, 142);
-
-      // Smooth 4.4s luminescence breathing wave
-      const breath = 0.5 - 0.5 * Math.cos((elapsed / 4.4) * Math.PI * 2);
-
-      ctx.clearRect(0, 0, width, height);
-
-      // 1. Volumetric Atmospheric Aura Behind Center Globe
-      ctx.save();
-      const outerAuraRadius = globeRadius * (2.25 + breath * 0.35);
-      const outerAura = ctx.createRadialGradient(cx, cy, globeRadius * 0.25, cx, cy, outerAuraRadius);
-      outerAura.addColorStop(0, `rgba(139, 124, 255, ${0.22 + breath * 0.18})`);
-      outerAura.addColorStop(0.42, `rgba(45, 212, 191, ${0.14 + breath * 0.12})`);
-      outerAura.addColorStop(0.74, `rgba(216, 169, 91, ${0.10 + breath * 0.08})`);
-      outerAura.addColorStop(1, 'transparent');
-      ctx.fillStyle = outerAura;
-      ctx.fillRect(cx - outerAuraRadius, cy - outerAuraRadius, outerAuraRadius * 2, outerAuraRadius * 2);
-
-      // Outer Concentric Orbital HUD Rings Around Globe
-      ctx.strokeStyle = `rgba(139, 124, 255, ${0.24 + breath * 0.16})`;
-      ctx.lineWidth = 1.1;
-      ctx.beginPath();
-      ctx.arc(cx, cy, globeRadius * 1.24, 0, Math.PI * 2);
-      ctx.stroke();
-
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.rotate(elapsed * 0.08);
-      ctx.setLineDash([6, 10]);
-      ctx.strokeStyle = `rgba(216, 169, 91, ${0.28 + breath * 0.18})`;
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.arc(0, 0, globeRadius * 1.38, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.restore();
-
-      // 2. Compute 3D Positions of Orbiting User Nodes
-      const projectedUsers = userNodes.map((node, idx) => {
-        node.orbitAngle += node.orbitSpeed * dt;
-        node.pulseEnergy = Math.max(0, node.pulseEnergy - dt * 0.85);
-
-        const rOrbit = globeRadius * node.orbitRadiusFactor;
-        const x = cx + Math.cos(node.orbitAngle) * rOrbit + (mx * 0.35 * ((idx % 3) - 1));
-        const z = Math.sin(node.orbitAngle); // -1 (back) to +1 (front)
-        const y =
-          cy +
-          node.verticalFactor * globeRadius * 0.92 +
-          Math.sin(elapsed * 1.4 + idx) * 5 +
-          z * 14;
-        const scale = 0.72 + ((z + 1) * 0.5) * 0.42;
-        const alpha = 0.34 + ((z + 1) * 0.5) * 0.66;
-
-        return { node, idx, x, y, z, scale, alpha };
-      });
-
-      // Draw Back-Side User Nodes (z < 0, behind globe)
-      for (const item of projectedUsers) {
-        if (item.z < 0) {
-          drawUserAvatarNode(item.x, item.y, item.scale, item.alpha, item.node, elapsed);
-        }
-      }
-
-      // 3. 3D Rotating Holographic World Globe
-      const globeGrad = ctx.createRadialGradient(
-        cx - globeRadius * 0.28,
-        cy - globeRadius * 0.28,
-        globeRadius * 0.1,
-        cx,
-        cy,
-        globeRadius
-      );
-      globeGrad.addColorStop(0, 'rgba(67, 56, 138, 0.55)');
-      globeGrad.addColorStop(0.65, 'rgba(17, 15, 30, 0.78)');
-      globeGrad.addColorStop(0.92, 'rgba(139, 124, 255, 0.38)');
-      globeGrad.addColorStop(1, 'rgba(45, 212, 191, 0.65)');
-
-      ctx.fillStyle = globeGrad;
-      ctx.beginPath();
-      ctx.arc(cx, cy, globeRadius, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Subtle Latitude & Longitude Grid Lines on Sphere
-      const rotY = elapsed * 0.32 + mx * 0.015;
-      const tiltX = -0.22 + my * 0.01;
-      const cosTilt = Math.cos(tiltX);
-      const sinTilt = Math.sin(tiltX);
-
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(cx, cy, globeRadius, 0, Math.PI * 2);
-      ctx.clip();
-
-      ctx.strokeStyle = 'rgba(139, 124, 255, 0.16)';
-      ctx.lineWidth = 0.8;
-      for (let latDeg = -60; latDeg <= 60; latDeg += 30) {
-        const latRad = (latDeg * Math.PI) / 180;
-        const y0 = Math.sin(latRad) * globeRadius;
-        const rLat = Math.cos(latRad) * globeRadius;
-        ctx.beginPath();
-        ctx.ellipse(cx, cy + y0 * cosTilt, rLat, Math.abs(rLat * sinTilt) + 2, 0, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-
-      // Render 3D Projected Dotted Continents
-      ctx.globalCompositeOperation = 'lighter';
-      for (let i = 0; i < worldDots.length; i++) {
-        const dot = worldDots[i];
-        const lon = dot.lon + rotY;
-        const cosLat = Math.cos(dot.lat);
-
-        const x3 = globeRadius * cosLat * Math.sin(lon);
-        const y3 = globeRadius * Math.sin(dot.lat);
-        const z3 = globeRadius * cosLat * Math.cos(lon);
-
-        // Apply axial tilt
-        const yTilted = y3 * cosTilt - z3 * sinTilt;
-        const zTilted = y3 * sinTilt + z3 * cosTilt;
-
-        const px = cx + x3;
-        const py = cy - yTilted;
-
-        if (zTilted > 0) {
-          const depthRatio = zTilted / globeRadius;
-          const twinkle = 0.78 + 0.22 * Math.sin(elapsed * 3.5 + dot.twinklePhase);
-          const dotAlpha = (0.32 + depthRatio * 0.68) * twinkle * (0.82 + breath * 0.28);
-
-          if (dot.isPakistanHub) {
-            // Extra luminous Pakistan / South Asia hub dots in Champagne Gold
-            ctx.fillStyle = `rgba(243, 213, 141, ${Math.min(1, dotAlpha * 1.15)})`;
-            ctx.beginPath();
-            ctx.arc(px, py, 1.95, 0, Math.PI * 2);
-            ctx.fill();
-          } else {
-            ctx.fillStyle = `rgba(196, 181, 253, ${dotAlpha})`;
-            ctx.beginPath();
-            ctx.arc(px, py, 1.35 + depthRatio * 0.65, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        } else {
-          ctx.fillStyle = 'rgba(139, 124, 255, 0.08)';
-          ctx.fillRect(px, py, 1.2, 1.2);
-        }
-      }
-      ctx.restore();
-
-      // Crisp Glowing Rim Outline Around Globe
-      ctx.strokeStyle = `rgba(45, 212, 191, ${0.52 + breath * 0.32})`;
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.arc(cx, cy, globeRadius, 0, Math.PI * 2);
-      ctx.stroke();
-
-      // 4. Live Curved Laser Beams Connecting Users to Each Other & Globe
-      ctx.save();
-      ctx.globalCompositeOperation = 'lighter';
-
-      for (let l = 0; l < lasers.length; l++) {
-        const beam = lasers[l];
-        beam.progress += beam.speed * dt;
-
-        if (beam.progress >= 1) {
-          projectedUsers[beam.toIdx].node.pulseEnergy = 1;
-          beam.progress = 0;
-          beam.fromIdx = beam.toIdx;
-          beam.toIdx = (beam.toIdx + 2 + (l % 3)) % projectedUsers.length;
-          beam.isGold = !beam.isGold;
-        }
-
-        const pA = projectedUsers[beam.fromIdx];
-        const pB = projectedUsers[beam.toIdx];
-        const midX = (pA.x + pB.x) * 0.5 + (cx - (pA.x + pB.x) * 0.5) * 0.35;
-        const midY = (pA.y + pB.y) * 0.5 - beam.arcLift;
-
-        ctx.strokeStyle = beam.isGold
-          ? `rgba(216, 169, 91, ${0.30 + breath * 0.24})`
-          : `rgba(45, 212, 191, ${0.30 + breath * 0.24})`;
-        ctx.lineWidth = 1.35;
-        ctx.beginPath();
-        ctx.moveTo(pA.x, pA.y);
-        ctx.quadraticCurveTo(midX, midY, pB.x, pB.y);
-        ctx.stroke();
-
-        const t = beam.progress;
-        const inv = 1 - t;
-        const lx = inv * inv * pA.x + 2 * inv * t * midX + t * t * pB.x;
-        const ly = inv * inv * pA.y + 2 * inv * t * midY + t * t * pB.y;
-
-        ctx.globalAlpha = 0.95;
-        ctx.drawImage(beam.isGold ? goldSprite : cyanSprite, lx - 10, ly - 10, 20, 20);
-      }
-      ctx.restore();
-
-      // 5. Draw Front-Facing User Nodes (z >= 0, in front of globe)
-      for (const item of projectedUsers) {
-        if (item.z >= 0) {
-          drawUserAvatarNode(item.x, item.y, item.scale, item.alpha, item.node, elapsed);
-        }
-      }
-
-      ctx.restore();
-      raf = requestAnimationFrame(draw);
-    };
-
-    resize();
-    raf = requestAnimationFrame(draw);
-
-    const resizeObserver = new ResizeObserver(() => resize());
-    resizeObserver.observe(canvas);
-
-    const intersectionObserver = new IntersectionObserver(
-      (entries) => {
-        const visible = entries[0]?.isIntersecting ?? true;
-        if (visible && !isVisible) {
-          isVisible = true;
-          lastTime = performance.now();
-          if (!raf) raf = requestAnimationFrame(draw);
-        } else if (!visible) {
-          isVisible = false;
-        }
-      },
-      { threshold: 0.05 }
-    );
-    intersectionObserver.observe(canvas);
-
-    window.addEventListener('resize', resize, { passive: true });
-    window.addEventListener('mousemove', move, { passive: true });
-
-    return () => {
-      cancelAnimationFrame(raf);
-      resizeObserver.disconnect();
-      intersectionObserver.disconnect();
-      window.removeEventListener('resize', resize);
-      window.removeEventListener('mousemove', move);
-    };
-  }, []);
-
-  return (
-    <canvas
-      ref={ref}
-      className="pointer-events-none absolute inset-0 h-full w-full"
-      aria-hidden="true"
-    />
-  );
-};
+import { SpeakingAvatar } from './counselor/SpeakingAvatar';
 
 interface HeroLandingProps {
   language: Language;
@@ -998,6 +31,774 @@ interface HeroLandingProps {
   onStartCheckup: (mode?: CounselorMode) => void;
   onOpenSupport?: () => void;
 }
+
+/* ------------------------------------------------------------------ */
+/* Presentational visual helpers (UI only, no logic)                    */
+/* ------------------------------------------------------------------ */
+
+const Ring: React.FC<{ value: number; size?: number; stroke?: number }> = ({
+  value,
+  size = 72,
+  stroke = 8,
+}) => {
+  const radius = (size - stroke) / 2;
+  const circumference = 2 * Math.PI * radius;
+  const offset = circumference * (1 - value / 100);
+  return (
+    <div className="relative grid place-items-center" style={{ width: size, height: size }}>
+      <svg
+        width={size + 12}
+        height={size + 12}
+        className="sv-spin-slow absolute"
+        style={{ left: -6, top: -6 }}
+        aria-hidden="true"
+      >
+        <circle
+          cx={(size + 12) / 2}
+          cy={(size + 12) / 2}
+          r={radius + stroke}
+          fill="none"
+          stroke="#6366F1"
+          strokeOpacity={0.45}
+          strokeWidth={1.4}
+          strokeDasharray="2 6"
+        />
+      </svg>
+      <svg width={size} height={size} className="-rotate-90">
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={radius}
+          fill="none"
+          stroke="#1E1B2E"
+          strokeWidth={stroke}
+        />
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={radius}
+          fill="none"
+          stroke="#818CF8"
+          strokeWidth={stroke}
+          strokeLinecap="round"
+          strokeDasharray={circumference}
+          strokeDashoffset={offset}
+        />
+      </svg>
+      <span className="absolute font-mono text-xs font-bold text-white">
+        {value}%
+      </span>
+    </div>
+  );
+};
+
+const HeroDashboardMock: React.FC = () => (
+  <div className="relative mx-auto w-full max-w-3xl">
+    {/* soft round background blob */}
+    <div
+      aria-hidden="true"
+      className="absolute -inset-6 -z-10 rounded-[2.5rem] bg-indigo-50"
+    />
+
+    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl shadow-slate-200/70">
+      {/* Browser bar */}
+      <div className="flex items-center gap-2 border-b border-slate-100 bg-slate-50 px-4 py-3">
+        <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
+        <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
+        <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
+        <div className="ml-2 flex-1 rounded-md border border-slate-200 bg-white px-3 py-1 text-[10px] text-slate-400">
+          app.smartvision.ai / dashboard
+        </div>
+      </div>
+
+      <div className="grid grid-cols-[88px_1fr]">
+        {/* Sidebar */}
+        <div className="space-y-2 border-r border-slate-100 bg-slate-50/70 p-3">
+          <div className="flex items-center gap-1.5">
+            <img
+              src="/smart-vision-logo.png"
+              alt=""
+              className="h-5 w-5 rounded-md object-cover"
+            />
+            <span className="h-1.5 w-8 rounded-full bg-slate-300" />
+          </div>
+          {[0, 1, 2, 3].map((row) => (
+            <div
+              key={row}
+              className={`flex items-center gap-1.5 rounded-md px-1.5 py-1 ${
+                row === 0 ? 'bg-indigo-50' : ''
+              }`}
+            >
+              <span
+                className={`h-2.5 w-2.5 rounded-sm ${
+                  row === 0 ? 'bg-indigo-500' : 'bg-slate-300'
+                }`}
+              />
+              <span
+                className={`h-1.5 rounded-full ${
+                  row === 0 ? 'w-9 bg-indigo-300' : 'w-7 bg-slate-200'
+                }`}
+              />
+            </div>
+          ))}
+        </div>
+
+        {/* Main */}
+        <div className="space-y-3 p-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-[9px] font-medium uppercase tracking-wider text-slate-400">
+                Career Blueprint
+              </p>
+              <p className="text-xs font-bold text-slate-900">Assalam-o-Alaikum, Ayesha</p>
+            </div>
+            <img
+              src="/fatima-hologram.jpg"
+              alt=""
+              className="h-7 w-7 rounded-full border border-slate-200 object-cover"
+            />
+          </div>
+
+          <div className="flex items-center gap-3 rounded-xl border border-slate-200 p-3">
+            <Ring value={84} size={68} />
+            <div className="min-w-0 flex-1">
+              <p className="text-[10px] font-semibold text-slate-900">Career Fit Score</p>
+              <p className="text-[9px] text-slate-400">Top match · Digital Design</p>
+              <div className="mt-2 space-y-1.5">
+                {[
+                  { label: 'Creativity', w: '86%' },
+                  { label: 'Communication', w: '72%' },
+                  { label: 'Consistency', w: '64%' },
+                ].map((bar) => (
+                  <div key={bar.label} className="flex items-center gap-1.5">
+                    <span className="w-16 truncate text-[8px] text-slate-400">
+                      {bar.label}
+                    </span>
+                    <span className="h-1 flex-1 overflow-hidden rounded-full bg-slate-100">
+                      <span
+                        className="block h-full rounded-full bg-indigo-500"
+                        style={{ width: bar.w }}
+                      />
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2">
+            {[
+              { t: 'Month 1', s: 'Canva mastery' },
+              { t: 'Month 2', s: 'Client pitch' },
+            ].map((m) => (
+              <div key={m.t} className="rounded-lg border border-slate-200 p-2">
+                <p className="text-[8px] font-mono text-indigo-600">{m.t}</p>
+                <p className="text-[10px] font-semibold text-slate-800">{m.s}</p>
+                <div className="mt-1.5 flex items-center gap-1">
+                  <CheckCircle2 className="h-2.5 w-2.5 text-indigo-500" />
+                  <span className="text-[8px] text-slate-400">Unlocked</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {/* Floating chips */}
+    <div className="absolute -left-4 bottom-12 hidden items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 shadow-lg sm:flex">
+      <span className="grid h-7 w-7 place-items-center rounded-lg bg-indigo-50">
+        <Zap className="h-3.5 w-3.5 text-indigo-600" />
+      </span>
+      <div>
+        <p className="text-[10px] font-bold text-slate-900">2-minute checkup</p>
+        <p className="text-[9px] text-slate-400">AI-assisted</p>
+      </div>
+    </div>
+    <div className="absolute -right-3 top-20 hidden items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 shadow-lg sm:flex">
+      <span className="grid h-7 w-7 place-items-center rounded-lg bg-indigo-50">
+        <Target className="h-3.5 w-3.5 text-indigo-600" />
+      </span>
+      <div>
+        <p className="text-[10px] font-bold text-slate-900">Neutral &amp; private</p>
+        <p className="text-[9px] text-slate-400">No bias, no spam</p>
+      </div>
+    </div>
+  </div>
+);
+
+const MobileDashboardMock: React.FC = () => (
+  <div className="relative flex items-center justify-center py-6">
+    <div
+      aria-hidden="true"
+      className="absolute h-72 w-72 rounded-full bg-indigo-500/10 blur-2xl"
+    />
+
+    {/* Phone frame */}
+    <div className="relative w-[262px] rounded-[2.25rem] border-[10px] border-slate-900 bg-slate-900 shadow-2xl shadow-slate-300">
+      <div className="overflow-hidden rounded-[1.6rem] bg-white">
+        {/* Status bar */}
+        <div className="flex items-center justify-between px-4 pt-3 text-[8px] font-semibold text-slate-500">
+          <span>9:41</span>
+          <span className="h-1.5 w-10 rounded-full bg-slate-200" />
+          <span>5G</span>
+        </div>
+
+        <div className="space-y-3 p-4">
+          {/* Header */}
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-[9px] uppercase tracking-wider text-slate-400">
+                My Blueprint
+              </p>
+              <p className="text-[11px] font-bold text-slate-900">Career Track</p>
+            </div>
+            <img
+              src="/fatima-hologram.jpg"
+              alt=""
+              className="h-7 w-7 rounded-full border border-slate-200 object-cover"
+            />
+          </div>
+
+          {/* Score */}
+          <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
+            <Ring value={82} size={54} stroke={6} />
+            <div>
+              <p className="text-[10px] font-bold text-slate-900">Career Fit</p>
+              <p className="text-[8px] text-slate-500">Digital Design</p>
+              <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-indigo-100 px-1.5 py-0.5 text-[7px] font-bold text-indigo-600">
+                <Smartphone className="h-2 w-2" /> Mobile-first
+              </span>
+            </div>
+          </div>
+
+          {/* Skill stack */}
+          <div className="rounded-xl border border-slate-200 p-3">
+            <p className="text-[9px] font-bold text-slate-900">
+              Your Mobile Skill Stack
+            </p>
+            <div className="mt-2 space-y-1.5">
+              {['Short-Form Video', 'Canva Brand Kit', 'Social Commerce'].map((s) => (
+                <div key={s} className="flex items-center gap-1.5">
+                  <CheckCircle2 className="h-2.5 w-2.5 text-indigo-500" />
+                  <span className="text-[8px] text-slate-600">{s}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Earning */}
+          <div className="rounded-xl bg-indigo-600 p-3 text-white">
+            <p className="text-[8px] uppercase tracking-wider text-indigo-100">
+              Monthly potential
+            </p>
+            <p className="text-[13px] font-bold">PKR 35k–60k</p>
+            <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-white/25">
+              <div className="h-full w-3/4 rounded-full bg-white" />
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom nav */}
+        <div className="flex items-center justify-around border-t border-slate-100 px-4 py-2">
+          {[0, 1, 2, 3].map((i) => (
+            <span
+              key={i}
+              className={`h-1.5 w-1.5 rounded-full ${
+                i === 0 ? 'bg-indigo-500' : 'bg-slate-300'
+              }`}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+
+    {/* Floating chips */}
+    <div className="absolute -left-1 top-10 hidden items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 shadow-lg sm:flex">
+      <span className="grid h-6 w-6 place-items-center rounded-lg bg-indigo-50">
+        <Smartphone className="h-3 w-3 text-indigo-600" />
+      </span>
+      <div>
+        <p className="text-[9px] font-bold text-slate-900">No laptop needed</p>
+        <p className="text-[8px] text-slate-400">100% mobile</p>
+      </div>
+    </div>
+    <div className="absolute -right-1 bottom-12 hidden items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 shadow-lg sm:flex">
+      <span className="grid h-6 w-6 place-items-center rounded-lg bg-indigo-50">
+        <TrendingUp className="h-3 w-3 text-indigo-600" />
+      </span>
+      <div>
+        <p className="text-[9px] font-bold text-slate-900">PKR 35k–60k</p>
+        <p className="text-[8px] text-slate-400">/ month target</p>
+      </div>
+    </div>
+  </div>
+);
+
+const MiniRingVisual: React.FC = () => (
+  <div className="flex items-center gap-3">
+    <Ring value={92} size={56} stroke={6} />
+    <div className="space-y-1">
+      <span className="block h-1.5 w-16 rounded-full bg-slate-200" />
+      <span className="block h-1.5 w-11 rounded-full bg-slate-200" />
+    </div>
+  </div>
+);
+
+const MiniDeviceVisual: React.FC = () => (
+  <div className="flex items-center gap-3">
+    <div className="h-14 w-8 rounded-md border border-slate-300 bg-slate-50 p-1">
+      <span className="mx-auto mb-1 block h-0.5 w-2.5 rounded-full bg-slate-300" />
+      <span className="block h-1 w-full rounded-full bg-indigo-200" />
+      <span className="mt-1 block h-1 w-3/4 rounded-full bg-slate-200" />
+      <span className="mt-1 block h-1 w-full rounded-full bg-slate-200" />
+    </div>
+    <div className="space-y-1">
+      <span className="block h-1.5 w-14 rounded-full bg-slate-200" />
+      <span className="block h-1.5 w-9 rounded-full bg-slate-200" />
+    </div>
+  </div>
+);
+
+const MiniTrendVisual: React.FC = () => (
+  <svg viewBox="0 0 120 44" className="h-11 w-full">
+    <polyline
+      points="0,36 20,30 40,32 60,20 80,22 100,8 120,10"
+      fill="none"
+      stroke="#4F46E5"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <polyline
+      points="0,36 20,30 40,32 60,20 80,22 100,8 120,10 120,44 0,44"
+      fill="#EEF2FF"
+      stroke="none"
+    />
+  </svg>
+);
+
+const MiniCertificateVisual: React.FC = () => (
+  <div className="flex items-center gap-3">
+    <div className="grid h-12 w-12 place-items-center rounded-full bg-indigo-50">
+      <GraduationCap className="h-5 w-5 text-indigo-600" />
+    </div>
+    <div className="space-y-1">
+      <span className="block h-1.5 w-16 rounded-full bg-slate-200" />
+      <span className="block h-1.5 w-10 rounded-full bg-slate-200" />
+      <span className="block h-1.5 w-12 rounded-full bg-indigo-200" />
+    </div>
+  </div>
+);
+
+const StepChatVisual: React.FC = () => (
+  <div className="space-y-2">
+    <div className="flex items-start gap-2">
+      <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-indigo-50 text-[9px] font-bold text-indigo-600">
+        AI
+      </span>
+      <p className="rounded-lg rounded-tl-none bg-slate-100 px-2.5 py-1.5 text-[10px] leading-snug text-slate-600">
+        What does your typical day look like?
+      </p>
+    </div>
+    <p className="ml-8 inline-block rounded-lg rounded-tr-none bg-indigo-600 px-2.5 py-1.5 text-[10px] leading-snug text-white">
+      I study 4 hours and love design.
+    </p>
+  </div>
+);
+
+const StepAnalysisVisual: React.FC = () => (
+  <div className="space-y-2">
+    {[
+      { l: 'Aptitude', w: '88%' },
+      { l: 'Interest', w: '74%' },
+      { l: 'Market demand', w: '81%' },
+    ].map((b) => (
+      <div key={b.l} className="flex items-center gap-2">
+        <span className="w-20 text-[9px] text-slate-400">{b.l}</span>
+        <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-100">
+          <span className="block h-full rounded-full bg-indigo-500" style={{ width: b.w }} />
+        </span>
+      </div>
+    ))}
+  </div>
+);
+
+const StepReportVisual: React.FC = () => (
+  <div className="flex items-center gap-3 rounded-lg border border-slate-200 p-2.5">
+    <Ring value={86} size={52} stroke={6} />
+    <div className="space-y-1">
+      <span className="block h-1.5 w-16 rounded-full bg-slate-200" />
+      <span className="block h-1.5 w-12 rounded-full bg-slate-200" />
+      <span className="block h-1.5 w-14 rounded-full bg-indigo-200" />
+    </div>
+  </div>
+);
+
+/* ---------- Career-counseling visuals (dark, looping) ---------- */
+
+const CareerSessionVisual: React.FC = () => (
+  <div className="relative mx-auto w-full max-w-3xl">
+    <div aria-hidden className="absolute -inset-6 -z-10 rounded-[2.5rem] bg-indigo-500/10 blur-2xl" />
+    <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0C0B14] shadow-2xl shadow-black/50">
+      <div className="flex items-center gap-2 border-b border-white/10 bg-[#050508] px-4 py-3">
+        <span className="h-2.5 w-2.5 rounded-full bg-rose-400/70" />
+        <span className="h-2.5 w-2.5 rounded-full bg-amber-indigo-400/70" />
+        <span className="h-2.5 w-2.5 rounded-full bg-emerald-indigo-400/70" />
+        <div className="ml-2 flex-1 rounded-md border border-white/10 bg-[#0C0B14] px-3 py-1 text-[10px] text-slate-400">
+          smartvision.ai / live-session
+        </div>
+        <span className="hidden items-center gap-1.5 rounded-full border border-emerald-indigo-400/30 bg-emerald-indigo-400/10 px-2 py-0.5 text-[9px] font-semibold text-emerald-indigo-300 sm:flex">
+          <span className="sv-pulse h-1.5 w-1.5 rounded-full bg-emerald-indigo-400" /> Live
+        </span>
+      </div>
+
+      <div className="grid grid-cols-[92px_1fr]">
+        <div className="space-y-2 border-r border-white/10 bg-[#050508] p-3">
+          <div className="flex items-center gap-1.5 px-1 pb-2">
+            <img src="/smart-vision-logo.png" alt="" className="h-5 w-5 rounded-md object-cover" />
+            <span className="h-1.5 w-8 rounded-full bg-white/20" />
+          </div>
+          {[
+            { l: 'Session', a: true },
+            { l: 'Matches' },
+            { l: 'Roadmap' },
+            { l: 'Report' },
+          ].map((item) => (
+            <div
+              key={item.l}
+              className={`flex items-center gap-1.5 rounded-md px-1.5 py-1 ${item.a ? 'bg-indigo-500/15' : ''}`}
+            >
+              <span className={`h-2.5 w-2.5 rounded-sm ${item.a ? 'bg-indigo-400' : 'bg-white/20'}`} />
+              <span className={`text-[8px] ${item.a ? 'font-semibold text-white' : 'text-slate-400'}`}>
+                {item.l}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        <div className="space-y-3 p-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <span className="relative flex h-2 w-2">
+                <span className="sv-ping absolute inline-flex h-full w-full rounded-full bg-emerald-indigo-400" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-indigo-400" />
+              </span>
+              <div>
+                <p className="text-[10px] font-bold text-white">Career Counseling Session</p>
+                <p className="text-[8px] text-slate-400">Personalized · Confidential</p>
+              </div>
+            </div>
+            <div className="flex items-center gap-1.5 rounded-full border border-white/10 bg-[#131120] px-2 py-1">
+              <img
+                src="/fatima-hologram.jpg"
+                alt=""
+                className="h-5 w-5 rounded-full object-cover ring-1 ring-indigo-400/40"
+              />
+              <div>
+                <p className="text-[8px] font-bold text-white">Fatima Zara</p>
+                <p className="text-[7px] text-emerald-indigo-400">Online</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <div className="flex items-start gap-2">
+              <img src="/fatima-hologram.jpg" alt="" className="h-6 w-6 shrink-0 rounded-full object-cover" />
+              <p className="max-w-[230px] rounded-xl rounded-tl-none border border-white/10 bg-[#131120] px-2.5 py-1.5 text-[9px] leading-snug text-slate-300">
+                Based on your answers, your strongest match is{' '}
+                <span className="font-semibold text-indigo-300">Digital Design</span>.
+              </p>
+            </div>
+            <p className="ml-auto max-w-[200px] rounded-xl rounded-tr-none bg-indigo-600 px-2.5 py-1.5 text-[9px] leading-snug text-white">
+              I can only practice from my mobile.
+            </p>
+            <div className="flex items-center gap-2">
+              <img src="/fatima-hologram.jpg" alt="" className="h-6 w-6 shrink-0 rounded-full object-cover" />
+              <span className="inline-flex items-center gap-1 rounded-xl rounded-tl-none border border-white/10 bg-[#131120] px-2.5 py-2">
+                {[0, 1, 2].map((i) => (
+                  <span
+                    key={i}
+                    className="sv-typing-dot h-1.5 w-1.5 rounded-full bg-indigo-400"
+                    style={{ animationDelay: `${i * 0.18}s` }}
+                  />
+                ))}
+              </span>
+              <span className="text-[8px] text-slate-400">Fatima is analyzing your profile...</span>
+            </div>
+          </div>
+
+          <div className="relative overflow-hidden rounded-xl border border-indigo-500/25 bg-indigo-500/[0.06] p-3">
+            <span aria-hidden="true" className="sv-scan-line" />
+            <div className="flex items-center justify-between">
+              <p className="text-[9px] font-bold text-white">Top career matches</p>
+              <span className="font-mono text-[8px] text-indigo-300">AI analysis</span>
+            </div>
+            <div className="mt-2 space-y-1.5">
+              {[
+                { l: 'Data Analyst', v: '92%', d: '0s' },
+                { l: 'UX Designer', v: '88%', d: '0.7s' },
+                { l: 'Digital Marketer', v: '81%', d: '1.4s' },
+              ].map((b) => (
+                <div key={b.l} className="flex items-center gap-2">
+                  <span className="w-20 text-[8px] text-slate-400">{b.l}</span>
+                  <span className="relative h-1.5 flex-1 overflow-hidden rounded-full bg-[#1E1B2E]">
+                    <span
+                      className="sv-bar-fill absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-indigo-400 to-indigo-600"
+                      style={{ animationDelay: b.d }}
+                    />
+                  </span>
+                  <span className="font-mono text-[8px] text-indigo-300">{b.v}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div className="sv-float absolute -left-4 bottom-10 hidden items-center gap-2 rounded-xl border border-white/10 bg-[#0C0B14] px-3 py-2 shadow-xl sm:flex">
+      <span className="grid h-7 w-7 place-items-center rounded-lg bg-indigo-500/15">
+        <Sparkles className="h-3.5 w-3.5 text-indigo-300" />
+      </span>
+      <div>
+        <p className="text-[10px] font-bold text-white">Counselor online</p>
+        <p className="text-[9px] text-slate-400">Fatima Zara</p>
+      </div>
+    </div>
+    <div className="sv-float-slow absolute -right-3 top-16 hidden items-center gap-2 rounded-xl border border-white/10 bg-[#0C0B14] px-3 py-2 shadow-xl sm:flex">
+      <span className="grid h-7 w-7 place-items-center rounded-lg bg-emerald-indigo-500/15">
+        <Target className="h-3.5 w-3.5 text-emerald-indigo-300" />
+      </span>
+      <div>
+        <p className="text-[10px] font-bold text-white">Personalized roadmap</p>
+        <p className="text-[9px] text-slate-400">Built around you</p>
+      </div>
+    </div>
+  </div>
+);
+
+const CareerMobileVisual: React.FC = () => (
+  <div className="relative mx-auto w-full max-w-[248px]">
+    <div className="sv-float-slow rounded-[2.4rem] border border-[#1E1B2E] bg-[#0C0B14] p-2.5 shadow-2xl shadow-black/50">
+      <div className="overflow-hidden rounded-[2rem] border border-[#1E1B2E] bg-[#050508]">
+        <div className="flex items-center justify-between px-3 pt-2 text-[7px] text-slate-400">
+          <span>9:41</span>
+          <span className="flex items-center gap-0.5">
+            <span className="h-1 w-1 rounded-full bg-slate-500" />
+            <span className="h-1 w-1 rounded-full bg-slate-500" />
+            <span className="h-1 w-1 rounded-full bg-slate-500" />
+          </span>
+        </div>
+        <div className="flex items-center justify-between border-b border-[#1E1B2E] px-3 py-2">
+          <div className="flex items-center gap-1.5">
+            <img
+              src="/fatima-hologram.jpg"
+              alt=""
+              className="h-5 w-5 rounded-full object-cover ring-1 ring-indigo-400/40"
+            />
+            <div>
+              <p className="text-[8px] font-bold text-white">Fatima Zara</p>
+              <p className="flex items-center gap-1 text-[7px] text-emerald-indigo-400">
+                <span className="sv-pulse h-1 w-1 rounded-full bg-emerald-indigo-400" /> Online
+              </p>
+            </div>
+          </div>
+          <Sparkles className="h-3 w-3 text-indigo-300" />
+        </div>
+        <div className="space-y-2 p-3">
+          <div className="flex items-start gap-1.5">
+            <img src="/fatima-hologram.jpg" alt="" className="h-4 w-4 shrink-0 rounded-full object-cover" />
+            <p className="rounded-lg rounded-tl-none bg-[#131120] px-2 py-1.5 text-[7px] leading-snug text-slate-300">
+              Let&apos;s find a career that fits you.
+            </p>
+          </div>
+          <p className="ml-auto max-w-[120px] rounded-lg rounded-tr-none bg-indigo-600 px-2 py-1.5 text-[7px] text-white">
+            I study from my phone.
+          </p>
+          <div className="flex items-center gap-1.5">
+            <img src="/fatima-hologram.jpg" alt="" className="h-4 w-4 shrink-0 rounded-full object-cover" />
+            <span className="flex items-center gap-0.5 rounded-lg rounded-tl-none bg-[#131120] px-2 py-1.5">
+              {[0, 1, 2].map((i) => (
+                <span
+                  key={i}
+                  className="sv-typing-dot h-1 w-1 rounded-full bg-indigo-400"
+                  style={{ animationDelay: `${i * 0.18}s` }}
+                />
+              ))}
+            </span>
+          </div>
+          <div className="rounded-lg border border-indigo-500/25 bg-indigo-500/10 p-2">
+            <div className="flex items-center justify-between">
+              <span className="text-[7px] font-bold text-white">Top match</span>
+              <span className="font-mono text-[7px] text-indigo-300">92%</span>
+            </div>
+            <p className="mt-0.5 text-[7px] text-slate-400">Data Analyst</p>
+            <div className="mt-1 h-1 overflow-hidden rounded-full bg-[#1E1B2E]">
+              <div className="sv-bar-fill h-full rounded-full bg-gradient-to-r from-indigo-400 to-indigo-600" />
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-1">
+            {['Aptitude', 'Interest', 'Market'].map((t) => (
+              <span
+                key={t}
+                className="rounded-full bg-indigo-500/15 px-1.5 py-0.5 text-[6px] font-semibold text-indigo-300"
+              >
+                {t}
+              </span>
+            ))}
+          </div>
+        </div>
+        <div className="flex items-center justify-around border-t border-[#1E1B2E] px-3 py-2">
+          <Sparkles className="h-3 w-3 text-indigo-300" />
+          <Target className="h-3 w-3 text-slate-500" />
+          <Briefcase className="h-3 w-3 text-slate-500" />
+          <GraduationCap className="h-3 w-3 text-slate-500" />
+        </div>
+      </div>
+    </div>
+    <div className="sv-float absolute -left-3 top-10 hidden items-center gap-1.5 rounded-lg border border-white/10 bg-[#0C0B14] px-2 py-1.5 shadow-xl sm:flex">
+      <ShieldCheck className="h-3 w-3 text-emerald-indigo-300" />
+      <span className="text-[8px] font-semibold text-white">2-min checkup</span>
+    </div>
+    <div className="sv-float-slow absolute -right-3 bottom-16 hidden items-center gap-1.5 rounded-lg border border-white/10 bg-[#0C0B14] px-2 py-1.5 shadow-xl sm:flex">
+      <Target className="h-3 w-3 text-indigo-300" />
+      <span className="text-[8px] font-semibold text-white">Personalized roadmap</span>
+    </div>
+  </div>
+);
+
+const MiniMatchVisual: React.FC = () => (
+  <div className="flex items-center gap-3">
+    <Ring value={92} size={56} stroke={6} />
+    <div className="space-y-1">
+      <p className="text-[10px] font-bold text-white">Career match</p>
+      <p className="text-[9px] text-slate-400">Data Analyst</p>
+      <div className="flex flex-wrap gap-1">
+        {['Aptitude', 'Interest', 'Market'].map((t) => (
+          <span
+            key={t}
+            className="rounded-full bg-indigo-500/15 px-1.5 py-0.5 text-[7px] font-semibold text-indigo-300"
+          >
+            {t}
+          </span>
+        ))}
+      </div>
+    </div>
+  </div>
+);
+
+const MiniChatVisual: React.FC = () => (
+  <div className="flex items-center gap-3">
+    <div className="relative h-16 w-9 shrink-0 rounded-lg border border-[#1E1B2E] bg-[#050508] p-1">
+      <span className="mx-auto mb-1 block h-0.5 w-2.5 rounded-full bg-white/20" />
+      <span className="block h-1.5 w-full rounded bg-indigo-500/40" />
+      <span className="mt-1 block h-1.5 w-3/4 rounded bg-white/10" />
+      <span className="mt-1 flex items-center gap-0.5">
+        {[0, 1, 2].map((i) => (
+          <span
+            key={i}
+            className="sv-typing-dot h-1 w-1 rounded-full bg-indigo-400"
+            style={{ animationDelay: `${i * 0.18}s` }}
+          />
+        ))}
+      </span>
+    </div>
+    <div className="space-y-1">
+      <p className="text-[9px] font-bold text-white">Mobile counseling</p>
+      <p className="text-[8px] text-slate-400">Chat with Fatima</p>
+    </div>
+  </div>
+);
+
+const MiniGrowthVisual: React.FC = () => (
+  <div className="space-y-1.5">
+    {[
+      { l: 'M1', w: '38%', d: '0s' },
+      { l: 'M3', w: '62%', d: '0.6s' },
+      { l: 'M6', w: '88%', d: '1.2s' },
+    ].map((b) => (
+      <div key={b.l} className="flex items-center gap-2">
+        <span className="w-5 text-[7px] text-slate-400">{b.l}</span>
+        <span className="relative h-1.5 flex-1 overflow-hidden rounded-full bg-[#1E1B2E]">
+          <span
+            className="sv-grow absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-indigo-400 to-indigo-600"
+            style={{ width: b.w, animationDelay: b.d }}
+          />
+        </span>
+      </div>
+    ))}
+  </div>
+);
+
+const MiniReportVisual: React.FC = () => (
+  <div className="flex items-center gap-3">
+    <span className="sv-glow grid h-12 w-12 place-items-center rounded-xl bg-indigo-500/15">
+      <GraduationCap className="h-5 w-5 text-indigo-300" />
+    </span>
+    <div className="space-y-1">
+      <p className="text-[9px] font-bold text-white">Career report ready</p>
+      <p className="text-[8px] text-slate-400">Roadmap + action kit</p>
+      <span className="inline-flex items-center gap-1 text-[8px] text-emerald-indigo-300">
+        <CheckCircle2 className="h-2.5 w-2.5" /> Verified
+      </span>
+    </div>
+  </div>
+);
+
+const StepCounselVisual: React.FC = () => (
+  <div className="flex items-center gap-3">
+    <span className="grid h-12 w-12 place-items-center rounded-xl bg-indigo-500/15">
+      <Sparkles className="h-5 w-5 text-indigo-300" />
+    </span>
+    <div className="flex-1 space-y-2">
+      <div className="flex items-start gap-1.5">
+        <p className="rounded-lg rounded-tl-none bg-[#131120] px-2 py-1 text-[8px] text-slate-300">
+          What do you enjoy doing?
+        </p>
+      </div>
+      <p className="ml-auto max-w-[120px] rounded-lg rounded-tr-none bg-indigo-600 px-2 py-1 text-[8px] text-white">
+        I like solving problems.
+      </p>
+    </div>
+  </div>
+);
+
+const StepMatchVisual: React.FC = () => (
+  <div className="space-y-2">
+    {[
+      { l: 'Data Analyst', w: '92%', d: '0s' },
+      { l: 'UX Designer', w: '86%', d: '0.6s' },
+      { l: 'Researcher', w: '78%', d: '1.2s' },
+    ].map((b) => (
+      <div key={b.l} className="flex items-center gap-2">
+        <span className="w-20 text-[8px] text-slate-400">{b.l}</span>
+        <span className="relative h-1.5 flex-1 overflow-hidden rounded-full bg-[#1E1B2E]">
+          <span
+            className="sv-grow absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-indigo-400 to-indigo-600"
+            style={{ width: b.w, animationDelay: b.d }}
+          />
+        </span>
+      </div>
+    ))}
+  </div>
+);
+
+const StepRoadmapVisual: React.FC = () => (
+  <div className="flex items-center gap-3">
+    <Ring value={86} size={52} stroke={6} />
+    <div className="flex-1 space-y-1.5">
+      <span className="block h-1.5 w-16 rounded-full bg-[#1E1B2E]" />
+      <span className="block h-1.5 w-12 rounded-full bg-[#1E1B2E]" />
+      <span className="block h-1.5 w-14 rounded-full bg-indigo-500/40" />
+    </div>
+  </div>
+);
+
+/* ------------------------------------------------------------------ */
+
+const CARD =
+  'rounded-2xl border border-slate-200 bg-white shadow-sm transition-all hover:border-indigo-200 hover:shadow-md';
 
 export const HeroLanding: React.FC<HeroLandingProps> = ({
   language,
@@ -1009,491 +810,594 @@ export const HeroLanding: React.FC<HeroLandingProps> = ({
 }) => {
   const copy = UI_COPY[language];
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
-  const heroVideoRef = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    const video = heroVideoRef.current;
-    if (!video) return;
-
-    video.defaultMuted = true;
-    video.muted = true;
-    video.volume = 0;
-    video.play().catch(() => {});
-  }, []);
 
   const handleModePick = (mode: CounselorMode) => {
     onSelectMode(mode);
     void telemetryStore.recordModeSelected(mode, language);
   };
 
-  const handleSpotlightMove = (e: React.MouseEvent<HTMLElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-    e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
-  };
-
   return (
-    <div className="relative overflow-x-hidden">
-      <style>{HERO_ANIMATION_STYLES}</style>
-
-      {/* High-Brightness GPU Radial Orbs */}
+    <div className="relative overflow-x-hidden bg-white text-slate-900">
+      {/* Soft round background blobs */}
       <div
         aria-hidden="true"
-        className="sv-hero-orb-amber pointer-events-none absolute -top-36 left-1/4 h-[560px] w-[560px] -translate-x-1/2 rounded-full"
+        className="pointer-events-none absolute -left-40 top-0 h-96 w-96 rounded-full bg-indigo-500/[0.06] blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="sv-hero-orb-cyan pointer-events-none absolute top-10 right-0 h-[500px] w-[500px] rounded-full"
-      />
-      <div
-        aria-hidden="true"
-        className="sv-hero-grid-breath pointer-events-none absolute inset-x-0 top-0 h-[620px]"
+        className="pointer-events-none absolute right-0 top-72 h-80 w-80 rounded-full bg-indigo-500/[0.05] blur-3xl"
       />
 
-      {/* HERO SECTION WITH CENTERED 3D HOLOGRAPHIC WORLD & CONNECTED USERS NETWORK */}
-      <section className="hero-volumetric-aura relative mx-auto max-w-7xl px-4 pt-6 pb-8 sm:px-6 sm:pt-10 sm:pb-10 lg:pt-14 lg:pb-12">
-        <HolographicWorldNetwork />
-        <div className="relative z-10 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12 lg:gap-10">
-          {/* Left Hero Copy */}
-          <div className="flex flex-col justify-center lg:col-span-7">
-            {/* Stage 1 (Mobile First Fold): Kicker + 2-Line Headline + 3-Line Subheadline + Open Space for 3D World */}
-            <div className="flex min-h-[78svh] flex-col justify-start pt-2 pb-4 sm:min-h-0 sm:block sm:pt-0 sm:pb-0">
-              <p className="mb-2.5 sm:mb-3 inline-flex items-center gap-2 text-[11px] sm:text-sm font-extrabold tracking-wide drop-shadow-[0_2px_10px_rgba(5,5,8,0.95)]">
-                <img
-                  src="/smart-vision-logo.png"
-                  alt="Smart Vision AI"
-                  className="w-6 h-6 shrink-0 rounded-full object-cover border border-amber-400/50 shadow-[0_0_12px_rgba(245,158,11,0.35)]"
-                />
-                <span className="text-grad-gold">{copy.hero.kicker}</span>
-              </p>
-
-              <h1
-                className="font-display text-balance text-[26px] sm:text-4xl lg:text-5xl font-extrabold leading-[1.15] tracking-[-0.03em] text-[#F8FAFC]"
-                style={{
-                  filter:
-                    'drop-shadow(0 3px 14px rgba(5, 5, 8, 0.96)) drop-shadow(0 0 28px rgba(139, 92, 246, 0.28))',
-                }}
-              >
-                <span>Discover Yourself, Choose the Right Career Path, Save Your Time — </span>
-                <span className="text-grad-prism">
-                  Just 99 for Lifetime Value.
+      {/* HERO */}
+      <section className="relative px-4 pb-16 pt-16 sm:px-6 lg:px-8 lg:pb-24 lg:pt-20">
+        <div className="mx-auto max-w-3xl text-center">
+          {/* Copy */}
+          <div>
+            <div className="mx-auto mb-7 flex w-fit flex-col items-center">
+              <SpeakingAvatar size={116} />
+              <div className="mt-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#0C0B14]/80 px-3 py-1 shadow-lg shadow-black/30 backdrop-blur">
+                <span className="relative flex h-1.5 w-1.5">
+                  <span className="sv-ping absolute inline-flex h-full w-full rounded-full bg-emerald-indigo-400" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-indigo-400" />
                 </span>
-              </h1>
-
-              <p className="mt-5 sm:mt-4 max-w-xl text-xs sm:text-base lg:text-lg leading-relaxed text-[#CBD5E1] drop-shadow-[0_2px_14px_rgba(5,5,8,0.98)]">
-                Take a 2-minute diagnostic with Fatima Zara AI to uncover your true strengths, avoid costly career mistakes, and get a personalized skill &amp; earning roadmap built for your Mobile or Laptop.
-              </p>
-
-              {/* Mobile-Only Subtle Scroll Cue Below the 3D World Network */}
-              <div className="mt-auto flex justify-center pt-4 sm:hidden">
-                <span className="beam-gold-black beam-fast no-border-anim inline-flex items-center gap-1.5 rounded-full bg-[#0C0B14]/90 px-3.5 py-1.5 text-[11px] font-semibold text-[#FEF3C7] backdrop-blur-md">
-                  <span>
-                    {language === 'roman'
-                      ? 'Neeche Career ya Idea select karein'
-                      : 'Swipe up to choose Career or Idea'}
-                  </span>
-                  <ChevronDown className="h-3.5 w-3.5 text-[#FDE047] animate-bounce" />
+                <span className="text-[11px] font-semibold text-white">Fatima Zara</span>
+                <span className="text-[11px] text-slate-400">AI Career Counselor</span>
+              </div>
+              <div className="mt-2 flex flex-col items-center">
+                <div className="flex items-end gap-1" aria-hidden="true">
+                  {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+                    <span
+                      key={i}
+                      className="sv-wave-bar h-3 w-0.5 rounded-full bg-indigo-400/80"
+                      style={{ animationDelay: `${i * 0.12}s` }}
+                    />
+                  ))}
+                </div>
+                <span className="mt-1 text-[10px] font-medium tracking-wide text-indigo-300">
+                  Speaking…
                 </span>
               </div>
             </div>
 
-            {/* Stage 2 (Below First Fold on Mobile, Normal Flow on Desktop): Mode A & Mode B Cards */}
-            <div className="mt-3 sm:mt-24 lg:mt-24 grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <button
-                type="button"
-                onClick={() => handleModePick('career')}
-                onMouseMove={handleSpotlightMove}
-                className={`spotlight-card spotlight-amber beam-violet-gold beam-fast min-h-[44px] group flex flex-col justify-between rounded-2xl p-3.5 sm:p-4 text-left backdrop-blur-md ${
-                  selectedMode === 'career'
-                    ? 'is-selected bg-gradient-to-br from-[#8B5CF6]/22 via-[#0C0B14]/94 to-[#050508]/98 shadow-[0_0_34px_rgba(139,92,246,0.28),0_0_24px_rgba(245,158,11,0.24)]'
-                    : 'bg-[#0C0B14]/92 hover:-translate-y-0.5 shadow-[0_0_24px_rgba(139,92,246,0.14)]'
-                }`}
-              >
-                <div className="relative z-10 flex w-full items-center justify-between gap-3">
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2">
-                      <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-extrabold text-grad-violet">
-                        <Briefcase className="h-3.5 w-3.5 text-[#8B5CF6]" />
-                        <span>MODE A · CAREER</span>
-                      </span>
-                      {selectedMode === 'career' && (
-                        <span className="h-2 w-2 rounded-full bg-[#FDE047] shadow-[0_0_10px_#F59E0B]" />
-                      )}
-                    </div>
-                    <p className="mt-2 font-display text-sm sm:text-base font-bold text-[#F8FAFC]">
-                      {language === 'roman'
-                        ? 'Mujhe Career / Skill Chahiye'
-                        : 'Find My Best Skill & Roadmap'}
-                    </p>
-                  </div>
-                  {/* Uncut Continuously Rotating 3D Orbital Badge */}
-                  <div className="sv-mode-badge" aria-hidden="true">
-                    <div className="orbit-ring ring-1" />
-                    <div className="orbit-ring ring-2" />
-                    <div className="core-glyph">
-                      <TrendingUp className="h-4 w-4" />
-                    </div>
-                    <span className="orbit-node n1" />
-                    <span className="orbit-node n2" />
-                    <span className="orbit-node n3" />
-                  </div>
-                </div>
-                <p className="relative z-10 mt-2 text-xs text-[#CBD5E1]">
-                  {language === 'roman'
-                    ? 'Education & Device ke mutabiq 6-month salary & skill roadmap.'
-                    : 'Tailored 6-month earning & skill diagnostic roadmap.'}
-                </p>
-              </button>
+            <p className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1 text-[11px] font-semibold text-slate-600 shadow-sm sm:text-xs">
+              <span className="flex h-4 w-4 items-center justify-center rounded-full bg-indigo-600">
+                <Sparkles className="h-2.5 w-2.5 text-white" />
+              </span>
+              {copy.hero.kicker}
+            </p>
 
-              <button
-                type="button"
-                onClick={() => handleModePick('idea')}
-                onMouseMove={handleSpotlightMove}
-                className={`spotlight-card beam-jade-gold beam-med beam-rev min-h-[44px] group flex flex-col justify-between rounded-2xl p-3.5 sm:p-4 text-left backdrop-blur-md ${
-                  selectedMode === 'idea'
-                    ? 'is-selected bg-gradient-to-br from-[#10B981]/20 via-[#0C0B14]/94 to-[#050508]/98 shadow-[0_0_34px_rgba(16,185,129,0.28)]'
-                    : 'bg-[#0C0B14]/92 hover:-translate-y-0.5 shadow-[0_0_24px_rgba(16,185,129,0.14)]'
-                }`}
-              >
-                <div className="relative z-10 flex w-full items-center justify-between gap-3">
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-extrabold text-grad-jade">
-                        <Lightbulb className="h-3.5 w-3.5 text-[#10B981]" />
-                        <span>MODE B · IDEA</span>
-                      </span>
-                      <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold text-[#FDA4AF]">
-                        <Lock className="h-3 w-3 text-[#F43F5E]" />
-                        100% Private
-                      </span>
-                    </div>
-                    <p className="mt-2 font-display text-sm sm:text-base font-bold text-[#F8FAFC]">
-                      {language === 'roman'
-                        ? 'Mere Paas Ek Idea Hai — Check Karein'
-                        : 'Validate My Business / App Idea'}
-                    </p>
-                  </div>
-                  {/* Uncut Continuously Rotating 360° Radar Scanner & Sonar Badge */}
-                  <div className="sv-mode-badge" aria-hidden="true">
-                    <div className="scanner-ring">
-                      <span />
-                      <span />
-                      <span />
-                    </div>
-                    <div className="score-orbit">
-                      <span className="font-mono text-xs font-extrabold text-[#6EE7B7]">?</span>
-                    </div>
-                    <span className="scan-line" />
-                  </div>
-                </div>
-                <p className="relative z-10 mt-2 text-xs text-[#CBD5E1]">
-                  {language === 'roman'
-                    ? 'Viability Score, Lean Pivot, 7-Day Test & Day-1 Action Kit.'
-                    : 'Viability Score, Lean MVP Pivot, 7-Day Test & Action Kit.'}
-                </p>
-              </button>
-            </div>
+            <h1 className="mx-auto mt-6 max-w-3xl text-balance text-4xl font-bold leading-[1.06] tracking-[-0.03em] text-slate-900 sm:text-5xl lg:text-6xl">
+              Discover yourself. Choose the right career.
+              <span className="text-indigo-600"> Save your time.</span>
+            </h1>
 
-            <div className="mt-4 sm:mt-5 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+              Take a 2-minute diagnostic with Fatima Zara AI to uncover your
+              true strengths, avoid costly career mistakes, and get a personalized
+              skill &amp; earning roadmap built for your Mobile or Laptop.
+            </p>
+
+            <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <button
                 type="button"
                 onClick={() => onStartCheckup(selectedMode)}
-                className="amber-cta no-border-anim min-h-[48px] inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl px-5 py-3.5 sm:px-6 sm:py-4 text-sm sm:text-base font-extrabold text-[#050508] text-center"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-indigo-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-indigo-700"
               >
                 <span>
                   {selectedMode === 'idea'
                     ? language === 'roman'
-                      ? 'Fatima Zara Se Idea Check Karwayein →'
-                      : 'Validate My Idea Free with Fatima Zara →'
+                      ? 'Idea Check Karwayein'
+                      : 'Validate My Idea Free'
                     : copy.hero.primaryCta}
                 </span>
+                <ArrowRight className="h-4 w-4" />
               </button>
+              <a
+                href="#how-it-works"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50"
+              >
+                {language === 'roman' ? 'Kaise Kaam Karta Hai' : 'See How It Works'}
+              </a>
             </div>
 
-            {/* Clean Unboxed Trust Bar */}
-            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/[0.1] pt-4 text-xs sm:text-sm text-[#E2E8F0] drop-shadow-[0_2px_8px_rgba(5,5,8,0.9)]">
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-slate-500 sm:text-sm">
               {copy.hero.trustItems.map((item) => (
                 <span key={item} className="inline-flex items-center gap-1.5">
-                  <Check className="h-3.5 w-3.5 text-[#10B981] shrink-0" />
+                  <Check className="h-3.5 w-3.5 shrink-0 text-indigo-600" />
                   <span>{item.replace(/\b(499|99)\b/, String(consultationFeePkr))}</span>
                 </span>
               ))}
             </div>
           </div>
+        </div>
 
-          {/* Right Hero Living Hologram Video Portal */}
-          <div className="lg:col-span-5 flex">
-            <div className="sv-luminous-box beam-prism-8 beam-thick beam-slow relative w-full overflow-hidden rounded-2xl p-2 flex flex-col">
-              <div className="relative flex-1 min-h-[340px] sm:min-h-[400px] lg:min-h-[420px] overflow-hidden rounded-xl bg-[#050508] select-none">
-                <video
-                  ref={heroVideoRef}
-                  src="/video/fatima-world.mp4"
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  preload="auto"
-                  draggable={false}
-                  disablePictureInPicture
-                  controlsList="nodownload noplaybackrate noremoteplayback"
-                  onContextMenu={(e) => e.preventDefault()}
-                  onVolumeChange={(e) => {
-                    e.currentTarget.muted = true;
-                    e.currentTarget.volume = 0;
-                  }}
-                  className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center scale-100"
-                />
+        {/* Product visual */}
+        <div className="relative mx-auto mt-14 max-w-5xl">
+          <CareerSessionVisual />
+        </div>
 
-                {/* Subtle Inner Holographic Edge Vignette */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 rounded-xl shadow-[inset_0_0_45px_rgba(5,5,8,0.88)] ring-1 ring-inset ring-[#8B5CF6]/30"
-                />
-              </div>
+        {/* Mode selection */}
+        <div className="mx-auto mt-16 max-w-4xl">
+          <p className="text-center font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-indigo-600">
+            Choose Your Path
+          </p>
+          <h2 className="mt-2 text-center font-display text-2xl font-bold text-slate-900">
+            {language === 'roman' ? 'Career ya Idea — Apni Jagah Chunein' : 'Career or Idea — pick where you are'}
+          </h2>
+          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <button
+            type="button"
+            onClick={() => handleModePick('career')}
+            className={`${CARD} flex flex-col justify-between p-5 text-left ${
+              selectedMode === 'career'
+                ? 'border-indigo-500 ring-1 ring-indigo-500'
+                : ''
+            }`}
+          >
+            <div className="flex w-full items-center justify-between gap-3">
+              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold text-indigo-600">
+                <Briefcase className="h-3.5 w-3.5" />
+                MODE A · CAREER
+              </span>
+              {selectedMode === 'career' ? (
+                <span className="grid h-5 w-5 place-items-center rounded-full bg-indigo-600">
+                  <Check className="h-3 w-3 text-white" />
+                </span>
+              ) : (
+                <span className="h-5 w-5 rounded-full border border-slate-300" />
+              )}
             </div>
+            <p className="mt-3 font-display text-base font-bold text-slate-900">
+              {language === 'roman'
+                ? 'Mujhe Career / Skill Chahiye'
+                : 'Find My Best Skill & Roadmap'}
+            </p>
+            <p className="mt-1.5 text-sm leading-relaxed text-slate-500">
+              {language === 'roman'
+                ? 'Education & Device ke mutabiq 6-month salary & skill roadmap.'
+                : 'Tailored 6-month earning & skill diagnostic roadmap.'}
+            </p>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => handleModePick('idea')}
+            className={`${CARD} flex flex-col justify-between p-5 text-left ${
+              selectedMode === 'idea'
+                ? 'border-indigo-500 ring-1 ring-indigo-500'
+                : ''
+            }`}
+          >
+            <div className="flex w-full flex-wrap items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold text-indigo-600">
+                <Lightbulb className="h-3.5 w-3.5" />
+                MODE B · IDEA
+              </span>
+              <span className="inline-flex items-center gap-1 font-mono text-[10px] font-medium text-slate-500">
+                <Lock className="h-3 w-3" />
+                100% Private
+              </span>
+            </div>
+            <p className="mt-3 font-display text-base font-bold text-slate-900">
+              {language === 'roman'
+                ? 'Mere Paas Ek Idea Hai — Check Karein'
+                : 'Validate My Business / App Idea'}
+            </p>
+            <p className="mt-1.5 text-sm leading-relaxed text-slate-500">
+              {language === 'roman'
+                ? 'Viability Score, Lean Pivot, 7-Day Test & Day-1 Action Kit.'
+                : 'Viability Score, Lean MVP Pivot, 7-Day Test & Action Kit.'}
+            </p>
+          </button>
           </div>
         </div>
       </section>
 
-      {/* VALUE BENTO GRID (4 CARDS WITH STAGGERED THICK ORBITING BEAMS) */}
-      <section className="relative mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:py-9">
-        <div
-          aria-hidden="true"
-          className="sv-section-backlight-dual pointer-events-none absolute -inset-x-6 inset-y-0 rounded-3xl"
-        />
+      {/* STATS STRIP */}
+      <section className="border-y border-slate-200 bg-slate-50">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-8 sm:px-6 lg:grid-cols-4 lg:px-8">
+          {[
+            { k: `PKR ${consultationFeePkr}`, v: 'One-time lifetime access' },
+            { k: '2 min', v: 'AI-assisted diagnostic' },
+            { k: '100%', v: 'Neutral & private' },
+            { k: 'Mobile', v: 'Laptop optional' },
+          ].map((s) => (
+            <div key={s.k}>
+              <p className="font-display text-2xl font-bold text-slate-900">{s.k}</p>
+              <p className="mt-0.5 text-xs text-slate-500">{s.v}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
-        <div className="relative z-10 mb-5 sm:mb-6 max-w-2xl">
-          <p className="font-mono text-[11px] font-extrabold uppercase tracking-[0.18em] text-grad-gold">
+      {/* VALUE GRID */}
+      <section className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-indigo-600">
             Diagnostic Architecture
           </p>
-          <h2 className="mt-1 font-display text-balance text-2xl sm:text-3xl font-extrabold tracking-tight text-[#F8FAFC]">
+          <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
             {copy.bento.sectionTitle}
           </h2>
-          <p className="mt-1.5 text-sm sm:text-base text-[#CBD5E1]">
+          <p className="mt-3 text-slate-500 sm:text-lg">
             {copy.bento.sectionSubtitle}
           </p>
         </div>
 
-        <div className="relative z-10 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
           {copy.bento.cards.map((card, idx) => {
             const icons = [Award, Smartphone, TrendingUp, GraduationCap];
             const Icon = icons[idx % icons.length];
-            const iconColors = ['text-[#FDE047]', 'text-[#C4B5FD]', 'text-[#6EE7B7]', 'text-[#FDA4AF]'];
-            const beamClasses = [
-              'beam-gold-black beam-fast',
-              'beam-violet-gold beam-med beam-rev',
-              'beam-jade-gold beam-slow',
-              'beam-rose-gold beam-xslow beam-rev',
-            ];
-            const metricGradClasses = [
-              'text-grad-gold',
-              'text-grad-violet',
-              'text-grad-jade',
-              'text-grad-rose',
+            const visuals = [
+              <MiniMatchVisual key="match" />,
+              <MiniChatVisual key="chat" />,
+              <MiniGrowthVisual key="growth" />,
+              <MiniReportVisual key="report" />,
             ];
             return (
-              <div
-                key={card.metric}
-                onMouseMove={handleSpotlightMove}
-                className={`sv-luminous-box ${beamClasses[idx % beamClasses.length]} flex flex-col justify-between rounded-2xl p-4 sm:p-5`}
-              >
-                <div className="relative z-10">
-                  <div className="mb-3.5 flex items-center justify-between">
-                    <span className={`font-mono text-xs font-extrabold ${metricGradClasses[idx % metricGradClasses.length]}`}>
-                      {card.metric}
-                    </span>
-                    <Icon className={`h-5 w-5 ${iconColors[idx % iconColors.length]}`} />
-                  </div>
-                  <h3 className="font-display text-lg font-bold text-[#F8FAFC] leading-snug">
-                    {card.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#CBD5E1]">
-                    {card.description}
-                  </p>
+              <div key={card.metric} className={`${CARD} flex flex-col p-5`}>
+                <div className="flex items-center justify-between">
+                  <span className="grid h-10 w-10 place-items-center rounded-lg bg-indigo-50">
+                    <Icon className="h-5 w-5 text-indigo-600" />
+                  </span>
+                  <span className="font-mono text-xs font-bold text-indigo-600">
+                    {card.metric}
+                  </span>
                 </div>
+                <div className="mt-5 rounded-lg border border-slate-100 bg-slate-50 p-3">
+                  {visuals[idx % visuals.length]}
+                </div>
+                <h3 className="mt-4 font-display text-base font-bold leading-snug text-slate-900">
+                  {card.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-500">
+                  {card.description}
+                </p>
               </div>
             );
           })}
         </div>
       </section>
 
-      {/* HOW IT WORKS 3-STEP TIMELINE */}
-      <section
-        id="how-it-works"
-        className="relative mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:py-9"
-      >
-        <div
-          aria-hidden="true"
-          className="sv-section-backlight-cyan pointer-events-none absolute -inset-x-6 inset-y-0 rounded-3xl"
-        />
-
-        <div className="relative z-10 mb-5 sm:mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-          <div className="max-w-2xl">
-            <p className="font-mono text-[11px] font-extrabold uppercase tracking-[0.18em] text-grad-violet">
-              3-Phase Execution Protocol
-            </p>
-            <h2 className="mt-1 font-display text-balance text-2xl sm:text-3xl font-extrabold tracking-tight text-[#F8FAFC]">
-              {copy.howItWorks.sectionTitle}
-            </h2>
-            <p className="mt-1.5 text-sm sm:text-base text-[#CBD5E1]">
-              {copy.howItWorks.sectionSubtitle}
-            </p>
+      {/* HOW IT WORKS */}
+      <section id="how-it-works" className="border-y border-slate-200 bg-slate-50">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="max-w-2xl">
+              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-indigo-600">
+                3-Phase Execution Protocol
+              </p>
+              <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+                {copy.howItWorks.sectionTitle}
+              </h2>
+              <p className="mt-3 text-slate-500 sm:text-lg">
+                {copy.howItWorks.sectionSubtitle}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => onStartCheckup(selectedMode)}
+              className="inline-flex min-h-[44px] shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-indigo-700"
+            >
+              <span>{copy.nav.startCta}</span>
+              <ArrowRight className="h-4 w-4" />
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={() => onStartCheckup(selectedMode)}
-            className="btn-prestige no-border-anim min-h-[44px] inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold whitespace-nowrap shrink-0"
-          >
-            <span>{copy.nav.startCta}</span>
-            <ArrowRight className="h-4 w-4 text-[#FDE047]" />
-          </button>
-        </div>
 
-        <div className="relative z-10 grid grid-cols-1 gap-4 md:grid-cols-3">
-          {copy.howItWorks.steps.map((step, sIdx) => {
-            const stepGradColors = ['text-grad-violet', 'text-grad-gold', 'text-grad-jade'];
-            const stepBeams = [
-              'beam-violet-gold beam-fast',
-              'beam-gold-black beam-med beam-rev',
-              'beam-jade-gold beam-slow',
-            ];
-            return (
-              <div
-                key={step.step}
-                onMouseMove={handleSpotlightMove}
-                className={`sv-luminous-box ${stepBeams[sIdx % stepBeams.length]} rounded-2xl p-4 sm:p-5`}
-              >
-                <div className="relative z-10">
-                  <div className={`font-mono text-sm font-extrabold ${stepGradColors[sIdx % stepGradColors.length]}`}>
-                    Step {step.step}
+          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
+            {copy.howItWorks.steps.map((step, idx) => {
+              const visuals = [
+                <StepCounselVisual key="counsel" />,
+                <StepMatchVisual key="match" />,
+                <StepRoadmapVisual key="roadmap" />,
+              ];
+              return (
+                <div key={step.step} className={`${CARD} flex flex-col p-5`}>
+                  <div className="flex items-center gap-2">
+                    <span className="grid h-8 w-8 place-items-center rounded-full bg-indigo-600 font-mono text-xs font-bold text-white">
+                      {step.step}
+                    </span>
+                    <span className="font-mono text-xs font-bold text-indigo-600">
+                      Step {step.step}
+                    </span>
                   </div>
-                  <h3 className="mt-2 font-display text-xl font-bold text-[#F8FAFC]">
+                  <h3 className="mt-3 font-display text-lg font-bold text-slate-900">
                     {step.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#CBD5E1]">
+                  <p className="mt-2 text-sm leading-relaxed text-slate-500">
                     {step.description}
                   </p>
+                  <div className="mt-4 rounded-lg border border-slate-100 bg-slate-50 p-3">
+                    {visuals[idx % visuals.length]}
+                  </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      {/* VERIFIED STUDENT & CHECKUP REVIEWS (ADMIN-MANAGED) */}
-      <VerifiedReviewsSection language={language} />
+      {/* PRICING */}
+      <section className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-indigo-600">
+            Simple Pricing
+          </p>
+          <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+            {language === 'roman' ? 'Ek Plan. Lifetime Clarity.' : 'One plan. Lifetime clarity.'}
+          </h2>
+          <p className="mt-3 text-slate-500 sm:text-lg">
+            {language === 'roman'
+              ? 'Koi subscription nahi, koi hidden fee nahi. Ek dafa pay karein aur apna blueprint hamesha rakhein.'
+              : 'No subscriptions. No hidden fees. Pay once and keep your blueprint forever.'}
+          </p>
+        </div>
 
-      {/* MOBILE MODE HIGHLIGHT STRIP (WITH THICK 2.5px JADE-GOLD BEAM) */}
-      <section className="relative mx-auto max-w-7xl px-4 py-5 sm:px-6 sm:py-7">
-        <div
-          aria-hidden="true"
-          className="sv-section-backlight-dual pointer-events-none absolute -inset-x-6 inset-y-0 rounded-3xl"
-        />
-
-        <div
-          onMouseMove={handleSpotlightMove}
-          className="sv-luminous-box beam-jade-gold beam-thick beam-med relative z-10 overflow-hidden rounded-2xl p-4 sm:p-6"
-        >
-          <div className="relative z-10 grid grid-cols-1 items-center gap-5 sm:gap-6 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <div className="beam-violet-gold beam-slow overflow-hidden rounded-xl bg-[#050508]">
-                <img
-                  src={ASSET_PATHS.mobilePreview}
-                  alt="Mobile-Only Career Track Smartphone Preview"
-                  referrerPolicy="no-referrer"
-                  className="h-52 w-full object-cover"
-                />
+        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+          {/* Plan card */}
+          <div className="relative overflow-hidden rounded-3xl border border-indigo-200 bg-white p-6 sm:p-8">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+              <div>
+                <div className="inline-flex items-center gap-2 rounded-full bg-indigo-50 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-indigo-600">
+                  <Zap className="h-3.5 w-3.5" />
+                  {language === 'roman' ? 'Most Popular' : 'Most Popular'}
+                </div>
+                <h3 className="mt-3 font-display text-xl font-bold text-slate-900">
+                  {language === 'roman' ? 'Lifetime Career Blueprint' : 'Lifetime Career Blueprint'}
+                </h3>
+                <p className="mt-1 text-sm text-slate-500">
+                  {language === 'roman'
+                    ? 'Confusion se clear earning plan tak — sab kuch ek plan mein.'
+                    : 'Everything you need to go from confusion to a clear earning plan.'}
+                </p>
+              </div>
+              <div className="shrink-0 sm:text-right">
+                <p className="font-display text-3xl font-bold text-slate-900">
+                  PKR {consultationFeePkr}
+                </p>
+                <p className="text-xs text-slate-500">
+                  {language === 'roman' ? 'one-time' : 'one-time'}
+                </p>
               </div>
             </div>
-            <div className="lg:col-span-7">
-              <p className="text-xs font-extrabold uppercase tracking-wider text-grad-jade">
-                {language === 'roman' ? 'Mobile-First Routing Engine' : 'Mobile-First Routing Engine'}
+
+            <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {(language === 'roman'
+                ? [
+                    'Personalized career/idea blueprint',
+                    '6-month skill & earning roadmap',
+                    'Mobile-first execution plan',
+                    'Day-1 action kit & scripts',
+                    'Lifetime access in My Vault',
+                    'Neutral, private & ad-free',
+                  ]
+                : [
+                    'Personalized career/idea blueprint',
+                    '6-month skill & earning roadmap',
+                    'Mobile-first execution plan',
+                    'Day-1 action kit & scripts',
+                    'Lifetime access in My Vault',
+                    'Neutral, private & ad-free',
+                  ]
+              ).map((feature) => (
+                <li key={feature} className="flex items-start gap-2 text-sm text-slate-600">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600" />
+                  <span>{feature}</span>
+                </li>
+              ))}
+            </ul>
+
+            <button
+              type="button"
+              onClick={() => onStartCheckup(selectedMode)}
+              className="mt-7 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-indigo-700"
+            >
+              <span>{language === 'roman' ? 'Apna Blueprint Unlock Karein' : 'Unlock My Blueprint'}</span>
+              <ArrowRight className="h-4 w-4" />
+            </button>
+            <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-slate-400">
+              <ShieldCheck className="h-3.5 w-3.5 text-indigo-500" />
+              {language === 'roman' ? 'Secure checkout · Instant access' : 'Secure checkout · Instant access'}
+            </p>
+          </div>
+
+          {/* Report preview visual */}
+          <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-indigo-500/10"
+            />
+            <p className="relative text-[11px] font-bold uppercase tracking-wider text-indigo-600">
+              {language === 'roman' ? 'Report Ke Andar' : 'Inside your report'}
+            </p>
+            <div className="relative mt-4 space-y-3">
+              <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+                <div className="flex items-center gap-4">
+                  <Ring value={88} size={64} stroke={7} />
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs font-bold text-slate-900">Career Fit Score</p>
+                    <p className="text-[11px] text-slate-500">Top match · Digital Design</p>
+                  </div>
+                </div>
+              </div>
+              <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+                <p className="text-xs font-bold text-slate-900">6-Month Roadmap</p>
+                <div className="mt-3 space-y-2">
+                  {[
+                    'Foundation skills',
+                    'Portfolio build',
+                    'Client acquisition',
+                  ].map((s, i) => (
+                    <div key={s} className="flex items-center gap-2">
+                      <span className="grid h-5 w-5 place-items-center rounded-full bg-indigo-50 text-[9px] font-bold text-indigo-600">
+                        {i + 1}
+                      </span>
+                      <span className="text-[11px] text-slate-600">{s}</span>
+                      <CheckCircle2 className="ml-auto h-3.5 w-3.5 text-indigo-500" />
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+                <p className="text-xs font-bold text-slate-900">Day-1 Action Kit</p>
+                <p className="mt-1 text-[11px] text-slate-500">
+                  Copy-paste scripts, tools list and first-week checklist.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* VERIFIED REVIEWS */}
+      <VerifiedReviewsSection language={language} />
+
+      {/* MOBILE HIGHLIGHT */}
+      <section className="border-y border-slate-200 bg-slate-50">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
+            <CareerMobileVisual />
+            <div>
+              <p className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-indigo-600">
+                <Smartphone className="h-3.5 w-3.5" />
+                Mobile-First Routing Engine
               </p>
-              <h3 className="mt-1.5 font-display text-xl sm:text-3xl font-extrabold text-[#F8FAFC]">
+              <h3 className="mt-4 font-display text-2xl font-bold text-slate-900 sm:text-3xl">
                 {language === 'roman'
                   ? 'Laptop Nahi Hai? Sirf Mobile Se PKR 35k–60k/Month Start Karein'
                   : 'No Laptop Yet? Start Earning PKR 35k–60k/Month From Your Smartphone'}
               </h3>
-              <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-[#CBD5E1]">
+              <p className="mt-3 text-slate-500 sm:text-lg">
                 {language === 'roman'
                   ? 'Interview ke Question 4 mein agar aap "Sirf Mobile Hai" batate hain toh Fatima Zara aapke liye mobile-compatible skills (Short-Form Video, Canva Brand Design, Social Commerce) select karti hai — taake aap apni pehli kamai se laptop khareed sakein.'
                   : 'When you select "Sirf Mobile Hai" in Question 4, Fatima Zara automatically isolates smartphone-executable skills like Short-Form Content, Canva Brand Kits, and Social Commerce so your first earnings fund your laptop.'}
               </p>
-              <div className="mt-4 flex flex-wrap gap-3">
-                <button
-                  type="button"
-                  onClick={() => onStartCheckup('career')}
-                  className="amber-cta no-border-anim min-h-[44px] w-full sm:w-auto rounded-xl px-5 py-3 text-sm font-extrabold text-[#050508]"
-                >
-                  <span>{copy.hero.primaryCta}</span>
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => onStartCheckup('career')}
+                className="mt-6 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-indigo-600 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-indigo-700"
+              >
+                <span>{copy.hero.primaryCta}</span>
+                <ArrowRight className="h-4 w-4" />
+              </button>
             </div>
           </div>
         </div>
       </section>
 
-      {/* FAQ ACCORDION (ALL 4 BOXES WITH THICK ORBITING BEAMS) */}
-      <section className="relative mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-8 lg:py-12">
-        <div
-          aria-hidden="true"
-          className="sv-section-backlight-cyan pointer-events-none absolute -inset-x-6 inset-y-0 rounded-3xl"
-        />
+      {/* FAQ + SUPPORT */}
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+          <div>
+            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-indigo-600">
+              Direct Answers
+            </p>
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+              {copy.faq.sectionTitle}
+            </h2>
+            <p className="mt-3 text-slate-500">
+              {language === 'roman'
+                ? 'Koi aur sawal hai? Hamari team aapki madad ke liye maujood hai.'
+                : 'Still have questions? Our team is here to help.'}
+            </p>
 
-        <p className="relative z-10 text-center font-mono text-[11px] font-extrabold uppercase tracking-[0.18em] text-grad-rose">
-          Direct Answers
-        </p>
-        <h2 className="relative z-10 mt-1 font-display text-center text-2xl sm:text-3xl font-extrabold tracking-tight text-[#F8FAFC]">
-          {copy.faq.sectionTitle}
-        </h2>
-
-        <div className="relative z-10 mt-5 sm:mt-6 space-y-3">
-          {copy.faq.items.map((item, idx) => {
-            const isOpen = openFaqIndex === idx;
-            const faqBeam =
-              idx % 2 === 0
-                ? 'beam-gold-black beam-med'
-                : 'beam-violet-gold beam-slow beam-rev';
-            return (
-              <div
-                key={item.question}
-                onMouseMove={handleSpotlightMove}
-                className={`sv-luminous-box ${faqBeam} overflow-hidden rounded-2xl`}
+            <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-5">
+              <span className="grid h-10 w-10 place-items-center rounded-lg bg-indigo-50">
+                <LifeBuoy className="h-5 w-5 text-indigo-600" />
+              </span>
+              <p className="mt-3 font-display text-sm font-bold text-slate-900">
+                Help &amp; Support
+              </p>
+              <p className="mt-1 text-sm text-slate-500">
+                {language === 'roman'
+                  ? 'WhatsApp ya support form se rabta karein.'
+                  : 'Reach us on WhatsApp or the support form.'}
+              </p>
+              <button
+                type="button"
+                onClick={() => onOpenSupport?.()}
+                className="mt-4 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50"
               >
-                <button
-                  type="button"
-                  onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                  aria-expanded={isOpen}
-                  className="relative z-10 flex min-h-[52px] w-full items-center justify-between gap-4 px-5 py-4 text-left"
-                >
-                  <span className="font-display text-sm sm:text-base font-bold text-[#F8FAFC]">
-                    {item.question}
-                  </span>
-                  <ChevronDown
-                    className={`h-5 w-5 shrink-0 text-[#FDE047] transition-transform duration-200 ${
-                      isOpen ? 'rotate-180' : ''
-                    }`}
-                  />
-                </button>
-                {isOpen && (
-                  <div className="relative z-10 border-t border-white/[0.08] px-5 py-3.5 text-sm leading-relaxed text-[#CBD5E1]">
-                    {item.answer}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
+                <LifeBuoy className="h-4 w-4 text-indigo-600" />
+                <span>Contact Support</span>
+              </button>
+            </div>
+          </div>
 
-        <div className="relative z-10 mt-6 flex justify-center">
-          <button
-            type="button"
-            onClick={() => onOpenSupport?.()}
-            className="btn-prestige no-border-anim inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-xs sm:text-sm font-bold text-[#F8FAFC]"
-          >
-            <LifeBuoy className="h-4 w-4 text-[#38BDF8]" />
-            <span>Help &amp; Support</span>
-          </button>
+          <div className="space-y-3">
+            {copy.faq.items.map((item, idx) => {
+              const isOpen = openFaqIndex === idx;
+              return (
+                <div
+                  key={item.question}
+                  className="overflow-hidden rounded-xl border border-slate-200 bg-white"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
+                    aria-expanded={isOpen}
+                    className="flex min-h-[56px] w-full items-center justify-between gap-4 px-5 py-4 text-left"
+                  >
+                    <span className="font-display text-sm font-semibold text-slate-900 sm:text-base">
+                      {item.question}
+                    </span>
+                    <ChevronDown
+                      className={`h-5 w-5 shrink-0 text-indigo-600 transition-transform duration-200 ${
+                        isOpen ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+                  {isOpen && (
+                    <div className="border-t border-slate-100 px-5 py-4 text-sm leading-relaxed text-slate-500">
+                      {item.answer}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* FINAL CTA */}
+      <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
+        <div className="relative overflow-hidden rounded-3xl bg-indigo-600 px-6 py-12 text-center sm:px-12 sm:py-16">
+          <div
+            aria-hidden="true"
+            className="sv-blob-left pointer-events-none absolute -left-16 -top-16 h-56 w-56 rounded-full bg-white/10"
+          />
+          <div
+            aria-hidden="true"
+            className="sv-blob-right pointer-events-none absolute -bottom-20 -right-10 h-64 w-64 rounded-full bg-white/10"
+          />
+          <div className="relative mx-auto max-w-2xl">
+            <div className="mx-auto flex w-fit items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold text-white">
+              <ShieldCheck className="h-3.5 w-3.5" />
+              {language === 'roman' ? 'Neutral • Private • Mobile-First' : 'Neutral • Private • Mobile-First'}
+            </div>
+            <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              {language === 'roman'
+                ? 'Aaj Hi Apna Career Blueprint Unlock Karein'
+                : 'Unlock Your Career Blueprint Today'}
+            </h2>
+            <p className="mt-3 text-indigo-100">
+              {language === 'roman'
+                ? 'Sirf PKR ' +
+                  consultationFeePkr +
+                  ' mein lifetime access, personalized roadmap aur Day-1 action kit.'
+                : 'Get lifetime access, a personalized roadmap, and a Day-1 action kit for just PKR ' +
+                  consultationFeePkr +
+                  '.'}
+            </p>
+            <button
+              type="button"
+              onClick={() => onStartCheckup(selectedMode)}
+              className="sv-keep-light mt-6 inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-white px-7 py-3 text-sm font-semibold text-[#4338CA] transition-colors hover:bg-[#EEF2FF]"
+            >
+              <span>{copy.hero.primaryCta}</span>
+              <ArrowRight className="h-4 w-4" />
+            </button>
+          </div>
         </div>
       </section>
     </div>

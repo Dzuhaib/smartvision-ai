@@ -9,6 +9,7 @@ import {
   LifeBuoy,
   Loader2,
   QrCode,
+  RefreshCw,
   ShieldCheck,
   Smartphone,
   Upload,
@@ -111,6 +112,7 @@ export const PaywallModal: React.FC<PaywallModalProps> = ({
 
   const [status, setStatus] = useState<'idle' | 'submitting' | 'submitted'>('idle');
   const [formError, setFormError] = useState<string | null>(null);
+  const [isRefreshingAccounts, setIsRefreshingAccounts] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const paywallAudioRef = useRef<HTMLAudioElement | null>(null);
@@ -134,6 +136,18 @@ export const PaywallModal: React.FC<PaywallModalProps> = ({
     }
   };
 
+  const refreshPaymentAccounts = async () => {
+    setIsRefreshingAccounts(true);
+    try {
+      const remoteSettings = await telemetryStore.fetchLivePaymentAccountSettings();
+      if (remoteSettings) setLiveSettings(remoteSettings);
+      const remoteAccounts = await telemetryStore.fetchActivePaymentAccounts();
+      setActiveAccounts(remoteAccounts);
+    } finally {
+      setIsRefreshingAccounts(false);
+    }
+  };
+
   // Sync active payment accounts & Supabase app_settings when modal opens or admin updates
   useEffect(() => {
     let mounted = true;
@@ -149,6 +163,11 @@ export const PaywallModal: React.FC<PaywallModalProps> = ({
       void telemetryStore.fetchLivePaymentAccountSettings().then((remote) => {
         if (remote && mounted) {
           setLiveSettings(remote);
+        }
+      });
+      void telemetryStore.fetchActivePaymentAccounts().then((remoteList) => {
+        if (mounted) {
+          setActiveAccounts(remoteList);
         }
       });
     }
@@ -458,11 +477,11 @@ export const PaywallModal: React.FC<PaywallModalProps> = ({
               <img
                 src="/smart-vision-logo.png"
                 alt="Smart Vision AI"
-                className="w-10 h-10 shrink-0 rounded-full object-cover border border-amber-400/50 shadow-[0_0_15px_rgba(245,158,11,0.35)]"
+                className="w-10 h-10 shrink-0 rounded-full object-cover border border-amber-indigo-400/50 shadow-[0_0_15px_rgba(129,140,248,0.35)]"
               />
               <div className="min-w-0">
-                <div className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#FEF08A]">
-                  <ShieldCheck className="h-3.5 w-3.5 text-[#F59E0B]" />
+                <div className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#C7D2FE]">
+                  <ShieldCheck className="h-3.5 w-3.5 text-[#818CF8]" />
                   <span>Manual Wallet Verification · Anti-Fraud Protected</span>
                 </div>
                 <h2
@@ -471,13 +490,13 @@ export const PaywallModal: React.FC<PaywallModalProps> = ({
                 >
                   {isIdeaMode ? (
                     <>
-                      <span className="text-[#10B981]">Smart Vision</span> — Idea Validation
-                      Unlock <span className="text-[#FEF08A]">• PKR {feePkr}</span>
+                      <span className="text-[#818CF8]">Smart Vision</span> — Idea Validation
+                      Unlock <span className="text-[#C7D2FE]">• PKR {feePkr}</span>
                     </>
                   ) : (
                     <>
                       <span className="text-grad-gold">Smart Vision AI Counselor</span> — Deep
-                      Assessment Unlock <span className="text-[#6EE7B7]">• PKR {feePkr}</span>
+                      Assessment Unlock <span className="text-[#A5B4FC]">• PKR {feePkr}</span>
                     </>
                   )}
                 </h2>
@@ -501,10 +520,10 @@ export const PaywallModal: React.FC<PaywallModalProps> = ({
               {isIdeaMode ? (
                 <div className="beam-jade-gold sv-surface-elevated rounded-xl bg-[#0C0B14] p-4 sm:p-5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center rounded-md border border-[#F59E0B]/50 bg-[#F59E0B]/15 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wide text-[#FEF08A]">
+                    <span className="inline-flex items-center rounded-md border border-[#818CF8]/50 bg-[#818CF8]/15 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wide text-[#C7D2FE]">
                       Idea Check
                     </span>
-                    <span className="rounded-md border border-[#F59E0B]/45 bg-[#F59E0B]/15 px-2.5 py-0.5 font-mono text-[11px] font-extrabold text-[#FEF08A]">
+                    <span className="rounded-md border border-[#818CF8]/45 bg-[#818CF8]/15 px-2.5 py-0.5 font-mono text-[11px] font-extrabold text-[#C7D2FE]">
                       PKR {feePkr} One-Time Fee
                     </span>
                   </div>
@@ -518,7 +537,7 @@ export const PaywallModal: React.FC<PaywallModalProps> = ({
                       '8-Module Bilingual Decision Blueprint',
                     ].map((item) => (
                       <li key={item} className="flex items-start gap-2 text-xs text-[#F8FAFC]">
-                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#10B981]" />
+                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#818CF8]" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -530,14 +549,14 @@ export const PaywallModal: React.FC<PaywallModalProps> = ({
                     <p className="font-display text-sm font-bold text-[#F8FAFC]">
                       {copy.includesTitle.replace(/\b(499|99)\b/, String(feePkr))}
                     </p>
-                    <span className="rounded-md border border-[#F59E0B]/45 bg-[#F59E0B]/15 px-2.5 py-0.5 font-mono text-[11px] font-extrabold text-[#FEF08A]">
+                    <span className="rounded-md border border-[#818CF8]/45 bg-[#818CF8]/15 px-2.5 py-0.5 font-mono text-[11px] font-extrabold text-[#C7D2FE]">
                       PKR {feePkr} One-Time Fee
                     </span>
                   </div>
                   <ul className="mt-3 space-y-2">
                     {copy.includes.map((item) => (
                       <li key={item} className="flex items-start gap-2 text-xs text-[#F8FAFC]">
-                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#10B981]" />
+                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#818CF8]" />
                         <span>{item.replace('1,000', vipDiscountPkr.toLocaleString())}</span>
                       </li>
                     ))}
@@ -549,25 +568,25 @@ export const PaywallModal: React.FC<PaywallModalProps> = ({
               )}
 
               {/* How Manual Verification Works */}
-              <div className="rounded-xl border border-[#F59E0B]/25 bg-[#0C0B14]/90 p-4 space-y-2">
-                <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#FEF08A]">
+              <div className="rounded-xl border border-[#818CF8]/25 bg-[#0C0B14]/90 p-4 space-y-2">
+                <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C7D2FE]">
                   {isRoman ? '3 Aasan Marahal (Manual Verification)' : '3 Simple Steps'}
                 </p>
                 <ol className="space-y-1.5 text-xs text-[#CBD5E1]">
                   <li>
-                    <span className="font-bold text-[#FDE047]">1.</span>{' '}
+                    <span className="font-bold text-[#A5B4FC]">1.</span>{' '}
                     {isRoman
                       ? `Wallet select karein aur PKR ${feePkr} send karein (Number copy karein ya QR scan karein).`
                       : `Select a wallet tab and send PKR ${feePkr} (Copy number or scan QR).`}
                   </li>
                   <li>
-                    <span className="font-bold text-[#FDE047]">2.</span>{' '}
+                    <span className="font-bold text-[#A5B4FC]">2.</span>{' '}
                     {isRoman
                       ? 'Sender Name/Number, TID aur asli payment screenshot upload karein.'
                       : 'Enter Sender Name/Number, TID, and upload your payment screenshot.'}
                   </li>
                   <li>
-                    <span className="font-bold text-[#10B981]">3.</span>{' '}
+                    <span className="font-bold text-[#818CF8]">3.</span>{' '}
                     {isRoman
                       ? 'Apna interview mukammal karein — Admin approval aur 10-min Audit ke baad report My Vault mein unlock ho jayegi.'
                       : 'Finish your interview — report unlocks in My Vault once Admin approves & 10-min audit finishes.'}
@@ -584,25 +603,44 @@ export const PaywallModal: React.FC<PaywallModalProps> = ({
                     ? `1. Wallet / Account Chunein (PKR ${feePkr})`
                     : `1. Select Active Payment Account (PKR ${feePkr})`}
                 </p>
-                <span className="rounded-md border border-[#10B981]/40 bg-[#10B981]/15 px-2 py-0.5 font-mono text-[10px] font-bold text-[#6EE7B7]">
+                <span className="rounded-md border border-[#818CF8]/40 bg-[#818CF8]/15 px-2 py-0.5 font-mono text-[10px] font-bold text-[#A5B4FC]">
                   PKR {feePkr} One-Time Fee
                 </span>
               </div>
 
               {/* Dynamic Active Account Tabs */}
               {displayAccounts.length === 0 ? (
-                <div className="mt-4 rounded-xl border border-amber-500/45 bg-amber-500/10 p-4 space-y-3">
-                  <p className="text-xs font-bold text-[#FEF08A]">
-                    No active payment account is currently displayed. Contact our Help &amp; Support Center for live wallet details.
+                <div className="mt-4 rounded-xl border border-amber-indigo-500/45 bg-amber-indigo-500/10 p-4 space-y-3">
+                  <p className="text-xs font-bold text-[#C7D2FE]">
+                    {isRoman
+                      ? 'Is waqt koi active payment account load nahi hua. Agar admin ne account add kiya hai to neeche Refresh dabayein, warna Help & Support se live wallet details lein.'
+                      : 'No active payment account loaded right now. If an admin has configured one, tap Refresh below; otherwise get live wallet details from Help & Support.'}
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => onOpenSupport?.()}
-                    className="btn-jade-dark no-border-anim inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-extrabold"
-                  >
-                    <LifeBuoy className="h-4 w-4 text-[#38BDF8]" />
-                    <span>Open Help &amp; Support Center</span>
-                  </button>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => void refreshPaymentAccounts()}
+                      disabled={isRefreshingAccounts}
+                      className="btn-prestige no-border-anim inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-extrabold disabled:opacity-60"
+                    >
+                      {isRefreshingAccounts ? (
+                        <Loader2 className="h-4 w-4 animate-spin text-[#C7D2FE]" />
+                      ) : (
+                        <RefreshCw className="h-4 w-4 text-[#C7D2FE]" />
+                      )}
+                      <span>
+                        {isRefreshingAccounts ? 'Checking...' : 'Refresh Accounts'}
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onOpenSupport?.()}
+                      className="btn-jade-dark no-border-anim inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-extrabold"
+                    >
+                      <LifeBuoy className="h-4 w-4 text-[#818CF8]" />
+                      <span>Open Help &amp; Support Center</span>
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <>
@@ -624,8 +662,8 @@ export const PaywallModal: React.FC<PaywallModalProps> = ({
                           }}
                           className={`no-border-anim flex-1 min-w-[105px] rounded-xl border px-3 py-2.5 text-center text-xs font-bold transition-all ${
                             active
-                              ? 'border-[#F59E0B] bg-gradient-to-r from-[#F59E0B]/25 via-[#F59E0B]/15 to-[#D97706]/20 text-[#FEF08A] shadow-[0_0_20px_rgba(245,158,11,0.22)]'
-                              : 'border-white/[0.08] bg-[#050508] text-[#94A3B8] hover:border-[#F59E0B]/35 hover:text-white'
+                              ? 'border-[#818CF8] bg-gradient-to-r from-[#818CF8]/25 via-[#818CF8]/15 to-[#6366F1]/20 text-[#C7D2FE] shadow-[0_0_20px_rgba(129,140,248,0.22)]'
+                              : 'border-white/[0.08] bg-[#050508] text-[#94A3B8] hover:border-[#818CF8]/35 hover:text-white'
                           }`}
                         >
                           <span className="truncate block">{acc.walletName}</span>
@@ -636,14 +674,14 @@ export const PaywallModal: React.FC<PaywallModalProps> = ({
 
                   {/* Selected Account Details + QR Code */}
                   {selectedAccount && (
-                    <div className="mt-3.5 rounded-xl border border-[#F59E0B]/35 bg-[#050508] p-3.5 sm:p-4">
+                    <div className="mt-3.5 rounded-xl border border-[#818CF8]/35 bg-[#050508] p-3.5 sm:p-4">
                       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                         <div className="min-w-0 flex-1 space-y-2">
                           <div className="flex items-center gap-2">
-                            <span className="no-border-anim rounded bg-[#F59E0B]/20 px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-[#FEF08A]">
+                            <span className="no-border-anim rounded bg-[#818CF8]/20 px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-[#C7D2FE]">
                               {selectedAccount.walletName}
                             </span>
-                            <span className="font-mono text-[10px] text-[#6EE7B7]">
+                            <span className="font-mono text-[10px] text-[#A5B4FC]">
                               PKR {feePkr}
                             </span>
                           </div>
@@ -662,7 +700,7 @@ export const PaywallModal: React.FC<PaywallModalProps> = ({
                               Account Number / IBAN
                             </p>
                             <div className="mt-1 flex flex-wrap items-center gap-2">
-                              <span className="rounded-lg border border-white/[0.1] bg-[#0C0B14] px-2.5 py-1.5 font-mono text-sm font-extrabold tracking-wide text-[#FEF08A]">
+                              <span className="rounded-lg border border-white/[0.1] bg-[#0C0B14] px-2.5 py-1.5 font-mono text-sm font-extrabold tracking-wide text-[#C7D2FE]">
                                 {selectedAccount.accountNumber}
                               </span>
                               <button
@@ -689,7 +727,7 @@ export const PaywallModal: React.FC<PaywallModalProps> = ({
                         {/* Scannable QR Code Frame */}
                         <div className="shrink-0 flex flex-col items-center">
                           {selectedAccount.qrCodeDataUrl ? (
-                            <div className="overflow-hidden rounded-xl border border-[#F59E0B]/45 bg-white p-1.5 shadow-[0_0_20px_rgba(245,158,11,0.18)]">
+                            <div className="sv-keep-light overflow-hidden rounded-xl border border-[#818CF8]/45 bg-white p-1.5 shadow-[0_0_20px_rgba(129,140,248,0.18)]">
                               <img
                                 src={selectedAccount.qrCodeDataUrl}
                                 alt={`${selectedAccount.walletName} QR Code`}
@@ -697,8 +735,8 @@ export const PaywallModal: React.FC<PaywallModalProps> = ({
                               />
                             </div>
                           ) : (
-                            <div className="flex h-24 w-24 flex-col items-center justify-center rounded-xl border border-dashed border-[#F59E0B]/40 bg-[#0C0B14] p-2 text-center">
-                              <QrCode className="h-8 w-8 text-[#F59E0B]/80" />
+                            <div className="flex h-24 w-24 flex-col items-center justify-center rounded-xl border border-dashed border-[#818CF8]/40 bg-[#0C0B14] p-2 text-center">
+                              <QrCode className="h-8 w-8 text-[#818CF8]/80" />
                               <span className="mt-1 font-mono text-[9px] font-semibold text-[#94A3B8]">
                                 {selectedAccount.walletName} QR
                               </span>
@@ -717,7 +755,7 @@ export const PaywallModal: React.FC<PaywallModalProps> = ({
               {/* Status States or Proof Form */}
               {status === 'submitting' ? (
                 <div className="mt-6 flex flex-col items-center justify-center py-8 text-center">
-                  <Loader2 className="h-9 w-9 animate-spin text-[#F59E0B]" />
+                  <Loader2 className="h-9 w-9 animate-spin text-[#818CF8]" />
                   <p className="mt-3 font-display text-sm font-bold text-[#F8FAFC]">
                     {isRoman
                       ? `Aapka PKR ${feePkr} Payment Proof Verify Queue mein Save Ho Raha Hai...`
@@ -725,14 +763,14 @@ export const PaywallModal: React.FC<PaywallModalProps> = ({
                   </p>
                 </div>
               ) : status === 'submitted' ? (
-                <div className="mt-6 flex flex-col items-center justify-center rounded-xl border border-[#10B981]/45 bg-[#10B981]/15 px-4 py-8 text-center">
-                  <CheckCircle2 className="h-10 w-10 text-[#10B981]" />
+                <div className="mt-6 flex flex-col items-center justify-center rounded-xl border border-[#818CF8]/45 bg-[#818CF8]/15 px-4 py-8 text-center">
+                  <CheckCircle2 className="h-10 w-10 text-[#818CF8]" />
                   <p className="mt-3 font-display text-sm font-bold text-[#F8FAFC]">
                     {isRoman
                       ? 'Payment Verification Pending'
                       : 'Payment Verification Pending'}
                   </p>
-                  <p className="mt-1 text-xs text-[#6EE7B7]">
+                  <p className="mt-1 text-xs text-[#A5B4FC]">
                     {isRoman
                       ? 'Admin verification ke baad aapka assessment unlock ho jayega.'
                       : 'Your assessment unlocks after an admin verifies the payment.'}
@@ -740,8 +778,8 @@ export const PaywallModal: React.FC<PaywallModalProps> = ({
                 </div>
               ) : (
                 <form onSubmit={(e) => void handleManualProofSubmit(e)} className="mt-4 space-y-3.5">
-                  <div className="flex items-start gap-2.5 rounded-xl border border-amber-500/45 bg-amber-500/10 px-3.5 py-2.5 text-[11px] font-semibold text-amber-100">
-                    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+                  <div className="flex items-start gap-2.5 rounded-xl border border-amber-indigo-500/45 bg-amber-indigo-500/10 px-3.5 py-2.5 text-[11px] font-semibold text-amber-indigo-100">
+                    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-indigo-400" />
                     <span>
                       Alert: Edited ya fake payment screenshot upload karne par aapki report permanently block aur number blacklist kar diya jayega.
                     </span>
@@ -772,7 +810,7 @@ export const PaywallModal: React.FC<PaywallModalProps> = ({
                           if (formError) setFormError(null);
                         }}
                         placeholder="03001234567"
-                        className="h-10 w-full rounded-lg border border-white/[0.12] bg-[#050508] pl-9 pr-3 font-mono text-xs text-white placeholder-[#94A3B8]/50 focus:border-[#F59E0B] focus:outline-none"
+                        className="h-10 w-full rounded-lg border border-white/[0.12] bg-[#050508] pl-9 pr-3 font-mono text-xs text-white placeholder-[#94A3B8]/50 focus:border-[#818CF8] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -786,7 +824,7 @@ export const PaywallModal: React.FC<PaywallModalProps> = ({
                       <span className="text-rose-400">*</span>
                     </label>
                     <div className="relative mt-1.5">
-                      <Hash className="absolute left-3 top-3 h-4 w-4 text-[#F59E0B]" />
+                      <Hash className="absolute left-3 top-3 h-4 w-4 text-[#818CF8]" />
                       <input
                         type="text"
                         required
@@ -796,7 +834,7 @@ export const PaywallModal: React.FC<PaywallModalProps> = ({
                           if (formError) setFormError(null);
                         }}
                         placeholder="e.g. 94820194812"
-                        className="h-10 w-full rounded-lg border border-white/[0.12] bg-[#050508] pl-9 pr-3 font-mono text-xs uppercase text-white placeholder-[#94A3B8]/50 focus:border-[#F59E0B] focus:outline-none"
+                        className="h-10 w-full rounded-lg border border-white/[0.12] bg-[#050508] pl-9 pr-3 font-mono text-xs uppercase text-white placeholder-[#94A3B8]/50 focus:border-[#818CF8] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -820,14 +858,14 @@ export const PaywallModal: React.FC<PaywallModalProps> = ({
                     />
 
                     {screenshotDataUrl ? (
-                      <div className="mt-1.5 flex items-center gap-3 rounded-xl border border-[#10B981]/45 bg-[#050508] p-3">
+                      <div className="mt-1.5 flex items-center gap-3 rounded-xl border border-[#818CF8]/45 bg-[#050508] p-3">
                         <img
                           src={screenshotDataUrl}
                           alt="Payment Screenshot Preview"
                           className="h-16 w-16 shrink-0 rounded-lg border border-white/[0.12] object-cover"
                         />
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-xs font-bold text-[#6EE7B7]">
+                          <p className="truncate text-xs font-bold text-[#A5B4FC]">
                             Screenshot Ready ✓
                           </p>
                           <p className="truncate font-mono text-[10px] text-[#94A3B8]">
@@ -868,20 +906,20 @@ export const PaywallModal: React.FC<PaywallModalProps> = ({
                         }}
                         className={`mt-1.5 flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed px-4 py-5 text-center transition-colors ${
                           isDragActive
-                            ? 'border-[#F59E0B] bg-[#F59E0B]/10'
-                            : 'border-[#F59E0B]/40 bg-[#050508] hover:border-[#F59E0B]/80'
+                            ? 'border-[#818CF8] bg-[#818CF8]/10'
+                            : 'border-[#818CF8]/40 bg-[#050508] hover:border-[#818CF8]/80'
                         }`}
                       >
                         {isHashingFile ? (
                           <>
-                            <Loader2 className="h-6 w-6 animate-spin text-[#F59E0B]" />
-                            <p className="mt-2 text-xs font-semibold text-[#FEF08A]">
+                            <Loader2 className="h-6 w-6 animate-spin text-[#818CF8]" />
+                            <p className="mt-2 text-xs font-semibold text-[#C7D2FE]">
                               Checking Anti-Fraud Fingerprint...
                             </p>
                           </>
                         ) : (
                           <>
-                            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#F59E0B]/35 bg-[#F59E0B]/12 text-[#FEF08A]">
+                            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#818CF8]/35 bg-[#818CF8]/12 text-[#C7D2FE]">
                               <ImagePlus className="h-5 w-5" />
                             </div>
                             <p className="mt-2 text-xs font-bold text-white">
@@ -890,7 +928,7 @@ export const PaywallModal: React.FC<PaywallModalProps> = ({
                                 : 'Tap or drag & drop payment screenshot here'}
                             </p>
                             <p className="mt-0.5 flex items-center gap-1 text-[10px] text-[#94A3B8]">
-                              <Upload className="h-3 w-3 text-[#F59E0B]" />
+                              <Upload className="h-3 w-3 text-[#818CF8]" />
                               <span>JPG, PNG, WebP supported · SHA-256 Protected</span>
                             </p>
                           </>
@@ -910,9 +948,25 @@ export const PaywallModal: React.FC<PaywallModalProps> = ({
                     </div>
                   )}
 
+                  {!selectedAccount && (
+                    <div className="flex items-start gap-2.5 rounded-xl border border-amber-indigo-500/40 bg-amber-indigo-500/10 px-3.5 py-2.5 text-[11px] font-semibold text-[#C7D2FE]">
+                      <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#818CF8]" />
+                      <span>
+                        {isRoman
+                          ? 'Submit button tab tak band hai jab tak active payment account load na ho. Upar Refresh dabayein ya Help & Support se rabta karein.'
+                          : 'The submit button stays disabled until an active payment account loads. Tap Refresh above or contact Help & Support.'}
+                      </span>
+                    </div>
+                  )}
+
                   <button
                     type="submit"
                     disabled={isHashingFile || !selectedAccount}
+                    title={
+                      !selectedAccount
+                        ? 'No active payment account loaded'
+                        : undefined
+                    }
                     className="amber-cta no-border-anim flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3.5 text-xs sm:text-sm font-extrabold text-[#050508] disabled:opacity-50"
                   >
                     <ShieldCheck className="h-4 w-4 shrink-0" />
@@ -939,7 +993,7 @@ export const PaywallModal: React.FC<PaywallModalProps> = ({
               onClick={() => onOpenSupport?.()}
               className="btn-prestige no-border-anim inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold"
             >
-              <LifeBuoy className="h-3.5 w-3.5 text-[#38BDF8]" />
+              <LifeBuoy className="h-3.5 w-3.5 text-[#818CF8]" />
               <span>Payment Help / Receipt Issue? Help &amp; Support</span>
             </button>
           </div>

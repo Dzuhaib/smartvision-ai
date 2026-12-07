@@ -138,15 +138,15 @@ export const ViralGrowthArsenal: React.FC<ViralGrowthArsenalProps> = ({
     ctx.fillRect(0, 0, 960, 540);
 
     // Liquid Gold border
-    ctx.strokeStyle = '#F59E0B';
+    ctx.strokeStyle = '#818CF8';
     ctx.lineWidth = 4;
     ctx.strokeRect(24, 24, 912, 492);
 
-    ctx.fillStyle = '#FEF08A';
+    ctx.fillStyle = '#C7D2FE';
     ctx.font = 'bold 20px sans-serif';
     ctx.fillText('VERIFIED BY SMART VISION AI · COUNSELOR FATIMA ZARA', 60, 82);
 
-    ctx.fillStyle = '#6EE7B7';
+    ctx.fillStyle = '#A5B4FC';
     ctx.font = 'bold 26px monospace';
     ctx.fillText(
       counselorMode === 'idea' ? 'FOUNDER IDEA DNA CARD' : 'VERIFIED CAREER DNA CARD',
@@ -160,7 +160,7 @@ export const ViralGrowthArsenal: React.FC<ViralGrowthArsenalProps> = ({
       headlineTitle.length > 40 ? `${headlineTitle.slice(0, 40)}...` : headlineTitle;
     ctx.fillText(clippedTitle, 60, 225);
 
-    ctx.fillStyle = '#10B981';
+    ctx.fillStyle = '#818CF8';
     ctx.font = 'bold 32px monospace';
     ctx.fillText(scoreLabel, 60, 285);
 
@@ -172,7 +172,7 @@ export const ViralGrowthArsenal: React.FC<ViralGrowthArsenalProps> = ({
     ctx.font = '20px monospace';
     ctx.fillText(`VIP Scholarship Code: ${voucherCode}`, 60, 415);
 
-    ctx.fillStyle = '#F59E0B';
+    ctx.fillStyle = '#818CF8';
     ctx.font = 'bold 20px sans-serif';
     ctx.fillText(`Join via: smartvision.pk/?ref=${viral.referralCode}`, 60, 468);
 
@@ -245,7 +245,7 @@ export const ViralGrowthArsenal: React.FC<ViralGrowthArsenalProps> = ({
   return (
     <section className="space-y-6">
       <div>
-        <p className="font-mono text-xs font-bold text-[#C4B5FD]">
+        <p className="font-mono text-xs font-bold text-[#A5B4FC]">
           VIRAL GROWTH &amp; RETENTION ARSENAL
         </p>
         <h2 className="mt-1 font-display text-xl sm:text-2xl font-extrabold text-white print-text-dark">
@@ -260,11 +260,11 @@ export const ViralGrowthArsenal: React.FC<ViralGrowthArsenalProps> = ({
         <div className="sv-surface-card beam-violet-gold beam-thick beam-slow print-surface rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
           <div className="relative z-10">
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-[#C4B5FD]">
-                <Users className="h-4 w-4 text-[#8B5CF6]" />
+              <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-[#A5B4FC]">
+                <Users className="h-4 w-4 text-[#6366F1]" />
                 <span>A. ANONYMOUS FRIEND POLL</span>
               </span>
-              <span className="font-mono text-xs font-bold text-[#6EE7B7]">
+              <span className="font-mono text-xs font-bold text-[#A5B4FC]">
                 {totalVotes} Votes
               </span>
             </div>
@@ -279,21 +279,21 @@ export const ViralGrowthArsenal: React.FC<ViralGrowthArsenalProps> = ({
                 : 'Send this anonymous poll link on WhatsApp—friends vote honestly without bias and discover Fatima Zara at the bottom.'}
             </p>
 
-            <div className="mt-4 rounded-xl border border-white/[0.08] bg-[#050508] p-3 font-mono text-xs text-[#C4B5FD] truncate">
+            <div className="mt-4 rounded-xl border border-white/[0.08] bg-[#050508] p-3 font-mono text-xs text-[#A5B4FC] truncate">
               {pollUrl}
             </div>
 
             {totalVotes > 0 && (
               <div className="mt-4 space-y-1.5">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-[#6EE7B7] font-semibold">
+                  <span className="text-[#A5B4FC] font-semibold">
                     Yes, I&apos;d Buy / Support ({viral.pollVotesYes})
                   </span>
                   <span className="font-mono text-white">{yesPct}%</span>
                 </div>
                 <div className="h-2 w-full overflow-hidden rounded-full bg-white/[0.08]">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#10B981] to-[#FDE047]"
+                    className="h-full rounded-full bg-gradient-to-r from-[#818CF8] to-[#A5B4FC]"
                     style={{ width: `${yesPct}%` }}
                   />
                 </div>
@@ -307,7 +307,7 @@ export const ViralGrowthArsenal: React.FC<ViralGrowthArsenalProps> = ({
               onClick={() => void handleActivateOrCopyPoll()}
               className="btn-prestige inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-bold"
             >
-              {copiedPoll ? <Check className="h-3.5 w-3.5 text-[#10B981]" /> : <Copy className="h-3.5 w-3.5 text-[#FDE047]" />}
+              {copiedPoll ? <Check className="h-3.5 w-3.5 text-[#818CF8]" /> : <Copy className="h-3.5 w-3.5 text-[#A5B4FC]" />}
               <span>{copiedPoll ? 'Poll Link Copied!' : 'Copy Poll Link'}</span>
             </button>
             <button
@@ -324,9 +324,9 @@ export const ViralGrowthArsenal: React.FC<ViralGrowthArsenalProps> = ({
                 setModalVoted(null);
                 setIsPollModalOpen(true);
               }}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/[0.12] bg-[#050508] px-3 py-2.5 text-xs font-semibold text-white hover:border-[#F59E0B]/60"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/[0.12] bg-[#050508] px-3 py-2.5 text-xs font-semibold text-white hover:border-[#818CF8]/60"
             >
-              <Sparkles className="h-3.5 w-3.5 text-[#FDE047]" />
+              <Sparkles className="h-3.5 w-3.5 text-[#A5B4FC]" />
               <span>Preview &amp; Vote</span>
             </button>
           </div>
@@ -336,18 +336,18 @@ export const ViralGrowthArsenal: React.FC<ViralGrowthArsenalProps> = ({
         <div className="sv-surface-card beam-gold-black beam-thick beam-slow beam-rev sv-metallic-sweep print-surface rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
           <div className="relative z-10">
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-[#FEF08A]">
-                <Award className="h-4 w-4 text-[#F59E0B]" />
+              <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-[#C7D2FE]">
+                <Award className="h-4 w-4 text-[#818CF8]" />
                 <span>B. VERIFIED DNA BADGE</span>
               </span>
-              <span className="rounded-md border border-[#10B981]/30 bg-[#10B981]/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#6EE7B7]">
+              <span className="rounded-md border border-[#818CF8]/30 bg-[#818CF8]/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#A5B4FC]">
                 Verified by Smart Vision AI
               </span>
             </div>
 
             {/* Luxury Mini DNA Card Preview */}
-            <div className="mt-4 rounded-xl border border-[#F59E0B]/40 bg-gradient-to-br from-[#131120] via-[#050508] to-[#1A1308] p-4 shadow-[0_0_25px_rgba(245,158,11,0.12)]">
-              <div className="flex items-center justify-between text-[10px] font-mono text-[#FEF08A]">
+            <div className="mt-4 rounded-xl border border-[#818CF8]/40 bg-gradient-to-br from-[#131120] via-[#050508] to-[#1A1308] p-4 shadow-[0_0_25px_rgba(129,140,248,0.12)]">
+              <div className="flex items-center justify-between text-[10px] font-mono text-[#C7D2FE]">
                 <span>COUNSELOR FATIMA ZARA · VERIFIED</span>
                 <span>{voucherCode}</span>
               </div>
@@ -358,7 +358,7 @@ export const ViralGrowthArsenal: React.FC<ViralGrowthArsenalProps> = ({
                 <span className="text-[#E2E8F0]">
                   {studentName} · {city}
                 </span>
-                <span className="font-mono font-bold text-[#6EE7B7]">
+                <span className="font-mono font-bold text-[#A5B4FC]">
                   {scoreLabel}
                 </span>
               </div>
@@ -373,12 +373,12 @@ export const ViralGrowthArsenal: React.FC<ViralGrowthArsenalProps> = ({
             >
               {copiedStatus ? (
                 <>
-                  <Check className="h-3.5 w-3.5 text-[#10B981]" />
-                  <span className="text-[#6EE7B7]">Status Copied!</span>
+                  <Check className="h-3.5 w-3.5 text-[#818CF8]" />
+                  <span className="text-[#A5B4FC]">Status Copied!</span>
                 </>
               ) : (
                 <>
-                  <Share2 className="h-3.5 w-3.5 text-[#FDE047]" />
+                  <Share2 className="h-3.5 w-3.5 text-[#A5B4FC]" />
                   <span>Copy WhatsApp Status</span>
                 </>
               )}
@@ -398,11 +398,11 @@ export const ViralGrowthArsenal: React.FC<ViralGrowthArsenalProps> = ({
         <div className="sv-surface-card beam-jade-gold beam-thick beam-slow print-surface rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
           <div className="relative z-10">
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-[#FEF08A]">
-                <Flame className="h-4 w-4 text-[#F59E0B]" />
+              <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-[#C7D2FE]">
+                <Flame className="h-4 w-4 text-[#818CF8]" />
                 <span>C. 7-DAY ACCOUNTABILITY STREAK</span>
               </span>
-              <span className="font-mono text-xs font-bold text-[#6EE7B7]">
+              <span className="font-mono text-xs font-bold text-[#A5B4FC]">
                 {viral.checkedDays.length}/7 Days Complete
               </span>
             </div>
@@ -428,7 +428,7 @@ export const ViralGrowthArsenal: React.FC<ViralGrowthArsenalProps> = ({
                     onClick={() => handleToggleDay(day)}
                     className={`flex flex-col items-center justify-center rounded-xl border py-2.5 text-xs font-bold transition-all ${
                       done
-                        ? 'border-[#10B981] bg-[#10B981]/20 text-[#6EE7B7] shadow-[0_0_12px_rgba(16,185,129,0.2)]'
+                        ? 'border-[#818CF8] bg-[#818CF8]/20 text-[#A5B4FC] shadow-[0_0_12px_rgba(129,140,248,0.2)]'
                         : 'border-white/[0.08] bg-[#050508] text-[#94A3B8] hover:border-white/25'
                     }`}
                   >
@@ -459,16 +459,16 @@ export const ViralGrowthArsenal: React.FC<ViralGrowthArsenalProps> = ({
         <div className="sv-surface-card beam-gold-black beam-thick beam-slow beam-rev print-surface rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
           <div className="relative z-10">
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-[#6EE7B7]">
-                <Gift className="h-4 w-4 text-[#10B981]" />
+              <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-[#A5B4FC]">
+                <Gift className="h-4 w-4 text-[#818CF8]" />
                 <span>D. REFER &amp; EARN CASHBACK LADDER</span>
               </span>
-              <span className="font-mono text-xs font-bold text-[#FEF08A]">
+              <span className="font-mono text-xs font-bold text-[#C7D2FE]">
                 {viral.paidReferralsCount} Friends Joined
               </span>
             </div>
 
-            <div className="mt-3 rounded-xl border border-white/[0.08] bg-[#050508] px-3.5 py-2.5 font-mono text-xs text-[#6EE7B7] truncate">
+            <div className="mt-3 rounded-xl border border-white/[0.08] bg-[#050508] px-3.5 py-2.5 font-mono text-xs text-[#A5B4FC] truncate">
               {referralUrl}
             </div>
 
@@ -493,7 +493,7 @@ export const ViralGrowthArsenal: React.FC<ViralGrowthArsenalProps> = ({
                     key={tier.target}
                     className={`flex items-center justify-between rounded-lg border px-3 py-2 text-xs ${
                       unlocked
-                        ? 'border-[#10B981]/50 bg-[#10B981]/12 text-white'
+                        ? 'border-[#818CF8]/50 bg-[#818CF8]/12 text-white'
                         : 'border-white/[0.06] bg-[#050508]/75 text-[#94A3B8]'
                     }`}
                   >
@@ -537,7 +537,7 @@ export const ViralGrowthArsenal: React.FC<ViralGrowthArsenalProps> = ({
           <div className="sv-surface-elevated beam-prism-8 beam-thick beam-slow w-full max-w-lg rounded-2xl p-6 shadow-2xl">
             <div className="relative z-10 flex items-start justify-between gap-4 border-b border-white/[0.08] pb-4">
               <div>
-                <p className="font-mono text-[11px] font-bold text-[#6EE7B7]">
+                <p className="font-mono text-[11px] font-bold text-[#A5B4FC]">
                   ANONYMOUS FRIEND VALIDATION POLL · {viral.pollId}
                 </p>
                 <h3 className="mt-1 font-display text-lg font-extrabold text-white">
@@ -569,8 +569,8 @@ export const ViralGrowthArsenal: React.FC<ViralGrowthArsenalProps> = ({
                 onClick={() => handleCastSimulatedVote('yes')}
                 className={`flex items-center justify-center gap-2 rounded-xl border py-3 text-xs font-bold transition-colors ${
                   modalVoted === 'yes'
-                    ? 'border-[#10B981] bg-[#10B981]/25 text-white'
-                    : 'border-[#10B981]/40 bg-[#10B981]/10 text-[#6EE7B7] hover:bg-[#10B981]/20'
+                    ? 'border-[#818CF8] bg-[#818CF8]/25 text-white'
+                    : 'border-[#818CF8]/40 bg-[#818CF8]/10 text-[#A5B4FC] hover:bg-[#818CF8]/20'
                 }`}
               >
                 <ThumbsUp className="h-4 w-4" />
@@ -581,8 +581,8 @@ export const ViralGrowthArsenal: React.FC<ViralGrowthArsenalProps> = ({
                 onClick={() => handleCastSimulatedVote('no')}
                 className={`flex items-center justify-center gap-2 rounded-xl border py-3 text-xs font-bold transition-colors ${
                   modalVoted === 'no'
-                    ? 'border-[#F59E0B] bg-[#F59E0B]/25 text-white'
-                    : 'border-[#F59E0B]/40 bg-[#F59E0B]/10 text-[#FEF08A] hover:bg-[#F59E0B]/20'
+                    ? 'border-[#818CF8] bg-[#818CF8]/25 text-white'
+                    : 'border-[#818CF8]/40 bg-[#818CF8]/10 text-[#C7D2FE] hover:bg-[#818CF8]/20'
                 }`}
               >
                 <ThumbsDown className="h-4 w-4" />
@@ -591,7 +591,7 @@ export const ViralGrowthArsenal: React.FC<ViralGrowthArsenalProps> = ({
             </div>
 
             {/* Viral Bottom CTA seen by every voting friend */}
-            <div className="relative z-10 mt-5 rounded-xl border border-[#F59E0B]/35 bg-gradient-to-r from-[#F59E0B]/15 to-[#050508] p-4 text-center">
+            <div className="relative z-10 mt-5 rounded-xl border border-[#818CF8]/35 bg-gradient-to-r from-[#818CF8]/15 to-[#050508] p-4 text-center">
               <p className="text-xs font-semibold text-white">
                 {language === 'roman'
                   ? 'Apna Career Ya Business Idea Bhi Fatima Zara Se Check Karwayein →'

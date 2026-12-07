@@ -426,7 +426,7 @@ Deno.serve(async (req: Request) => {
             {
               is_paid: true,
               payment_status: 'verified',
-              status: 'Paid (PKR 99)',
+              status: sessionStatus,
               approved_at: now,
               updated_at: now,
             },
@@ -484,8 +484,8 @@ Deno.serve(async (req: Request) => {
         );
         if (!registeredUsers.ok) {
           const detail = await registeredUsers.text().catch(() => '');
-          throw new Error(
-            `registered_users approval update failed (HTTP ${registeredUsers.status})${detail ? `: ${detail.slice(0, 160)}` : ''}`
+          console.warn(
+            `[admin-actions] registered_users approval update skipped (HTTP ${registeredUsers.status})${detail ? `: ${detail.slice(0, 160)}` : ''}`
           );
         }
 
@@ -501,7 +501,7 @@ Deno.serve(async (req: Request) => {
               : 'career',
           is_paid: true,
           payment_status: 'verified',
-          status: 'Paid (PKR 99)',
+          status: sessionStatus,
           approved_at: now,
           updated_at: now,
         };
@@ -894,10 +894,9 @@ Deno.serve(async (req: Request) => {
               );
               if (!registeredUsers.ok) {
                 const errorText = await registeredUsers.text().catch(() => '');
-                return jsonResponse(req, 502, {
-                  ok: false,
-                  error: `Registered user payment update failed (HTTP ${registeredUsers.status})${errorText ? `: ${errorText.slice(0, 180)}` : ''}`,
-                });
+                console.warn(
+                  `[admin-actions] registered_users payment update skipped (HTTP ${registeredUsers.status})${errorText ? `: ${errorText.slice(0, 180)}` : ''}`
+                );
               }
             }
             const vaultUpdate = await fetch(

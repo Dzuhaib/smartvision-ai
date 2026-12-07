@@ -267,8 +267,8 @@ export const LiveDossierSidebar: React.FC<LiveDossierSidebarProps> = ({
         } else {
           const envelope = Math.sin(progress * Math.PI);
           const waveColors = isIdea
-            ? ['rgba(16, 185, 129, 0.24)', 'rgba(0, 245, 212, 0.22)', 'rgba(255, 184, 0, 0.16)']
-            : ['rgba(0, 245, 212, 0.24)', 'rgba(255, 149, 0, 0.22)', 'rgba(56, 189, 248, 0.18)'];
+            ? ['rgba(129, 140, 248, 0.24)', 'rgba(0, 245, 212, 0.22)', 'rgba(255, 184, 0, 0.16)']
+            : ['rgba(0, 245, 212, 0.24)', 'rgba(255, 149, 0, 0.22)', 'rgba(129, 140, 248, 0.18)'];
 
           waveColors.forEach((col, idx) => {
             ctx.save();
@@ -362,7 +362,7 @@ export const LiveDossierSidebar: React.FC<LiveDossierSidebarProps> = ({
           const tilt = 0.45 + 0.55 * Math.abs(Math.sin(p.rot * 1.3 + p.phase));
           ctx.scale(1, tilt);
           const grad = ctx.createRadialGradient(0, -p.size * 0.2, 1, 0, 0, p.size * 1.2);
-          grad.addColorStop(0, p.secondaryColor || '#FDE68A');
+          grad.addColorStop(0, p.secondaryColor || '#C7D2FE');
           grad.addColorStop(0.55, p.color);
           grad.addColorStop(1, p.color);
           ctx.fillStyle = grad;
@@ -458,12 +458,12 @@ export const LiveDossierSidebar: React.FC<LiveDossierSidebarProps> = ({
       const H = container.clientHeight || 540;
       const list = particlesRef.current;
 
-      const goldPalette = ['#FFD700', '#FFB703', '#FF9500', '#FDE68A'];
+      const goldPalette = ['#FFD700', '#FFB703', '#FF9500', '#C7D2FE'];
       const petalPalette = [
         { main: '#F43F5E', tip: '#FECDD3' }, // Crimson Rose
         { main: '#E11D48', tip: '#FDA4AF' }, // Deep Rose
-        { main: '#FF9500', tip: '#FEF08A' }, // Marigold Saffron
-        { main: '#F59E0B', tip: '#FDE68A' }, // Golden Marigold
+        { main: '#FF9500', tip: '#C7D2FE' }, // Marigold Saffron
+        { main: '#818CF8', tip: '#C7D2FE' }, // Golden Marigold
       ];
 
       const spawnZariFountain = (count: number, originY = H * 0.86) => {
@@ -565,7 +565,7 @@ export const LiveDossierSidebar: React.FC<LiveDossierSidebarProps> = ({
             alpha: 0.85 - idx * 0.18,
             life: 0,
             maxLife: 1.4 + idx * 0.2,
-            color: idx % 2 === 0 ? '#00F5D4' : '#38BDF8',
+            color: idx % 2 === 0 ? '#00F5D4' : '#818CF8',
           });
         });
 
@@ -637,7 +637,7 @@ export const LiveDossierSidebar: React.FC<LiveDossierSidebarProps> = ({
             alpha: 0.95,
             life: 0,
             maxLife: 1.9 + Math.random() * 0.7,
-            color: i % 2 === 0 ? '#A5F3FC' : '#FDE68A',
+            color: i % 2 === 0 ? '#A5F3FC' : '#C7D2FE',
           });
         }
       };
@@ -804,7 +804,7 @@ export const LiveDossierSidebar: React.FC<LiveDossierSidebarProps> = ({
     celebrationStep !== null || (!isIdea && activeMilestoneSegment !== null);
 
   const dynamicBorderClass = isCelebrating
-    ? 'shadow-[0_0_42px_rgba(245,158,11,0.32),0_0_24px_rgba(16,185,129,0.22)]'
+    ? 'shadow-[0_0_42px_rgba(129, 140, 248,0.32),0_0_24px_rgba(129, 140, 248,0.22)]'
     : 'shadow-[0_24px_56px_rgba(0,0,0,0.8)]';
 
   return (
@@ -819,10 +819,10 @@ export const LiveDossierSidebar: React.FC<LiveDossierSidebarProps> = ({
           className="absolute -top-14 -right-14 h-48 w-48 rounded-full transition-all duration-700"
           style={{
             background: isIdea
-              ? `radial-gradient(circle, rgba(245,158,11,${glowIntensity}) 0%, rgba(16,185,129,${
+              ? `radial-gradient(circle, rgba(129, 140, 248,${glowIntensity}) 0%, rgba(129, 140, 248,${
                   glowIntensity * 0.55
                 }) 45%, transparent 72%)`
-              : `radial-gradient(circle, rgba(245,158,11,${glowIntensity}) 0%, rgba(139,92,246,${
+              : `radial-gradient(circle, rgba(129, 140, 248,${glowIntensity}) 0%, rgba(99, 102, 241,${
                   glowIntensity * 0.55
                 }) 45%, transparent 72%)`,
           }}
@@ -832,8 +832,8 @@ export const LiveDossierSidebar: React.FC<LiveDossierSidebarProps> = ({
           className="absolute -bottom-16 -left-16 h-52 w-52 rounded-full transition-all duration-700"
           style={{
             background: isIdea
-              ? `radial-gradient(circle, rgba(16,185,129,${glowIntensity}) 0%, transparent 70%)`
-              : `radial-gradient(circle, rgba(139,92,246,${glowIntensity * 0.85}) 0%, transparent 70%)`,
+              ? `radial-gradient(circle, rgba(129, 140, 248,${glowIntensity}) 0%, transparent 70%)`
+              : `radial-gradient(circle, rgba(99, 102, 241,${glowIntensity * 0.85}) 0%, transparent 70%)`,
           }}
         />
       </div>
@@ -860,10 +860,10 @@ export const LiveDossierSidebar: React.FC<LiveDossierSidebarProps> = ({
           <span
             className={`font-mono text-sm font-bold whitespace-nowrap transition-transform duration-300 ${
               isCelebrating
-                ? 'scale-110 text-[#FEF08A]'
+                ? 'scale-110 text-[#C7D2FE]'
                 : isIdea
-                ? 'text-[#10B981]'
-                : 'text-[#FEF08A]'
+                ? 'text-[#818CF8]'
+                : 'text-[#C7D2FE]'
             }`}
           >
             {progressPercent}%
@@ -876,8 +876,8 @@ export const LiveDossierSidebar: React.FC<LiveDossierSidebarProps> = ({
             <div
               className={`h-full rounded-full bg-gradient-to-r transition-all duration-500 ${
                 isIdea
-                  ? 'from-[#10B981] via-[#34D399] to-[#F59E0B] shadow-[0_0_12px_rgba(16,185,129,0.55)]'
-                  : 'from-[#F59E0B] via-[#8B5CF6] to-[#10B981] shadow-[0_0_12px_rgba(245,158,11,0.5)]'
+                  ? 'from-[#818CF8] via-[#818CF8] to-[#818CF8]'
+                  : 'from-[#818CF8] via-[#6366F1] to-[#818CF8]'
               }`}
               style={{ width: `${progressPercent}%` }}
             />
@@ -890,24 +890,38 @@ export const LiveDossierSidebar: React.FC<LiveDossierSidebarProps> = ({
           </div>
         </div>
 
+        {!isPaid && (
+          <div className="mt-2.5 flex items-start gap-2 rounded-xl border border-[#818CF8]/35 bg-[#818CF8]/10 px-3 py-2 text-[11px] leading-snug text-[#C7D2FE]">
+            <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#818CF8]" />
+            <span>
+              <span className="font-bold">
+                One-time PKR {consultationFeePkr}
+              </span>{' '}
+              {isIdea
+                ? 'unlocks all 5 Submit audits.'
+                : 'unlocks all 7 Submits (Q01–Q27) & your full dashboard.'}
+            </span>
+          </div>
+        )}
+
         {/* Sleek Landing Page Deal Context Pill (Career Mode Only) */}
         {!isIdea && selectedDealContext && (
           <div
             title={selectedDealContext.dealTitle}
-            className="mt-2.5 flex items-center justify-between gap-2 rounded-xl border border-[#F59E0B]/35 bg-[#0C0B14]/95 px-2.5 py-1.5 text-[11px]"
+            className="mt-2.5 flex items-center justify-between gap-2 rounded-xl border border-[#818CF8]/35 bg-[#0C0B14]/95 px-2.5 py-1.5 text-[11px]"
           >
             <div className="flex items-center gap-1.5 min-w-0">
-              <Sparkles className="h-3 w-3 shrink-0 text-[#F59E0B]" />
+              <Sparkles className="h-3 w-3 shrink-0 text-[#818CF8]" />
               <span className="truncate font-semibold text-[#F8FAFC]">
                 {language === 'roman' ? 'Selected Interest:' : 'Selected Interest:'}{' '}
-                <span className="text-[#6EE7B7]">
+                <span className="text-[#A5B4FC]">
                   {selectedDealContext.isFullDeal
                     ? `Full ${dealCodeLabel}`
                     : dealCodeLabel}
                 </span>
               </span>
             </div>
-            <span className="shrink-0 font-mono text-[10px] font-bold text-[#FEF08A]">
+            <span className="shrink-0 font-mono text-[10px] font-bold text-[#C7D2FE]">
               {selectedDealContext.isFullDeal
                 ? `${selectedDealContext.selectedCourses.length} Courses`
                 : `${selectedDealContext.selectedCourses.length} Custom`}
@@ -920,16 +934,16 @@ export const LiveDossierSidebar: React.FC<LiveDossierSidebarProps> = ({
           <div className="relative mt-3 flex min-h-0 flex-1 flex-col">
             <style>{`
               @keyframes idea-laser {
-                0%, 100% { box-shadow: 0 0 10px rgba(16,185,129,0.35), 0 0 0 rgba(245,158,11,0); }
-                50% { box-shadow: 0 0 22px rgba(16,185,129,0.6), 0 0 14px rgba(245,158,11,0.45); }
+                0%, 100% { box-shadow: 0 0 10px rgba(129, 140, 248,0.35), 0 0 0 rgba(129, 140, 248,0); }
+                50% { box-shadow: 0 0 22px rgba(129, 140, 248,0.6), 0 0 14px rgba(129, 140, 248,0.45); }
               }
             `}</style>
 
             {/* 4s Venture Viability Radar Poll banner */}
             {ideaRadar && (
-              <div className="mb-2 rounded-xl border border-[#F59E0B]/70 bg-gradient-to-r from-[#10B981]/20 via-[#06070B]/90 to-[#F59E0B]/20 px-3 py-2 shadow-[0_0_24px_rgba(245,158,11,0.3)] [animation:idea-laser_1.4s_ease-in-out_infinite]">
-                <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#FDE68A]">
-                  <Zap className="h-3.5 w-3.5 shrink-0 text-[#F59E0B]" />
+              <div className="mb-2 rounded-xl border border-[#818CF8]/70 bg-gradient-to-r from-[#818CF8]/20 via-[#06070B]/90 to-[#818CF8]/20 px-3 py-2 [animation:idea-laser_1.4s_ease-in-out_infinite]">
+                <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#C7D2FE]">
+                  <Zap className="h-3.5 w-3.5 shrink-0 text-[#818CF8]" />
                   <span className="truncate">
                     {`⚡ ${IDEA_SUBMITS[ideaRadar.step - 1]?.submitCode}: ${
                       IDEA_SUBMITS[ideaRadar.step - 1]?.title
@@ -938,7 +952,7 @@ export const LiveDossierSidebar: React.FC<LiveDossierSidebarProps> = ({
                 </div>
                 <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-white/[0.08]">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#10B981] to-[#F59E0B]"
+                    className="h-full rounded-full bg-gradient-to-r from-[#818CF8] to-[#818CF8]"
                     style={{
                       width: `${ideaRadar.fill}%`,
                       transition: `width ${IDEA_RADAR_DURATION_MS - 600}ms ease-out`,
@@ -980,11 +994,11 @@ export const LiveDossierSidebar: React.FC<LiveDossierSidebarProps> = ({
                     }
                     className={`rounded-xl border px-2.5 py-2 backdrop-blur-sm transition-all duration-300 ${
                       justCompleted
-                        ? 'border-[#F59E0B]/85 bg-gradient-to-r from-[#F59E0B]/20 via-[#10B981]/15 to-transparent'
+                        ? 'border-[#818CF8]/85 bg-gradient-to-r from-[#818CF8]/20 via-[#818CF8]/15 to-transparent'
                         : isActiveStep
-                        ? 'border-[#10B981]/70 bg-gradient-to-r from-[#10B981]/12 via-[#F59E0B]/8 to-[#0C0B14]/90'
+                        ? 'border-[#818CF8]/70 bg-gradient-to-r from-[#818CF8]/12 via-[#818CF8]/8 to-[#0C0B14]/90'
                         : isSubmitted
-                        ? 'border-[#10B981]/50 bg-[#0C0B14]/85'
+                        ? 'border-[#818CF8]/50 bg-[#0C0B14]/85'
                         : 'border-white/[0.08] bg-[#0C0B14]/70'
                     }`}
                   >
@@ -994,10 +1008,10 @@ export const LiveDossierSidebar: React.FC<LiveDossierSidebarProps> = ({
                           <span
                             className={`inline-flex shrink-0 items-center rounded border px-1.5 py-0.5 font-mono text-[10px] font-bold tabular-nums ${
                               isSubmitted
-                                ? 'border-[#10B981]/50 bg-[#10B981]/15 text-[#10B981]'
+                                ? 'border-[#818CF8]/50 bg-[#818CF8]/15 text-[#818CF8]'
                                 : isActiveStep
-                                ? 'border-[#F59E0B]/55 bg-[#F59E0B]/15 text-[#F59E0B]'
-                                : 'border-white/[0.1] bg-white/[0.04] text-[#F59E0B]'
+                                ? 'border-[#818CF8]/55 bg-[#818CF8]/15 text-[#818CF8]'
+                                : 'border-white/[0.1] bg-white/[0.04] text-[#818CF8]'
                             }`}
                           >
                             {f.submitCode}
@@ -1019,17 +1033,17 @@ export const LiveDossierSidebar: React.FC<LiveDossierSidebarProps> = ({
 
                       <div className="shrink-0 pt-0.5">
                         {locked ? (
-                          <span className="inline-flex items-center gap-1 rounded-md border border-[#F59E0B]/45 bg-[#F59E0B]/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#F59E0B]">
+                          <span className="inline-flex items-center gap-1 rounded-md border border-[#818CF8]/45 bg-[#818CF8]/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#818CF8]">
                             <Lock className="h-2.5 w-2.5" />
-                            <span>PKR {consultationFeePkr}</span>
+                            <span>Locked</span>
                           </span>
                         ) : isSubmitted ? (
-                          <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold text-[#10B981]">
-                            <CheckCircle2 className="h-3 w-3 text-[#F59E0B]" />
+                          <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold text-[#818CF8]">
+                            <CheckCircle2 className="h-3 w-3 text-[#818CF8]" />
                             <span>✓ Completed ({stat.total}/{stat.total})</span>
                           </span>
                         ) : isActiveStep ? (
-                          <span className="font-mono text-[10px] font-bold text-[#F59E0B]">
+                          <span className="font-mono text-[10px] font-bold text-[#818CF8]">
                             Q {subStepDisplay}/{stat.total}
                           </span>
                         ) : (
@@ -1044,7 +1058,7 @@ export const LiveDossierSidebar: React.FC<LiveDossierSidebarProps> = ({
                       <div className="mt-1.5 flex items-center gap-2">
                         <div className="h-1 flex-1 overflow-hidden rounded-full bg-white/[0.08]">
                           <div
-                            className="h-full rounded-full bg-gradient-to-r from-[#10B981] to-[#F59E0B] transition-all duration-500"
+                            className="h-full rounded-full bg-gradient-to-r from-[#818CF8] to-[#818CF8] transition-all duration-500"
                             style={{ width: `${isSubmitted ? 100 : subPct}%` }}
                           />
                         </div>
@@ -1094,11 +1108,11 @@ export const LiveDossierSidebar: React.FC<LiveDossierSidebarProps> = ({
                   key={f.id}
                   className={`rounded-xl border px-2.5 py-2 transition-all duration-300 ${
                     justCompleted
-                      ? 'border-[#F59E0B]/80 bg-gradient-to-r from-[#F59E0B]/18 via-[#8B5CF6]/12 to-transparent shadow-[0_0_20px_rgba(245,158,11,0.22)]'
+                      ? 'border-[#818CF8]/80 bg-gradient-to-r from-[#818CF8]/18 via-[#6366F1]/12 to-transparent'
                       : isActiveStep
-                      ? 'border-[#F59E0B]/55 bg-gradient-to-r from-[#F59E0B]/12 via-[#8B5CF6]/10 to-[#0C0B14]/90 shadow-[0_0_16px_rgba(245,158,11,0.1)]'
+                      ? 'border-[#818CF8]/55 bg-gradient-to-r from-[#818CF8]/12 via-[#6366F1]/10 to-[#0C0B14]/90'
                       : isSubmitted
-                      ? 'border-[#10B981]/35 bg-[#0C0B14]/85'
+                      ? 'border-[#818CF8]/35 bg-[#0C0B14]/85'
                       : 'border-white/[0.08] bg-[#0C0B14]/65'
                   }`}
                 >
@@ -1108,10 +1122,10 @@ export const LiveDossierSidebar: React.FC<LiveDossierSidebarProps> = ({
                         <span
                           className={`inline-flex shrink-0 items-center rounded border px-1.5 py-0.5 font-mono text-[10px] font-bold tabular-nums ${
                             isSubmitted
-                              ? 'border-[#10B981]/45 bg-[#10B981]/15 text-[#6EE7B7]'
+                              ? 'border-[#818CF8]/45 bg-[#818CF8]/15 text-[#A5B4FC]'
                               : isActiveStep
-                              ? 'border-[#F59E0B]/50 bg-[#F59E0B]/15 text-[#FEF08A]'
-                              : 'border-white/[0.1] bg-white/[0.04] text-[#F59E0B]'
+                              ? 'border-[#818CF8]/50 bg-[#818CF8]/15 text-[#C7D2FE]'
+                              : 'border-white/[0.1] bg-white/[0.04] text-[#818CF8]'
                           }`}
                         >
                           {f.submitCode}
@@ -1141,19 +1155,19 @@ export const LiveDossierSidebar: React.FC<LiveDossierSidebarProps> = ({
 
                     <div className="shrink-0 pt-0.5">
                       {locked ? (
-                        <span className="inline-flex items-center gap-1 rounded-md border border-[#F59E0B]/30 bg-[#131120] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#CBD5E1]">
-                          <Lock className="h-2.5 w-2.5 text-[#F59E0B]" />
-                          <span>PKR {consultationFeePkr}</span>
+                        <span className="inline-flex items-center gap-1 rounded-md border border-[#818CF8]/30 bg-[#131120] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#CBD5E1]">
+                          <Lock className="h-2.5 w-2.5 text-[#818CF8]" />
+                          <span>Locked</span>
                         </span>
                       ) : isSubmitted ? (
-                        <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold text-[#6EE7B7]">
-                          <CheckCircle2 className="h-3 w-3 text-[#10B981]" />
+                        <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold text-[#A5B4FC]">
+                          <CheckCircle2 className="h-3 w-3 text-[#818CF8]" />
                           <span>
                             ✓ Completed ({subTotal}/{subTotal})
                           </span>
                         </span>
                       ) : isActiveStep ? (
-                        <span className="font-mono text-[10px] font-bold text-[#FEF08A]">
+                        <span className="font-mono text-[10px] font-bold text-[#C7D2FE]">
                           Q {subStepDisplay}/{subTotal}
                         </span>
                       ) : (
@@ -1170,8 +1184,8 @@ export const LiveDossierSidebar: React.FC<LiveDossierSidebarProps> = ({
                         <div
                           className={`h-full rounded-full transition-all duration-500 ${
                             isSubmitted
-                              ? 'bg-gradient-to-r from-[#10B981] to-[#6EE7B7]'
-                              : 'bg-gradient-to-r from-[#F59E0B] via-[#8B5CF6] to-[#10B981]'
+                              ? 'bg-gradient-to-r from-[#818CF8] to-[#A5B4FC]'
+                              : 'bg-gradient-to-r from-[#818CF8] via-[#6366F1] to-[#818CF8]'
                           }`}
                           style={{
                             width: `${isSubmitted ? 100 : subProgressPct}%`,
@@ -1188,7 +1202,7 @@ export const LiveDossierSidebar: React.FC<LiveDossierSidebarProps> = ({
                     <p
                       title={f.value}
                       className={`mt-1 truncate border-t border-white/[0.06] pt-1 text-[11px] font-medium ${
-                        justCompleted ? 'text-[#FEF08A]' : 'text-[#6EE7B7]'
+                        justCompleted ? 'text-[#C7D2FE]' : 'text-[#A5B4FC]'
                       }`}
                     >
                       {f.value}

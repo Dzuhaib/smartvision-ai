@@ -39,8 +39,8 @@ export const DayOneActionKit: React.FC<DayOneActionKitProps> = ({
     <section className="sv-surface-card beam-violet-gold beam-thick beam-slow print-surface rounded-2xl p-5 sm:p-8">
       <div className="relative z-10 flex flex-col justify-between gap-4 border-b border-white/[0.08] pb-5 sm:flex-row sm:items-center">
         <div>
-          <p className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-[#FEF08A]">
-            <Zap className="h-3.5 w-3.5 text-[#F59E0B]" />
+          <p className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-[#C7D2FE]">
+            <Zap className="h-3.5 w-3.5 text-[#818CF8]" />
             <span>DAY-1 ACTION KIT · READY TO LAUNCH</span>
           </p>
           <h2 className="mt-1 font-display text-xl sm:text-2xl font-extrabold text-white print-text-dark">
@@ -110,7 +110,7 @@ export const DayOneActionKit: React.FC<DayOneActionKitProps> = ({
                 className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#050508]/85 p-5"
               >
                 <div>
-                  <span className="font-mono text-[11px] font-bold text-[#6EE7B7]">
+                  <span className="font-mono text-[11px] font-bold text-[#A5B4FC]">
                     Script 0{idx + 1}
                   </span>
                   <h3 className="mt-1 font-display text-base font-bold text-white">
@@ -128,8 +128,8 @@ export const DayOneActionKit: React.FC<DayOneActionKitProps> = ({
                 >
                   {isCopied ? (
                     <>
-                      <Check className="h-3.5 w-3.5 text-[#10B981]" />
-                      <span className="text-[#6EE7B7]">Copied Ready Script!</span>
+                      <Check className="h-3.5 w-3.5 text-[#818CF8]" />
+                      <span className="text-[#A5B4FC]">Copied Ready Script!</span>
                     </>
                   ) : (
                     <>
@@ -156,7 +156,7 @@ export const DayOneActionKit: React.FC<DayOneActionKitProps> = ({
                 className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#050508]/85 p-5"
               >
                 <div>
-                  <h3 className="font-display text-sm font-bold text-[#FEF08A]">
+                  <h3 className="font-display text-sm font-bold text-[#C7D2FE]">
                     {card.title}
                   </h3>
                   <p className="mt-3 whitespace-pre-line rounded-lg border border-white/[0.06] bg-[#0C0B14] p-3.5 text-xs leading-relaxed text-[#E2E8F0]">
@@ -171,12 +171,12 @@ export const DayOneActionKit: React.FC<DayOneActionKitProps> = ({
                 >
                   {isCopied ? (
                     <>
-                      <Check className="h-3.5 w-3.5 text-[#10B981]" />
-                      <span className="text-[#6EE7B7]">Copied!</span>
+                      <Check className="h-3.5 w-3.5 text-[#818CF8]" />
+                      <span className="text-[#A5B4FC]">Copied!</span>
                     </>
                   ) : (
                     <>
-                      <Copy className="h-3.5 w-3.5 text-[#FDE047]" />
+                      <Copy className="h-3.5 w-3.5 text-[#A5B4FC]" />
                       <span>Copy Ready Script</span>
                     </>
                   )}
@@ -207,8 +207,8 @@ export const DayOneActionKit: React.FC<DayOneActionKitProps> = ({
             >
               {copiedId === 'all-survey' ? (
                 <>
-                  <Check className="h-3.5 w-3.5 text-[#10B981]" />
-                  <span className="text-[#6EE7B7]">All 5 Copied!</span>
+                  <Check className="h-3.5 w-3.5 text-[#818CF8]" />
+                  <span className="text-[#A5B4FC]">All 5 Copied!</span>
                 </>
               ) : (
                 <>

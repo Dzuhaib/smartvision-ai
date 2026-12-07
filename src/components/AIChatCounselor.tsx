@@ -18,6 +18,7 @@ import {
   ShieldCheck,
   Sparkles,
   User,
+  Volume2,
   X,
   Zap,
 } from 'lucide-react';
@@ -2316,9 +2317,9 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
   return (
     <section className="mx-auto max-w-7xl px-3 py-3 sm:px-6 sm:py-4">
       {/* Mobile Compact Dossier Progress Pill */}
-      <div className="mb-3 flex lg:hidden items-center justify-between gap-3 rounded-xl border border-[#F59E0B]/30 bg-[#0C0B14]/95 px-3.5 py-2.5 backdrop-blur-xl">
+      <div className="mb-3 flex lg:hidden items-center justify-between gap-3 rounded-xl border border-[#818CF8]/30 bg-[#0C0B14]/95 px-3.5 py-2.5 backdrop-blur-xl">
         <div className="flex items-center gap-2.5">
-          <span className="font-mono text-xs font-bold text-[#FEF08A]">
+          <span className="font-mono text-xs font-bold text-[#C7D2FE]">
             {progressPercent}%
           </span>
           <span className="text-xs font-medium text-[#F8FAFC]">
@@ -2327,7 +2328,7 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
         </div>
         <div className="h-1.5 w-24 overflow-hidden rounded-full bg-white/[0.08]">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-[#F59E0B] via-[#8B5CF6] to-[#10B981] transition-all duration-300"
+            className="h-full rounded-full bg-gradient-to-r from-[#818CF8] via-[#6366F1] to-[#818CF8] transition-all duration-300"
             style={{ width: `${progressPercent}%` }}
           />
         </div>
@@ -2337,9 +2338,9 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
         {/* MAIN CHAT WORKSPACE (68% -> 8 cols, Equal Height with Live Dossier) */}
         <div className="beam-prism-8 beam-thick beam-slow sv-surface-card flex h-[560px] w-full min-w-0 lg:h-[560px] flex-col overflow-hidden rounded-2xl bg-[#050508] shadow-[0_24px_60px_rgba(0,0,0,0.85)] lg:col-span-8">
           {/* Chat Header */}
-          <div className="flex shrink-0 items-center justify-between gap-2 border-b border-white/[0.08] bg-[#0C0B14]/95 px-3.5 py-2.5 sm:px-5">
+          <div className="flex shrink-0 items-center justify-between gap-2 border-b border-white/[0.08] bg-[#0C0B14]/90 px-3.5 py-2.5 backdrop-blur-xl sm:px-5">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full border border-[#F59E0B]/60 shadow-[0_0_20px_rgba(245,158,11,0.28)]">
+              <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full border border-[#818CF8]/60">
                 <img
                   src={fatimaHeaderAvatar}
                   alt={copy.counselorName}
@@ -2352,8 +2353,11 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                   {copy.counselorName}
                 </h1>
                 <div className="flex items-center gap-2 text-[11px] text-[#CBD5E1]">
-                  <span className="text-[#10B981] font-medium">â— {copy.statusLive}</span>
-                  <span aria-hidden="true">Â·</span>
+                  <span className="flex items-center gap-1 text-[#818CF8] font-medium">
+                    <span aria-hidden="true" className="inline-block h-1.5 w-1.5 rounded-full bg-[#818CF8]" />
+                    {copy.statusLive}
+                  </span>
+                  <span aria-hidden="true" className="text-[#818CF8]/70">·</span>
                   <span className="truncate">
                     {isIdea
                       ? 'Idea Validator'
@@ -2377,7 +2381,7 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                   }}
                   className={`inline-flex items-center gap-1 rounded-md px-2 py-1 transition-colors ${
                     counselorMode === 'career'
-                      ? 'bg-gradient-to-r from-[#FEF08A] via-[#F59E0B] to-[#D97706] text-[#050508] font-bold shadow-[0_0_12px_rgba(245,158,11,0.35)]'
+                      ? 'bg-gradient-to-r from-[#C7D2FE] via-[#818CF8] to-[#6366F1] text-[#050508] font-bold'
                       : 'text-[#CBD5E1] hover:text-white'
                   }`}
                 >
@@ -2396,7 +2400,7 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                   }}
                   className={`inline-flex items-center gap-1 rounded-md px-2 py-1 transition-colors ${
                     counselorMode === 'idea'
-                      ? 'bg-gradient-to-r from-[#10B981] to-[#F59E0B] text-[#050508] font-bold shadow-[0_0_12px_rgba(16,185,129,0.35)]'
+                      ? 'bg-gradient-to-r from-[#818CF8] to-[#818CF8] text-[#050508] font-bold'
                       : 'text-[#CBD5E1] hover:text-white'
                   }`}
                 >
@@ -2448,7 +2452,7 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                     onOpenVault();
                   }}
                   title={language === 'roman' ? 'Saved Reports Vault' : 'My Vault'}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#10B981]/45 bg-[#10B981]/12 px-2.5 py-1.5 text-xs font-semibold text-[#6EE7B7] hover:bg-[#10B981]/22 transition-colors shrink-0"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#818CF8]/45 bg-[#818CF8]/12 px-2.5 py-1.5 text-xs font-semibold text-[#A5B4FC] hover:bg-[#818CF8]/22 transition-colors shrink-0"
                 >
                   <FolderLock className="h-3.5 w-3.5" />
                   <span className="hidden sm:inline">My Vault</span>
@@ -2459,7 +2463,7 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                 type="button"
                 onClick={() => setPendingNewCheckMode(counselorMode)}
                 title={language === 'roman' ? 'Naya Checkup Shuru Karein' : 'New Session'}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#F59E0B]/30 bg-[#050508]/90 px-2.5 py-1.5 text-xs font-medium text-[#CBD5E1] hover:border-[#F59E0B]/70 hover:text-[#FEF08A] transition-colors shrink-0"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#818CF8]/30 bg-[#050508]/90 px-2.5 py-1.5 text-xs font-medium text-[#CBD5E1] hover:border-[#818CF8]/70 hover:text-[#C7D2FE] transition-colors shrink-0"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 <span className="hidden md:inline">New Check</span>
@@ -2471,10 +2475,10 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
           {!isIdea && selectedDealContext && (
             <div className="flex lg:hidden items-center justify-between gap-2 border-b border-white/[0.06] bg-[#050508]/95 px-3.5 py-1.5 text-[11px]">
               <div className="flex items-center gap-1.5 min-w-0">
-                <Sparkles className="h-3 w-3 shrink-0 text-[#F59E0B]" />
+                <Sparkles className="h-3 w-3 shrink-0 text-[#818CF8]" />
                 <span className="truncate font-semibold text-[#F8FAFC]">
                   Selected Interest:{' '}
-                  <span className="text-[#6EE7B7]">
+                  <span className="text-[#A5B4FC]">
                     {(() => {
                       const d = SMART_LEARNING_DEALS.find(
                         (item) => item.id === selectedDealContext.dealId
@@ -2487,7 +2491,7 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                   </span>
                 </span>
               </div>
-              <span className="shrink-0 font-mono text-[10px] font-bold text-[#FEF08A]">
+              <span className="shrink-0 font-mono text-[10px] font-bold text-[#C7D2FE]">
                 {selectedDealContext.isFullDeal
                   ? `${selectedDealContext.selectedCourses.length} Courses`
                   : `${selectedDealContext.selectedCourses.length} Custom`}
@@ -2552,13 +2556,13 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                   <>
                     {(introStage === 'loading_1' ||
                       (introStage === 'playing_1' && introVoice1WordsCount === 0)) && (
-                      <div className="relative z-20 max-w-[52%] min-w-[220px] rounded-2xl rounded-bl-sm border border-[#2563EB]/45 bg-[#0C0B14]/88 backdrop-blur-md px-4 py-3.5 shadow-[0_12px_28px_rgba(0,0,0,0.55)]">
+                      <div className="relative z-20 max-w-[52%] min-w-[220px] rounded-2xl rounded-bl-sm border border-[#4F46E5]/45 bg-[#0C0B14]/88 backdrop-blur-md px-4 py-3.5 shadow-[0_12px_28px_rgba(0,0,0,0.55)]">
                         <div className="flex items-center gap-3">
                           <span className="flex items-center gap-1 shrink-0" aria-hidden="true">
-                            <span className="h-2.5 w-1 rounded-full bg-[#2563EB] animate-pulse" />
-                            <span className="h-5 w-1 rounded-full bg-[#F59E0B] animate-pulse" />
-                            <span className="h-3.5 w-1 rounded-full bg-[#38BDF8] animate-pulse" />
-                            <span className="h-5 w-1 rounded-full bg-[#FEF08A] animate-pulse" />
+                            <span className="h-2.5 w-1 rounded-full bg-[#4F46E5] animate-pulse" />
+                            <span className="h-5 w-1 rounded-full bg-[#818CF8] animate-pulse" />
+                            <span className="h-3.5 w-1 rounded-full bg-[#818CF8] animate-pulse" />
+                            <span className="h-5 w-1 rounded-full bg-[#C7D2FE] animate-pulse" />
                           </span>
                           <span className="text-xs sm:text-sm font-medium text-[#F8FAFC]">
                             Fatima Zara AI is loading...
@@ -2568,9 +2572,9 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                           <button
                             type="button"
                             onClick={handleTapToHearIntroVoice}
-                            className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-[#F59E0B]/60 bg-[#F59E0B]/15 px-2.5 py-1 text-[11px] font-bold text-[#FEF08A] hover:bg-[#F59E0B]/25 transition-colors"
+                            className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-[#818CF8]/60 bg-[#818CF8]/15 px-2.5 py-1 text-[11px] font-bold text-[#C7D2FE] hover:bg-[#818CF8]/25 transition-colors"
                           >
-                            <span>ðŸ”Š Tap to Hear Voice</span>
+                            <Volume2 className="h-4 w-4" /><span>Tap to Hear Voice</span>
                           </button>
                         )}
                       </div>
@@ -2584,9 +2588,9 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                             src={fatimaMessageAvatar}
                             alt="Fatima Zara AI"
                             referrerPolicy="no-referrer"
-                            className="hidden sm:block h-8 w-8 shrink-0 rounded-full border border-[#F59E0B]/55 object-cover shadow-[0_0_14px_rgba(245,158,11,0.3)]"
+                            className="hidden sm:block h-8 w-8 shrink-0 rounded-full border border-[#818CF8]/55 object-cover"
                           />
-                          <div className="relative z-20 max-w-[52%] min-w-[210px] rounded-2xl rounded-bl-sm border border-[#8B5CF6]/40 bg-[#0C0B14]/80 backdrop-blur-md py-2.5 px-3.5 text-sm leading-relaxed text-[#F8FAFC] shadow-[0_12px_28px_rgba(0,0,0,0.55)]">
+                          <div className="relative z-20 max-w-[52%] min-w-[210px] rounded-2xl rounded-bl-sm border border-[#6366F1]/40 bg-[#0C0B14]/80 backdrop-blur-md py-2.5 px-3.5 text-sm leading-relaxed text-[#F8FAFC] shadow-[0_12px_28px_rgba(0,0,0,0.55)]">
                             <p className="whitespace-pre-line text-[#F8FAFC] drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
                               {deduplicateVoiceText(CAREER_INTRO_STEPS.playing_1.text)
                                 .split(/\s+/)
@@ -2602,12 +2606,12 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                               <button
                                 type="button"
                                 onClick={handleTapToHearIntroVoice}
-                                className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-[#F59E0B]/60 bg-[#F59E0B]/15 px-2.5 py-1 text-[11px] font-bold text-[#FEF08A] hover:bg-[#F59E0B]/25 transition-colors"
+                                className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-[#818CF8]/60 bg-[#818CF8]/15 px-2.5 py-1 text-[11px] font-bold text-[#C7D2FE] hover:bg-[#818CF8]/25 transition-colors"
                               >
-                                <span>ðŸ”Š Tap to Hear Voice</span>
+                                <Volume2 className="h-4 w-4" /><span>Tap to Hear Voice</span>
                               </button>
                             )}
-                            <div className="mt-1 flex items-center justify-between gap-2 text-[10px] font-mono text-[#FEF08A]/85 drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
+                            <div className="mt-1 flex items-center justify-between gap-2 text-[10px] font-mono text-[#C7D2FE]/85 drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
                               <span>Fatima Zara</span>
                               <span>
                                 {introStage === 'playing_1' ? 'Speaking...' : 'Voice Intro'}
@@ -2619,13 +2623,13 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
 
                     {(introStage === 'loading_2' ||
                       (introStage === 'playing_2' && introVoice2WordsCount === 0)) && (
-                      <div className="relative z-20 max-w-[52%] min-w-[220px] rounded-2xl rounded-bl-sm border border-[#2563EB]/45 bg-[#0C0B14]/88 backdrop-blur-md px-4 py-3.5 shadow-[0_12px_28px_rgba(0,0,0,0.55)]">
+                      <div className="relative z-20 max-w-[52%] min-w-[220px] rounded-2xl rounded-bl-sm border border-[#4F46E5]/45 bg-[#0C0B14]/88 backdrop-blur-md px-4 py-3.5 shadow-[0_12px_28px_rgba(0,0,0,0.55)]">
                         <div className="flex items-center gap-3">
                           <span className="flex items-center gap-1 shrink-0" aria-hidden="true">
-                            <span className="h-2.5 w-1 rounded-full bg-[#2563EB] animate-pulse" />
-                            <span className="h-5 w-1 rounded-full bg-[#F59E0B] animate-pulse" />
-                            <span className="h-3.5 w-1 rounded-full bg-[#38BDF8] animate-pulse" />
-                            <span className="h-5 w-1 rounded-full bg-[#FEF08A] animate-pulse" />
+                            <span className="h-2.5 w-1 rounded-full bg-[#4F46E5] animate-pulse" />
+                            <span className="h-5 w-1 rounded-full bg-[#818CF8] animate-pulse" />
+                            <span className="h-3.5 w-1 rounded-full bg-[#818CF8] animate-pulse" />
+                            <span className="h-5 w-1 rounded-full bg-[#C7D2FE] animate-pulse" />
                           </span>
                           <span className="text-xs sm:text-sm font-medium text-[#F8FAFC]">
                             Fatima Zara AI is loading...
@@ -2635,9 +2639,9 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                           <button
                             type="button"
                             onClick={handleTapToHearIntroVoice}
-                            className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-[#F59E0B]/60 bg-[#F59E0B]/15 px-2.5 py-1 text-[11px] font-bold text-[#FEF08A] hover:bg-[#F59E0B]/25 transition-colors"
+                            className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-[#818CF8]/60 bg-[#818CF8]/15 px-2.5 py-1 text-[11px] font-bold text-[#C7D2FE] hover:bg-[#818CF8]/25 transition-colors"
                           >
-                            <span>ðŸ”Š Tap to Hear Voice</span>
+                            <Volume2 className="h-4 w-4" /><span>Tap to Hear Voice</span>
                           </button>
                         )}
                       </div>
@@ -2657,9 +2661,9 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                             src={fatimaMessageAvatar}
                             alt="Fatima Zara AI"
                             referrerPolicy="no-referrer"
-                            className="hidden sm:block h-8 w-8 shrink-0 rounded-full border border-[#F59E0B]/55 object-cover shadow-[0_0_14px_rgba(245,158,11,0.3)]"
+                            className="hidden sm:block h-8 w-8 shrink-0 rounded-full border border-[#818CF8]/55 object-cover"
                           />
-                          <div className="relative z-20 max-w-[52%] min-w-[210px] rounded-2xl rounded-bl-sm border border-[#8B5CF6]/40 bg-[#0C0B14]/80 backdrop-blur-md py-2.5 px-3.5 text-sm leading-relaxed text-[#F8FAFC] shadow-[0_12px_28px_rgba(0,0,0,0.55)]">
+                          <div className="relative z-20 max-w-[52%] min-w-[210px] rounded-2xl rounded-bl-sm border border-[#6366F1]/40 bg-[#0C0B14]/80 backdrop-blur-md py-2.5 px-3.5 text-sm leading-relaxed text-[#F8FAFC] shadow-[0_12px_28px_rgba(0,0,0,0.55)]">
                             <p className="whitespace-pre-line text-[#F8FAFC] drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
                               {deduplicateVoiceText(CAREER_INTRO_STEPS.playing_2.text)
                                 .split(/\s+/)
@@ -2675,12 +2679,12 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                               <button
                                 type="button"
                                 onClick={handleTapToHearIntroVoice}
-                                className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-[#F59E0B]/60 bg-[#F59E0B]/15 px-2.5 py-1 text-[11px] font-bold text-[#FEF08A] hover:bg-[#F59E0B]/25 transition-colors"
+                                className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-[#818CF8]/60 bg-[#818CF8]/15 px-2.5 py-1 text-[11px] font-bold text-[#C7D2FE] hover:bg-[#818CF8]/25 transition-colors"
                               >
-                                <span>ðŸ”Š Tap to Hear Voice</span>
+                                <Volume2 className="h-4 w-4" /><span>Tap to Hear Voice</span>
                               </button>
                             )}
-                            <div className="mt-1 flex items-center justify-between gap-2 text-[10px] font-mono text-[#FEF08A]/85 drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
+                            <div className="mt-1 flex items-center justify-between gap-2 text-[10px] font-mono text-[#C7D2FE]/85 drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
                               <span>Fatima Zara</span>
                               <span>
                                 {introStage === 'playing_2' ? 'Speaking...' : 'Voice Intro'}
@@ -2692,13 +2696,13 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
 
                     {(introStage === 'loading_3' ||
                       (introStage === 'playing_3' && introVoice3WordsCount === 0)) && (
-                      <div className="relative z-20 max-w-[52%] min-w-[220px] rounded-2xl rounded-bl-sm border border-[#2563EB]/45 bg-[#0C0B14]/88 backdrop-blur-md px-4 py-3.5 shadow-[0_12px_28px_rgba(0,0,0,0.55)]">
+                      <div className="relative z-20 max-w-[52%] min-w-[220px] rounded-2xl rounded-bl-sm border border-[#4F46E5]/45 bg-[#0C0B14]/88 backdrop-blur-md px-4 py-3.5 shadow-[0_12px_28px_rgba(0,0,0,0.55)]">
                         <div className="flex items-center gap-3">
                           <span className="flex items-center gap-1 shrink-0" aria-hidden="true">
-                            <span className="h-2.5 w-1 rounded-full bg-[#2563EB] animate-pulse" />
-                            <span className="h-5 w-1 rounded-full bg-[#F59E0B] animate-pulse" />
-                            <span className="h-3.5 w-1 rounded-full bg-[#38BDF8] animate-pulse" />
-                            <span className="h-5 w-1 rounded-full bg-[#FEF08A] animate-pulse" />
+                            <span className="h-2.5 w-1 rounded-full bg-[#4F46E5] animate-pulse" />
+                            <span className="h-5 w-1 rounded-full bg-[#818CF8] animate-pulse" />
+                            <span className="h-3.5 w-1 rounded-full bg-[#818CF8] animate-pulse" />
+                            <span className="h-5 w-1 rounded-full bg-[#C7D2FE] animate-pulse" />
                           </span>
                           <span className="text-xs sm:text-sm font-medium text-[#F8FAFC]">
                             Fatima Zara AI is loading...
@@ -2708,9 +2712,9 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                           <button
                             type="button"
                             onClick={handleTapToHearIntroVoice}
-                            className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-[#F59E0B]/60 bg-[#F59E0B]/15 px-2.5 py-1 text-[11px] font-bold text-[#FEF08A] hover:bg-[#F59E0B]/25 transition-colors"
+                            className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-[#818CF8]/60 bg-[#818CF8]/15 px-2.5 py-1 text-[11px] font-bold text-[#C7D2FE] hover:bg-[#818CF8]/25 transition-colors"
                           >
-                            <span>ðŸ”Š Tap to Hear Voice</span>
+                            <Volume2 className="h-4 w-4" /><span>Tap to Hear Voice</span>
                           </button>
                         )}
                       </div>
@@ -2727,9 +2731,9 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                             src={fatimaMessageAvatar}
                             alt="Fatima Zara AI"
                             referrerPolicy="no-referrer"
-                            className="hidden sm:block h-8 w-8 shrink-0 rounded-full border border-[#F59E0B]/55 object-cover shadow-[0_0_14px_rgba(245,158,11,0.3)]"
+                            className="hidden sm:block h-8 w-8 shrink-0 rounded-full border border-[#818CF8]/55 object-cover"
                           />
-                          <div className="relative z-20 max-w-[52%] min-w-[210px] rounded-2xl rounded-bl-sm border border-[#8B5CF6]/40 bg-[#0C0B14]/80 backdrop-blur-md py-2.5 px-3.5 text-sm leading-relaxed text-[#F8FAFC] shadow-[0_12px_28px_rgba(0,0,0,0.55)]">
+                          <div className="relative z-20 max-w-[52%] min-w-[210px] rounded-2xl rounded-bl-sm border border-[#6366F1]/40 bg-[#0C0B14]/80 backdrop-blur-md py-2.5 px-3.5 text-sm leading-relaxed text-[#F8FAFC] shadow-[0_12px_28px_rgba(0,0,0,0.55)]">
                             <p className="whitespace-pre-line text-[#F8FAFC] drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
                               {deduplicateVoiceText(CAREER_INTRO_STEPS.playing_3.text)
                                 .split(/\s+/)
@@ -2745,12 +2749,12 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                               <button
                                 type="button"
                                 onClick={handleTapToHearIntroVoice}
-                                className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-[#F59E0B]/60 bg-[#F59E0B]/15 px-2.5 py-1 text-[11px] font-bold text-[#FEF08A] hover:bg-[#F59E0B]/25 transition-colors"
+                                className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-[#818CF8]/60 bg-[#818CF8]/15 px-2.5 py-1 text-[11px] font-bold text-[#C7D2FE] hover:bg-[#818CF8]/25 transition-colors"
                               >
-                                <span>ðŸ”Š Tap to Hear Voice</span>
+                                <Volume2 className="h-4 w-4" /><span>Tap to Hear Voice</span>
                               </button>
                             )}
-                            <div className="mt-1 flex items-center justify-between gap-2 text-[10px] font-mono text-[#FEF08A]/85 drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
+                            <div className="mt-1 flex items-center justify-between gap-2 text-[10px] font-mono text-[#C7D2FE]/85 drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
                               <span>Fatima Zara</span>
                               <span>
                                 {introStage === 'playing_3' ? 'Speaking...' : 'Voice Intro'}
@@ -2762,13 +2766,13 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
 
                     {(introStage === 'loading_4' ||
                       (introStage === 'playing_4' && introVoice4WordsCount === 0)) && (
-                      <div className="relative z-20 max-w-[52%] min-w-[220px] rounded-2xl rounded-bl-sm border border-[#2563EB]/45 bg-[#0C0B14]/88 backdrop-blur-md px-4 py-3.5 shadow-[0_12px_28px_rgba(0,0,0,0.55)]">
+                      <div className="relative z-20 max-w-[52%] min-w-[220px] rounded-2xl rounded-bl-sm border border-[#4F46E5]/45 bg-[#0C0B14]/88 backdrop-blur-md px-4 py-3.5 shadow-[0_12px_28px_rgba(0,0,0,0.55)]">
                         <div className="flex items-center gap-3">
                           <span className="flex items-center gap-1 shrink-0" aria-hidden="true">
-                            <span className="h-2.5 w-1 rounded-full bg-[#2563EB] animate-pulse" />
-                            <span className="h-5 w-1 rounded-full bg-[#F59E0B] animate-pulse" />
-                            <span className="h-3.5 w-1 rounded-full bg-[#38BDF8] animate-pulse" />
-                            <span className="h-5 w-1 rounded-full bg-[#FEF08A] animate-pulse" />
+                            <span className="h-2.5 w-1 rounded-full bg-[#4F46E5] animate-pulse" />
+                            <span className="h-5 w-1 rounded-full bg-[#818CF8] animate-pulse" />
+                            <span className="h-3.5 w-1 rounded-full bg-[#818CF8] animate-pulse" />
+                            <span className="h-5 w-1 rounded-full bg-[#C7D2FE] animate-pulse" />
                           </span>
                           <span className="text-xs sm:text-sm font-medium text-[#F8FAFC]">
                             Fatima Zara AI is loading...
@@ -2778,9 +2782,9 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                           <button
                             type="button"
                             onClick={handleTapToHearIntroVoice}
-                            className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-[#F59E0B]/60 bg-[#F59E0B]/15 px-2.5 py-1 text-[11px] font-bold text-[#FEF08A] hover:bg-[#F59E0B]/25 transition-colors"
+                            className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-[#818CF8]/60 bg-[#818CF8]/15 px-2.5 py-1 text-[11px] font-bold text-[#C7D2FE] hover:bg-[#818CF8]/25 transition-colors"
                           >
-                            <span>ðŸ”Š Tap to Hear Voice</span>
+                            <Volume2 className="h-4 w-4" /><span>Tap to Hear Voice</span>
                           </button>
                         )}
                       </div>
@@ -2794,9 +2798,9 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                             src={fatimaMessageAvatar}
                             alt="Fatima Zara AI"
                             referrerPolicy="no-referrer"
-                            className="hidden sm:block h-8 w-8 shrink-0 rounded-full border border-[#F59E0B]/55 object-cover shadow-[0_0_14px_rgba(245,158,11,0.3)]"
+                            className="hidden sm:block h-8 w-8 shrink-0 rounded-full border border-[#818CF8]/55 object-cover"
                           />
-                          <div className="relative z-20 max-w-[52%] min-w-[210px] rounded-2xl rounded-bl-sm border border-[#8B5CF6]/40 bg-[#0C0B14]/80 backdrop-blur-md py-2.5 px-3.5 text-sm leading-relaxed text-[#F8FAFC] shadow-[0_12px_28px_rgba(0,0,0,0.55)]">
+                          <div className="relative z-20 max-w-[52%] min-w-[210px] rounded-2xl rounded-bl-sm border border-[#6366F1]/40 bg-[#0C0B14]/80 backdrop-blur-md py-2.5 px-3.5 text-sm leading-relaxed text-[#F8FAFC] shadow-[0_12px_28px_rgba(0,0,0,0.55)]">
                             <p className="whitespace-pre-line text-[#F8FAFC] drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
                               {deduplicateVoiceText(CAREER_INTRO_STEPS.playing_4.text)
                                 .split(/\s+/)
@@ -2812,12 +2816,12 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                               <button
                                 type="button"
                                 onClick={handleTapToHearIntroVoice}
-                                className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-[#F59E0B]/60 bg-[#F59E0B]/15 px-2.5 py-1 text-[11px] font-bold text-[#FEF08A] hover:bg-[#F59E0B]/25 transition-colors"
+                                className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-[#818CF8]/60 bg-[#818CF8]/15 px-2.5 py-1 text-[11px] font-bold text-[#C7D2FE] hover:bg-[#818CF8]/25 transition-colors"
                               >
-                                <span>ðŸ”Š Tap to Hear Voice</span>
+                                <Volume2 className="h-4 w-4" /><span>Tap to Hear Voice</span>
                               </button>
                             )}
-                            <div className="mt-1 flex items-center justify-between gap-2 text-[10px] font-mono text-[#FEF08A]/85 drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
+                            <div className="mt-1 flex items-center justify-between gap-2 text-[10px] font-mono text-[#C7D2FE]/85 drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
                               <span>Fatima Zara</span>
                               <span>
                                 {introStage === 'playing_4' ? 'Speaking...' : 'Voice Intro'}
@@ -2850,9 +2854,9 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                             src={fatimaMessageAvatar}
                             alt="Fatima Zara AI"
                             referrerPolicy="no-referrer"
-                            className="hidden sm:block h-8 w-8 shrink-0 rounded-full border border-[#10B981]/55 object-cover shadow-[0_0_14px_rgba(16,185,129,0.3)]"
+                            className="hidden sm:block h-8 w-8 shrink-0 rounded-full border border-[#818CF8]/55 object-cover"
                           />
-                          <div className="relative z-20 max-w-[52%] min-w-[210px] rounded-2xl rounded-bl-sm border border-[#10B981]/40 bg-[#0C0B14]/80 backdrop-blur-md py-2.5 px-3.5 text-sm leading-relaxed text-[#F8FAFC] shadow-[0_12px_28px_rgba(0,0,0,0.55)]">
+                          <div className="relative z-20 max-w-[52%] min-w-[210px] rounded-2xl rounded-bl-sm border border-[#818CF8]/40 bg-[#0C0B14]/80 backdrop-blur-md py-2.5 px-3.5 text-sm leading-relaxed text-[#F8FAFC] shadow-[0_12px_28px_rgba(0,0,0,0.55)]">
                             <p className="whitespace-pre-line text-[#F8FAFC] drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
                               {words.slice(0, visibleCount).join(' ')}
                             </p>
@@ -2860,12 +2864,12 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                               <button
                                 type="button"
                                 onClick={handleTapToHearIdeaVoice}
-                                className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-[#F59E0B]/60 bg-[#F59E0B]/15 px-2.5 py-1 text-[11px] font-bold text-[#FEF08A] hover:bg-[#F59E0B]/25 transition-colors"
+                                className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-[#818CF8]/60 bg-[#818CF8]/15 px-2.5 py-1 text-[11px] font-bold text-[#C7D2FE] hover:bg-[#818CF8]/25 transition-colors"
                               >
-                                <span>ðŸ”Š Tap to Hear Voice</span>
+                                <Volume2 className="h-4 w-4" /><span>Tap to Hear Voice</span>
                               </button>
                             )}
-                            <div className="mt-1 flex items-center justify-between gap-2 text-[10px] font-mono text-[#6EE7B7] drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
+                            <div className="mt-1 flex items-center justify-between gap-2 text-[10px] font-mono text-[#A5B4FC] drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
                               <span>Fatima Zara</span>
                               <span>
                                 {isCurrentStep && ideaSpeaking && !isRevealed
@@ -2881,13 +2885,13 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                       (typeof ideaIntroStep === 'number' &&
                         !ideaStepFinished[ideaIntroStep - 1] &&
                         (ideaWordCounts[ideaIntroStep - 1] ?? 0) === 0)) && (
-                      <div className="relative z-20 max-w-[52%] min-w-[220px] rounded-2xl rounded-bl-sm border border-[#2563EB]/45 bg-[#0C0B14]/88 backdrop-blur-md px-4 py-3.5 shadow-[0_12px_28px_rgba(0,0,0,0.55)]">
+                      <div className="relative z-20 max-w-[52%] min-w-[220px] rounded-2xl rounded-bl-sm border border-[#4F46E5]/45 bg-[#0C0B14]/88 backdrop-blur-md px-4 py-3.5 shadow-[0_12px_28px_rgba(0,0,0,0.55)]">
                         <div className="flex items-center gap-3">
                           <span className="flex items-center gap-1 shrink-0" aria-hidden="true">
-                            <span className="h-2.5 w-1 rounded-full bg-[#2563EB] animate-pulse" />
-                            <span className="h-5 w-1 rounded-full bg-[#F59E0B] animate-pulse" />
-                            <span className="h-3.5 w-1 rounded-full bg-[#38BDF8] animate-pulse" />
-                            <span className="h-5 w-1 rounded-full bg-[#FEF08A] animate-pulse" />
+                            <span className="h-2.5 w-1 rounded-full bg-[#4F46E5] animate-pulse" />
+                            <span className="h-5 w-1 rounded-full bg-[#818CF8] animate-pulse" />
+                            <span className="h-3.5 w-1 rounded-full bg-[#818CF8] animate-pulse" />
+                            <span className="h-5 w-1 rounded-full bg-[#C7D2FE] animate-pulse" />
                           </span>
                           <span className="text-xs sm:text-sm font-medium text-[#F8FAFC]">
                             Fatima Zara AI is loading...
@@ -2975,26 +2979,26 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                               src={fatimaMessageAvatar}
                               alt="Fatima Zara AI"
                               referrerPolicy="no-referrer"
-                              className="hidden sm:block h-8 w-8 shrink-0 rounded-full border border-[#F59E0B]/55 object-cover shadow-[0_0_14px_rgba(245,158,11,0.3)]"
+                              className="hidden sm:block h-8 w-8 shrink-0 rounded-full border border-[#818CF8]/55 object-cover"
                             />
                           )}
                           <div
-                            className={`relative z-20 max-w-[52%] min-w-[200px] rounded-2xl backdrop-blur-md border py-2.5 px-3.5 text-sm leading-relaxed text-[#F8FAFC] ${
+                            className={`relative z-20 max-w-[52%] min-w-[200px] rounded-2xl py-2.5 px-3.5 text-sm leading-relaxed text-[#F8FAFC] ${
                               isAi
-                                ? 'rounded-bl-sm bg-[#0C0B14]/80 border-[#8B5CF6]/40 shadow-[0_12px_28px_rgba(0,0,0,0.55)]'
-                                : 'rounded-bl-sm bg-[#131120]/85 border-[#F59E0B]/45 shadow-[0_12px_28px_rgba(0,0,0,0.55)]'
+                                ? 'rounded-bl-sm sv-bubble-ai'
+                                : 'rounded-bl-sm sv-bubble-user'
                             }`}
                           >
                             {!isAi && msg.selectedImageSrc && (
                               <div className="mb-1.5 flex items-center gap-2.5">
-                                <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg border border-[#F59E0B]/50 bg-[#050508]">
+                                <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg border border-[#818CF8]/50 bg-[#050508]">
                                   <ResilientGameImage
                                     src={msg.selectedImageSrc}
                                     alt={msg.text}
                                     className="h-full w-full object-cover"
                                   />
                                   {msg.selectedImageKey && (
-                                    <span className="absolute top-0.5 left-0.5 flex h-4 w-4 items-center justify-center rounded bg-[#050508]/90 font-mono text-[9px] font-extrabold text-[#FEF08A] border border-[#F59E0B]/50">
+                                    <span className="absolute top-0.5 left-0.5 flex h-4 w-4 items-center justify-center rounded bg-[#050508]/90 font-mono text-[9px] font-extrabold text-[#C7D2FE] border border-[#818CF8]/50">
                                       {msg.selectedImageKey}
                                     </span>
                                   )}
@@ -3011,10 +3015,10 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                                     className="flex items-center gap-1 shrink-0"
                                     aria-hidden="true"
                                   >
-                                    <span className="h-2.5 w-1 rounded-full bg-[#2563EB] animate-pulse" />
-                                    <span className="h-5 w-1 rounded-full bg-[#F59E0B] animate-pulse" />
-                                    <span className="h-3.5 w-1 rounded-full bg-[#38BDF8] animate-pulse" />
-                                    <span className="h-5 w-1 rounded-full bg-[#FEF08A] animate-pulse" />
+                                    <span className="h-2.5 w-1 rounded-full bg-[#4F46E5] animate-pulse" />
+                                    <span className="h-5 w-1 rounded-full bg-[#818CF8] animate-pulse" />
+                                    <span className="h-3.5 w-1 rounded-full bg-[#818CF8] animate-pulse" />
+                                    <span className="h-5 w-1 rounded-full bg-[#C7D2FE] animate-pulse" />
                                   </span>
                                   <span className="text-xs sm:text-sm font-medium text-[#F8FAFC]">
                                     Fatima Zara AI is loading...
@@ -3029,14 +3033,14 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                               <button
                                 type="button"
                                 onClick={handleTapToHearSegmentVoice}
-                                className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-[#F59E0B]/60 bg-[#F59E0B]/15 px-2.5 py-1 text-[11px] font-bold text-[#FEF08A] hover:bg-[#F59E0B]/25 transition-colors"
+                                className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-[#818CF8]/60 bg-[#818CF8]/15 px-2.5 py-1 text-[11px] font-bold text-[#C7D2FE] hover:bg-[#818CF8]/25 transition-colors"
                               >
-                                <span>ðŸ”Š Tap to Hear Voice</span>
+                                <Volume2 className="h-4 w-4" /><span>Tap to Hear Voice</span>
                               </button>
                             )}
                             <div
                               className={`mt-1 flex items-center justify-between gap-2 text-[10px] font-mono drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)] ${
-                                isAi ? 'text-[#C4B5FD]' : 'text-[#FEF08A]'
+                                isAi ? 'text-[#A5B4FC]' : 'text-[#C7D2FE]'
                               }`}
                             >
                               <span>{isAi ? 'Fatima Zara' : language === 'roman' ? 'Aap' : 'You'}</span>
@@ -3080,7 +3084,7 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                                             careerQuestionId27: activeQ27.id,
                                           });
                                         }}
-                                        className="group flex flex-col overflow-hidden rounded-xl border border-white/15 bg-[#0C0B14]/95 text-left transition-all cursor-pointer hover:border-[#F59E0B] hover:scale-[1.02] hover:shadow-[0_0_20px_rgba(245,158,11,0.28)] disabled:opacity-45 disabled:cursor-not-allowed"
+                                        className="group flex flex-col overflow-hidden rounded-xl border border-white/15 bg-[#0C0B14]/95 text-left transition-all cursor-pointer hover:border-[#818CF8] hover:scale-[1.02] hover:shadow-[0_0_20px_rgba(129, 140, 248,0.28)] disabled:opacity-45 disabled:cursor-not-allowed"
                                       >
                                         <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#050508]">
                                           {opt.imageSrc && (
@@ -3090,7 +3094,7 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                                               className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                                             />
                                           )}
-                                          <span className="absolute top-1.5 left-1.5 flex h-6 w-6 items-center justify-center rounded-lg border border-[#F59E0B]/60 bg-[#050508]/90 font-mono text-[11px] font-extrabold text-[#FEF08A] backdrop-blur-sm group-hover:border-[#F59E0B] group-hover:bg-[#F59E0B] group-hover:text-[#050508] transition-colors">
+                                          <span className="absolute top-1.5 left-1.5 flex h-6 w-6 items-center justify-center rounded-lg border border-[#818CF8]/60 bg-[#050508]/90 font-mono text-[11px] font-extrabold text-[#C7D2FE] backdrop-blur-sm group-hover:border-[#818CF8] group-hover:bg-[#818CF8] group-hover:text-[#050508] transition-colors">
                                             {opt.key}
                                           </span>
                                         </div>
@@ -3119,14 +3123,14 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                                       }}
                                       className={`group flex w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-left backdrop-blur-md transition-all cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${
                                         inlineOtherQuestionId === activeQ27.id
-                                          ? 'border-[#10B981]/80 bg-[#10B981]/15'
-                                          : 'border-[#F59E0B]/40 bg-[#0C0B14]/95 hover:border-[#F59E0B]/80 hover:bg-[#131120]'
+                                          ? 'border-[#818CF8]/80 bg-[#818CF8]/15'
+                                          : 'border-[#818CF8]/40 bg-[#0C0B14]/95 hover:border-[#818CF8]/80 hover:bg-[#131120]'
                                       }`}
                                     >
-                                      <span className="flex h-7 px-2 shrink-0 items-center justify-center rounded-lg border border-[#F59E0B]/45 bg-[#F59E0B]/15 font-mono text-[11px] font-extrabold text-[#FEF08A]">
+                                      <span className="flex h-7 px-2 shrink-0 items-center justify-center rounded-lg border border-[#818CF8]/45 bg-[#818CF8]/15 font-mono text-[11px] font-extrabold text-[#C7D2FE]">
                                         {otherOpt.key}
                                       </span>
-                                      <span className="text-xs sm:text-[13px] font-medium leading-snug text-[#FEF08A]">
+                                      <span className="text-xs sm:text-[13px] font-medium leading-snug text-[#C7D2FE]">
                                         {otherOpt[language]}
                                       </span>
                                     </button>
@@ -3152,7 +3156,7 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                                           setInlineOtherQuestionId(null);
                                           setInlineOtherText('');
                                         }}
-                                        className="flex items-center gap-2 rounded-xl border border-[#10B981]/50 bg-[#050508]/95 p-2"
+                                        className="flex items-center gap-2 rounded-xl border border-[#818CF8]/50 bg-[#050508]/95 p-2"
                                       >
                                         <input
                                           type="text"
@@ -3166,7 +3170,7 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                                               ? 'Apna jawab yahan likhein...'
                                               : 'Write your custom answer here...'
                                           }
-                                          className="h-9 flex-1 rounded-lg border border-white/15 bg-[#0C0B14] px-3 text-xs text-white placeholder-[#94A3B8]/65 focus:border-[#10B981] focus:outline-none"
+                                          className="h-9 flex-1 rounded-lg border border-white/15 bg-[#0C0B14] px-3 text-xs text-white placeholder-[#94A3B8]/65 focus:border-[#818CF8] focus:outline-none"
                                         />
                                         <button
                                           type="submit"
@@ -3210,14 +3214,14 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                                         }}
                                         className={`group flex w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-left backdrop-blur-md transition-all cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${
                                           isOpen
-                                            ? 'border-[#10B981]/80 bg-[#10B981]/15'
-                                            : 'border-[#F59E0B]/40 bg-[#0C0B14]/95 hover:border-[#F59E0B]/80 hover:bg-[#131120]'
+                                            ? 'border-[#818CF8]/80 bg-[#818CF8]/15'
+                                            : 'border-[#818CF8]/40 bg-[#0C0B14]/95 hover:border-[#818CF8]/80 hover:bg-[#131120]'
                                         }`}
                                       >
-                                        <span className="flex h-7 min-w-[28px] px-1.5 shrink-0 items-center justify-center rounded-lg border border-[#F59E0B]/45 bg-[#F59E0B]/15 font-mono text-[11px] font-extrabold text-[#FEF08A]">
+                                        <span className="flex h-7 min-w-[28px] px-1.5 shrink-0 items-center justify-center rounded-lg border border-[#818CF8]/45 bg-[#818CF8]/15 font-mono text-[11px] font-extrabold text-[#C7D2FE]">
                                           {opt.key}
                                         </span>
-                                        <span className="text-xs sm:text-[13px] font-medium leading-snug text-[#FEF08A]">
+                                        <span className="text-xs sm:text-[13px] font-medium leading-snug text-[#C7D2FE]">
                                           {optionLabel}
                                         </span>
                                       </button>
@@ -3243,7 +3247,7 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                                             setInlineOtherQuestionId(null);
                                             setInlineOtherText('');
                                           }}
-                                          className="flex items-center gap-2 rounded-xl border border-[#10B981]/50 bg-[#050508]/95 p-2"
+                                          className="flex items-center gap-2 rounded-xl border border-[#818CF8]/50 bg-[#050508]/95 p-2"
                                         >
                                           <input
                                             type="text"
@@ -3257,7 +3261,7 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                                                 ? 'Apna jawab yahan likhein...'
                                                 : 'Write your custom answer here...'
                                             }
-                                            className="h-9 flex-1 rounded-lg border border-white/15 bg-[#0C0B14] px-3 text-xs text-white placeholder-[#94A3B8]/65 focus:border-[#10B981] focus:outline-none"
+                                            className="h-9 flex-1 rounded-lg border border-white/15 bg-[#0C0B14] px-3 text-xs text-white placeholder-[#94A3B8]/65 focus:border-[#818CF8] focus:outline-none"
                                           />
                                           <button
                                             type="submit"
@@ -3287,9 +3291,9 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                                         careerQuestionId27: activeQ27.id,
                                       });
                                     }}
-                                    className="group flex items-center gap-3 rounded-xl border border-[#8B5CF6]/30 bg-[#0C0B14]/95 px-3 py-2.5 text-left backdrop-blur-md transition-all cursor-pointer hover:border-[#F59E0B]/70 hover:bg-[#131120] hover:shadow-[0_0_18px_rgba(245,158,11,0.18)] disabled:opacity-45 disabled:cursor-not-allowed"
+                                    className="group flex items-center gap-3 rounded-xl border border-[#6366F1]/30 bg-[#0C0B14]/95 px-3 py-2.5 text-left backdrop-blur-md transition-all cursor-pointer hover:border-[#818CF8]/70 hover:bg-[#131120] hover:shadow-[0_0_18px_rgba(129, 140, 248,0.18)] disabled:opacity-45 disabled:cursor-not-allowed"
                                   >
-                                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#F59E0B]/45 bg-gradient-to-br from-[#F59E0B]/20 to-[#8B5CF6]/20 font-mono text-xs font-extrabold text-[#FEF08A] group-hover:border-[#F59E0B] group-hover:bg-[#F59E0B] group-hover:text-[#050508] transition-colors">
+                                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#818CF8]/45 bg-gradient-to-br from-[#818CF8]/20 to-[#6366F1]/20 font-mono text-xs font-extrabold text-[#C7D2FE] group-hover:border-[#818CF8] group-hover:bg-[#818CF8] group-hover:text-[#050508] transition-colors">
                                       {opt.key}
                                     </span>
                                     <span className="text-xs sm:text-[13px] font-medium leading-snug text-[#F8FAFC] group-hover:text-white">
@@ -3343,9 +3347,9 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                                             hiddenBackendValue: formatted,
                                           })
                                         }
-                                        className="group flex items-center gap-3 rounded-xl border border-[#10B981]/30 bg-[#0C0B14]/95 px-3 py-2.5 text-left backdrop-blur-md transition-all cursor-pointer hover:border-[#F59E0B]/80 hover:bg-[#131120] hover:shadow-[0_0_18px_rgba(245,158,11,0.2)] disabled:opacity-45 disabled:cursor-not-allowed"
+                                        className="group flex items-center gap-3 rounded-xl border border-[#818CF8]/30 bg-[#0C0B14]/95 px-3 py-2.5 text-left backdrop-blur-md transition-all cursor-pointer hover:border-[#818CF8]/80 hover:bg-[#131120] hover:shadow-[0_0_18px_rgba(129, 140, 248,0.2)] disabled:opacity-45 disabled:cursor-not-allowed"
                                       >
-                                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#F59E0B]/55 bg-gradient-to-br from-[#10B981]/25 to-[#F59E0B]/25 font-mono text-xs font-extrabold text-[#FEF08A] group-hover:border-[#F59E0B] group-hover:bg-[#F59E0B] group-hover:text-[#050508] transition-colors">
+                                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#818CF8]/55 bg-gradient-to-br from-[#818CF8]/25 to-[#818CF8]/25 font-mono text-xs font-extrabold text-[#C7D2FE] group-hover:border-[#818CF8] group-hover:bg-[#818CF8] group-hover:text-[#050508] transition-colors">
                                           {opt.key}
                                         </span>
                                         <span className="text-xs sm:text-[13px] font-medium leading-snug text-[#F8FAFC] group-hover:text-white">
@@ -3367,14 +3371,14 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                                       }}
                                       className={`flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-bold transition-all disabled:opacity-45 disabled:cursor-not-allowed ${
                                         isOtherModeFocused
-                                          ? 'border-[#10B981] bg-[#10B981]/20 text-[#6EE7B7]'
-                                          : 'border-[#F59E0B]/45 bg-[#131120] text-[#FEF08A] hover:border-[#10B981]/70 hover:bg-[#10B981]/12 hover:text-white'
+                                          ? 'border-[#818CF8] bg-[#818CF8]/20 text-[#A5B4FC]'
+                                          : 'border-[#818CF8]/45 bg-[#131120] text-[#C7D2FE] hover:border-[#818CF8]/70 hover:bg-[#818CF8]/12 hover:text-white'
                                       }`}
                                     >
                                       <span>
                                         {language === 'roman'
-                                          ? 'âœï¸ Other (Apna Jawab Likhein)'
-                                          : 'âœï¸ Other (Write Your Own)'}
+                                          ? '✍️ Other (Apna Jawab Likhein)'
+                                          : '✍️ Other (Write Your Own)'}
                                       </span>
                                     </button>
                                   )}
@@ -3399,7 +3403,7 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                                           hiddenBackendValue: pill,
                                         })
                                       }
-                                      className="rounded-xl border border-[#10B981]/35 bg-[#0C0B14]/95 px-3.5 py-2 text-xs font-semibold text-[#F8FAFC] backdrop-blur-md transition-all cursor-pointer hover:border-[#F59E0B] hover:bg-[#F59E0B]/15 hover:text-[#FEF08A] disabled:opacity-45 disabled:cursor-not-allowed"
+                                      className="rounded-xl border border-[#818CF8]/35 bg-[#0C0B14]/95 px-3.5 py-2 text-xs font-semibold text-[#F8FAFC] backdrop-blur-md transition-all cursor-pointer hover:border-[#818CF8] hover:bg-[#818CF8]/15 hover:text-[#C7D2FE] disabled:opacity-45 disabled:cursor-not-allowed"
                                     >
                                       {pill}
                                     </button>
@@ -3417,13 +3421,13 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                                       }}
                                       className={`rounded-xl border px-3.5 py-2 text-xs font-bold transition-all disabled:opacity-45 disabled:cursor-not-allowed ${
                                         isOtherModeFocused
-                                          ? 'border-[#10B981] bg-[#10B981]/20 text-[#6EE7B7]'
-                                          : 'border-[#F59E0B]/45 bg-[#131120] text-[#FEF08A] hover:border-[#10B981]/70 hover:bg-[#10B981]/12 hover:text-white'
+                                          ? 'border-[#818CF8] bg-[#818CF8]/20 text-[#A5B4FC]'
+                                          : 'border-[#818CF8]/45 bg-[#131120] text-[#C7D2FE] hover:border-[#818CF8]/70 hover:bg-[#818CF8]/12 hover:text-white'
                                       }`}
                                     >
                                       {language === 'roman'
-                                        ? 'âœï¸ Other (Apna Jawab Likhein)'
-                                        : 'âœï¸ Other (Write Your Own)'}
+                                        ? '✍️ Other (Apna Jawab Likhein)'
+                                        : '✍️ Other (Write Your Own)'}
                                     </button>
                                   )}
                                 </div>
@@ -3466,14 +3470,14 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                                           onClick={() => toggleItem(item)}
                                           className={`inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition-all cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${
                                             checked
-                                              ? 'border-[#F59E0B] bg-gradient-to-r from-[#10B981]/25 to-[#F59E0B]/20 text-[#FEF08A]'
-                                              : 'border-white/15 bg-[#0C0B14]/90 text-[#CBD5E1] hover:border-[#10B981]/60 hover:text-white'
+                                              ? 'border-[#818CF8] bg-gradient-to-r from-[#818CF8]/25 to-[#818CF8]/20 text-[#C7D2FE]'
+                                              : 'border-white/15 bg-[#0C0B14]/90 text-[#CBD5E1] hover:border-[#818CF8]/60 hover:text-white'
                                           }`}
                                         >
                                           <span
                                             className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border ${
                                               checked
-                                                ? 'border-[#F59E0B] bg-[#F59E0B] text-[#050508]'
+                                                ? 'border-[#818CF8] bg-[#818CF8] text-[#050508]'
                                                 : 'border-white/30 bg-transparent'
                                             }`}
                                           >
@@ -3501,7 +3505,7 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                                           hiddenBackendValue: joined,
                                         });
                                       }}
-                                      className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#FEF08A] via-[#F59E0B] to-[#D97706] px-4 py-2 text-xs font-extrabold text-[#050508] shadow-[0_0_20px_rgba(245,158,11,0.32)] transition-transform hover:scale-[1.02] disabled:opacity-40 disabled:cursor-not-allowed"
+                                      className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#C7D2FE] via-[#818CF8] to-[#6366F1] px-4 py-2 text-xs font-extrabold text-[#050508] transition-transform hover:scale-[1.02] disabled:opacity-40 disabled:cursor-not-allowed"
                                     >
                                       <span>
                                         Confirm Selection (
@@ -3528,15 +3532,15 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                       src={fatimaMessageAvatar}
                       alt="Fatima Zara typing"
                       referrerPolicy="no-referrer"
-                      className="hidden sm:block h-8 w-8 shrink-0 rounded-full border border-[#F59E0B]/55 object-cover shadow-[0_0_14px_rgba(245,158,11,0.3)]"
+                      className="hidden sm:block h-8 w-8 shrink-0 rounded-full border border-[#818CF8]/55 object-cover"
                     />
-                    <div className="flex items-center gap-2.5 rounded-2xl rounded-bl-sm border border-[#8B5CF6]/40 bg-[#0C0B14]/85 backdrop-blur-md shadow-[0_12px_28px_rgba(0,0,0,0.55)] px-4 py-3">
+                    <div className="sv-bubble-ai flex items-center gap-3 rounded-2xl rounded-bl-sm px-4 py-3">
                       <span className="flex items-center gap-1.5">
-                        <span className="typing-dot-1 h-2 w-2 rounded-full bg-[#F59E0B]" />
-                        <span className="typing-dot-2 h-2 w-2 rounded-full bg-[#8B5CF6]" />
-                        <span className="typing-dot-3 h-2 w-2 rounded-full bg-[#10B981]" />
+                        <span className="typing-dot-1 h-2 w-2 rounded-full bg-[#818CF8]" />
+                        <span className="typing-dot-2 h-2 w-2 rounded-full bg-[#6366F1]" />
+                        <span className="typing-dot-3 h-2 w-2 rounded-full bg-[#818CF8]" />
                       </span>
-                      <span className="text-xs font-medium text-[#FEF08A]">
+                      <span className="text-xs font-medium text-[#C7D2FE]">
                         {language === 'roman'
                           ? 'Fatima Zara likh rahi hain...'
                           : 'Fatima Zara is writing...'}
@@ -3558,10 +3562,10 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                   const qCount = completedSub?.questions.length || 0;
 
                   return (
-                    <div className="relative z-20 max-w-[68%] min-w-[250px] rounded-2xl border border-[#F59E0B]/65 bg-gradient-to-br from-[#0C0B14]/95 via-[#131120]/95 to-[#050508]/95 p-4 shadow-[0_0_36px_rgba(245,158,11,0.28),0_0_24px_rgba(139,92,246,0.22)] backdrop-blur-xl">
+                    <div className="relative z-20 max-w-[68%] min-w-[250px] rounded-2xl border border-[#818CF8]/65 bg-gradient-to-br from-[#0C0B14]/95 via-[#131120]/95 to-[#050508]/95 p-4 backdrop-blur-xl">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F59E0B]/45 bg-[#F59E0B]/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#FEF08A]">
-                          <Sparkles className="h-3 w-3 text-[#F59E0B]" />
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#818CF8]/45 bg-[#818CF8]/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#C7D2FE]">
+                          <Sparkles className="h-3 w-3 text-[#818CF8]" />
                           <span>
                             {activeMilestoneSegment === 0
                               ? 'ASSESSMENT UNLOCKED'
@@ -3570,21 +3574,21 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                               : 'MILESTONE UNLOCKED'}
                           </span>
                         </span>
-                        <span className="font-mono text-[11px] font-bold text-[#10B981]">
+                        <span className="font-mono text-[11px] font-bold text-[#818CF8]">
                           {activeMilestoneSegment === 0
-                            ? 'âœ“ PKR 99 Verified'
-                            : `âœ“ ${qCount}/${qCount} Complete`}
+                            ? '✓ PKR 99 Verified'
+                            : `✓ ${qCount}/${qCount} Complete`}
                         </span>
                       </div>
 
                       <p className="mt-2 font-display text-sm sm:text-base font-extrabold text-white">
                         {activeMilestoneSegment === 0
                           ? language === 'roman'
-                            ? 'âœ¨ 7-Submit Career Discovery Assessment Unlock Ho Gaya Hai...'
-                            : 'âœ¨ Your 7-Submit Career Discovery Assessment Is Now Unlocked...'
+                            ? '✨ 7-Submit Career Discovery Assessment Unlock Ho Gaya Hai...'
+                            : '✨ Your 7-Submit Career Discovery Assessment Is Now Unlocked...'
                           : activeMilestoneSegment === 7
-                          ? `ðŸ† ${completedSub?.submitCode}: ${completedSub?.title[language]} — 100% Complete`
-                          : `âœ¨ ${completedSub?.submitCode}: ${completedSub?.title[language]} — 100% Complete`}
+                          ? `🏆 ${completedSub?.submitCode}: ${completedSub?.title[language]} — 100% Complete`
+                          : `✨ ${completedSub?.submitCode}: ${completedSub?.title[language]} — 100% Complete`}
                       </p>
 
                       <p className="mt-1 text-xs text-[#CBD5E1]">
@@ -3603,18 +3607,18 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                         <div className="flex items-center justify-between text-[10.5px] font-mono text-[#94A3B8] mb-1">
                           <span>
                             {activeMilestoneSegment === 0
-                              ? 'Initializing 7-Submit Career Discovery Â· Live Voice'
+                              ? 'Initializing 7-Submit Career Discovery · Live Voice'
                               : activeMilestoneSegment === 7
                               ? '7 of 7 Submits Unlocked — Tayyar Ho Rahi Hai Aapki Complete Report!'
-                              : `Milestone Poll Â· ${activeMilestoneSegment} of 7 Submits Unlocked`}
+                              : `Milestone Poll · ${activeMilestoneSegment} of 7 Submits Unlocked`}
                           </span>
-                          <span className="font-bold text-[#FEF08A]">
+                          <span className="font-bold text-[#C7D2FE]">
                             {milestonePollPct}%
                           </span>
                         </div>
                         <div className="h-2 w-full overflow-hidden rounded-full bg-white/[0.08] p-[1px]">
                           <div
-                            className="h-full rounded-full bg-gradient-to-r from-[#F59E0B] via-[#8B5CF6] to-[#10B981] shadow-[0_0_14px_rgba(245,158,11,0.55)] transition-all duration-[1800ms] ease-out"
+                            className="h-full rounded-full bg-gradient-to-r from-[#818CF8] via-[#6366F1] to-[#818CF8] transition-all duration-[1800ms] ease-out"
                             style={{ width: `${milestonePollPct}%` }}
                           />
                         </div>
@@ -3623,9 +3627,9 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                             {completedSub.questions.map((sq) => (
                               <span
                                 key={sq.id}
-                                className="inline-flex items-center gap-0.5 rounded border border-[#10B981]/40 bg-[#10B981]/15 px-1.5 py-0.5 font-mono text-[9.5px] font-bold text-[#6EE7B7]"
+                                className="inline-flex items-center gap-0.5 rounded border border-[#818CF8]/40 bg-[#818CF8]/15 px-1.5 py-0.5 font-mono text-[9.5px] font-bold text-[#A5B4FC]"
                               >
-                                {sq.id} âœ“
+                                {sq.id} ✓
                               </span>
                             ))}
                           </div>
@@ -3637,25 +3641,25 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
 
                 {/* 4-Second Emerald + Gold Idea Check Submit Celebration (20% -> 40% -> 60% -> 80% -> 100%) */}
                 {isIdea && ideaMilestoneStep !== null && (
-                  <div className="relative z-20 max-w-[68%] min-w-[250px] rounded-2xl border border-[#F59E0B]/70 bg-gradient-to-br from-[#0C0B14]/95 via-[#071A16]/95 to-[#1B1308]/95 p-4 shadow-[0_0_36px_rgba(16,185,129,0.28),0_0_24px_rgba(245,158,11,0.24)] backdrop-blur-xl">
+                  <div className="relative z-20 max-w-[68%] min-w-[250px] rounded-2xl border border-[#818CF8]/70 bg-gradient-to-br from-[#0C0B14]/95 via-[#071A16]/95 to-[#1B1308]/95 p-4 backdrop-blur-xl">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F59E0B]/55 bg-[#F59E0B]/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#FEF08A]">
-                        <Zap className="h-3 w-3 text-[#F59E0B]" />
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#818CF8]/55 bg-[#818CF8]/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#C7D2FE]">
+                        <Zap className="h-3 w-3 text-[#818CF8]" />
                         <span>
                           {ideaMilestoneStep === 5
                             ? 'VENTURE AUDIT 100% COMPLETE'
                             : 'SUBMIT MILESTONE UNLOCKED'}
                         </span>
                       </span>
-                      <span className="font-mono text-[11px] font-bold text-[#10B981]">
-                        âœ“ {IDEA_SUBMITS[ideaMilestoneStep - 1]?.questionIndexes.length || 0}/
+                      <span className="font-mono text-[11px] font-bold text-[#818CF8]">
+                        ✓ {IDEA_SUBMITS[ideaMilestoneStep - 1]?.questionIndexes.length || 0}/
                         {IDEA_SUBMITS[ideaMilestoneStep - 1]?.questionIndexes.length || 0} Complete
                       </span>
                     </div>
 
                     <p className="mt-2 font-display text-sm sm:text-base font-extrabold text-white">
                       {ideaMilestoneStep === 5
-                        ? `ðŸ† ${IDEA_SUBMITS[4]?.submitCode}: ${IDEA_SUBMITS[4]?.title} — 100% Complete`
+                        ? `🏆 ${IDEA_SUBMITS[4]?.submitCode}: ${IDEA_SUBMITS[4]?.title} — 100% Complete`
                         : `âš¡ ${IDEA_SUBMITS[ideaMilestoneStep - 1]?.submitCode}: ${IDEA_SUBMITS[ideaMilestoneStep - 1]?.title} — Complete!`}
                     </p>
 
@@ -3674,15 +3678,15 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                         <span>
                           {ideaMilestoneStep === 5
                             ? '5 of 5 Submits Complete — Venture Viability Radar 100%'
-                            : `Venture Viability Radar Â· ${ideaMilestoneStep} of 5 Submits Complete`}
+                            : `Venture Viability Radar · ${ideaMilestoneStep} of 5 Submits Complete`}
                         </span>
-                        <span className="font-bold text-[#FEF08A]">
+                        <span className="font-bold text-[#C7D2FE]">
                           {ideaMilestonePct}%
                         </span>
                       </div>
                       <div className="h-2 w-full overflow-hidden rounded-full bg-white/[0.08] p-[1px]">
                         <div
-                          className="h-full rounded-full bg-gradient-to-r from-[#10B981] via-[#34D399] to-[#F59E0B] shadow-[0_0_14px_rgba(245,158,11,0.65)] transition-all duration-[2800ms] ease-out"
+                          className="h-full rounded-full bg-gradient-to-r from-[#818CF8] via-[#818CF8] to-[#818CF8] transition-all duration-[2800ms] ease-out"
                           style={{ width: `${ideaMilestonePct}%` }}
                         />
                       </div>
@@ -3692,10 +3696,10 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
 
                 {/* Paywall Prompt Card inside Chat when gated and intro is not active */}
                 {!isCareerIntroActive && !isIdeaIntroActive && isWaitingForPaywall && (
-                  <div className="relative z-20 max-w-[52%] min-w-[240px] rounded-2xl border border-[#F59E0B]/55 bg-[#0C0B14]/92 backdrop-blur-md p-4 shadow-lg">
+                  <div className="relative z-20 max-w-[52%] min-w-[240px] rounded-2xl border border-[#818CF8]/55 bg-[#0C0B14]/92 backdrop-blur-md p-4 shadow-lg">
                     <div className="flex flex-col gap-3">
                       <div className="flex items-start gap-2.5">
-                        <Lock className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[#F59E0B]" />
+                        <Lock className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[#818CF8]" />
                         <div>
                           <p className="font-display text-sm font-bold text-[#F8FAFC]">
                             {isIdea
@@ -3713,7 +3717,7 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                               ? 'PKR 99 pay karke Fatima Zara ke sath Submit 01 se 07 (Q01–Q27) ka complete Career Discovery shuru karein.'
                               : 'Pay PKR 99 to unlock Submit 01–07 (Q01–Q27) Career Discovery and your personalized Career Blueprint.'}
                           </p>
-                          <p className="mt-1.5 rounded-lg border border-[#10B981]/35 bg-[#10B981]/10 px-2.5 py-1.5 text-[11px] text-[#6EE7B7]">
+                          <p className="mt-1.5 rounded-lg border border-[#818CF8]/35 bg-[#818CF8]/10 px-2.5 py-1.5 text-[11px] text-[#A5B4FC]">
                             PKR {consultationFeePkr} mein yeh 1 mukammal report unlock hogi. Har naye Career check ya naye Idea verification ke liye alag PKR {consultationFeePkr} fee hogi.
                           </p>
                         </div>
@@ -3734,12 +3738,12 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
 
                 {/* Interview Complete CTA & Tamper Lock inside Chat */}
                 {isComplete && (
-                  <div className="relative z-20 max-w-[54%] min-w-[240px] rounded-2xl border border-[#10B981]/50 bg-[#0C0B14]/92 backdrop-blur-md p-4 shadow-lg">
-                    <div className="flex items-center gap-2 text-[11px] font-mono font-bold text-[#6EE7B7]">
+                  <div className="relative z-20 max-w-[54%] min-w-[240px] rounded-2xl border border-[#818CF8]/50 bg-[#0C0B14]/92 backdrop-blur-md p-4 shadow-lg">
+                    <div className="flex items-center gap-2 text-[11px] font-mono font-bold text-[#A5B4FC]">
                       <Lock className="h-3.5 w-3.5" />
                       <span>
                         Report Locked &amp; Saved in Vault
-                        {activeSessionTransactionId ? ` Â· ${activeSessionTransactionId}` : ''}
+                        {activeSessionTransactionId ? ` · ${activeSessionTransactionId}` : ''}
                       </span>
                     </div>
                     <p className="mt-1.5 font-display text-sm sm:text-base font-bold text-[#F8FAFC]">
@@ -3790,22 +3794,22 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
 
           {/* Voice Toast Notification */}
           {voiceToast && (
-            <div className="mx-4 mb-1.5 rounded-xl border border-[#F59E0B]/40 bg-[#050508]/95 px-4 py-2 text-xs text-[#F8FAFC]">
+            <div className="mx-4 mb-1.5 rounded-xl border border-[#818CF8]/40 bg-[#050508]/95 px-4 py-2 text-xs text-[#F8FAFC]">
               {voiceToast}
             </div>
           )}
 
           {/* Active Voice Waveform Bar */}
           {isListening && (
-            <div className="mx-4 mb-1.5 flex items-center justify-between gap-3 rounded-xl border border-[#10B981]/50 bg-[#10B981]/10 px-4 py-2">
+            <div className="mx-4 mb-1.5 flex items-center justify-between gap-3 rounded-xl border border-[#818CF8]/50 bg-[#818CF8]/10 px-4 py-2">
               <div className="flex items-center gap-3">
                 <span className="flex items-center gap-1">
-                  <span className="h-3 w-1 rounded-full bg-[#F59E0B] animate-pulse" />
-                  <span className="h-5 w-1 rounded-full bg-[#10B981] animate-pulse" />
-                  <span className="h-4 w-1 rounded-full bg-[#8B5CF6] animate-pulse" />
-                  <span className="h-6 w-1 rounded-full bg-[#10B981] animate-pulse" />
+                  <span className="h-3 w-1 rounded-full bg-[#818CF8] animate-pulse" />
+                  <span className="h-5 w-1 rounded-full bg-[#818CF8] animate-pulse" />
+                  <span className="h-4 w-1 rounded-full bg-[#6366F1] animate-pulse" />
+                  <span className="h-6 w-1 rounded-full bg-[#818CF8] animate-pulse" />
                 </span>
-                <span className="text-xs font-medium text-[#6EE7B7]">
+                <span className="text-xs font-medium text-[#A5B4FC]">
                   {copy.voiceListening}
                 </span>
               </div>
@@ -3821,12 +3825,12 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
 
           {/* Mode B Compact 100% Idea Privacy & Zero-Leak Vault Shield */}
           {isIdea && !isWaitingForPaywall && !isComplete && (
-            <div className="flex items-center gap-2 border-t border-[#10B981]/30 bg-gradient-to-r from-[#050508] via-[#0C0B14] to-[#050508] px-3.5 py-1.5 text-[11px] text-[#6EE7B7]">
-              <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#10B981]" />
+            <div className="flex items-center gap-2 border-t border-[#818CF8]/30 bg-gradient-to-r from-[#050508] via-[#0C0B14] to-[#050508] px-3.5 py-1.5 text-[11px] text-[#A5B4FC]">
+              <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#818CF8]" />
               <span className="truncate font-medium">
                 {language === 'roman'
-                  ? 'ðŸ”’ 100% Idea Privacy Vault: Aapka idea encrypted aur mehfooz hai — kisi teesre shakhs ya company ke sath share nahi kiya jata.'
-                  : 'ðŸ”’ 100% Idea Privacy Vault: Your idea is encrypted & protected — never shared with any third party or company.'}
+                  ? '🔒 100% Idea Privacy Vault: Aapka idea encrypted aur mehfooz hai — kisi teesre shakhs ya company ke sath share nahi kiya jata.'
+                  : '🔒 100% Idea Privacy Vault: Your idea is encrypted & protected — never shared with any third party or company.'}
               </span>
             </div>
           )}
@@ -3935,14 +3939,14 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
             !isWaitingForPaywall &&
             !isComplete &&
             activeQuestion && (
-              <div className="border-t border-white/[0.08] bg-[#0C0B14] px-3 pt-2.5 pb-2.5 sm:px-5">
+              <div className="sv-composer border-t border-white/[0.06] px-3 pt-2.5 pb-2.5 sm:px-5">
                 {(isIdea && isIdeaVoicePendingOrPlaying) ||
                 (!isIdea && isCareerVoicePlaying) ? (
-                  <div className="flex items-center justify-center gap-2.5 rounded-xl border border-[#F59E0B]/45 bg-[#050508] px-4 py-3 text-xs font-semibold text-[#FEF08A]">
+                  <div className="flex items-center justify-center gap-2.5 rounded-xl border border-[#818CF8]/45 bg-[#050508] px-4 py-3 text-xs font-semibold text-[#C7D2FE]">
                     <span className="flex items-center gap-1" aria-hidden="true">
-                      <span className="h-2.5 w-1 rounded-full bg-[#10B981] animate-pulse" />
-                      <span className="h-4 w-1 rounded-full bg-[#F59E0B] animate-pulse" />
-                      <span className="h-3 w-1 rounded-full bg-[#8B5CF6] animate-pulse" />
+                      <span className="h-2.5 w-1 rounded-full bg-[#818CF8] animate-pulse" />
+                      <span className="h-4 w-1 rounded-full bg-[#818CF8] animate-pulse" />
+                      <span className="h-3 w-1 rounded-full bg-[#6366F1] animate-pulse" />
                     </span>
                     <span>
                       {language === 'roman'
@@ -3954,13 +3958,13 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                   isPaid &&
                   activeCareerSlot &&
                   activeCareerSlot.question.kind !== 'voice_text' ? (
-                  <div className="flex items-center justify-between gap-2 rounded-xl border border-[#8B5CF6]/35 bg-[#050508] px-4 py-2.5 text-xs text-[#CBD5E1]">
+                  <div className="flex items-center justify-between gap-2 rounded-xl border border-[#6366F1]/35 bg-[#050508] px-4 py-2.5 text-xs text-[#CBD5E1]">
                     <span>
                       {language === 'roman'
                         ? 'Upar diye gaye cards mein se apna jawab chunein ya "Other" par click karke khud likhein.'
                         : 'Select one of the option cards above or tap "Other" to write your own answer.'}
                     </span>
-                    <span className="shrink-0 font-mono text-[10.5px] font-bold text-[#FEF08A]">
+                    <span className="shrink-0 font-mono text-[10.5px] font-bold text-[#C7D2FE]">
                       {activeCareerSlot.question.id} / 27
                     </span>
                   </div>
@@ -3976,7 +3980,7 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                               type="button"
                               disabled={isWorkspaceBusy}
                               onClick={() => handleSend(chip, 'Chip')}
-                              className="rounded-full border border-[#8B5CF6]/35 bg-[#131120] px-3.5 py-2 text-xs font-semibold text-[#F8FAFC] transition-all hover:border-[#F59E0B]/75 hover:bg-[#F59E0B]/15 hover:text-[#FEF08A] disabled:opacity-45 disabled:cursor-not-allowed"
+                              className="rounded-full border border-[#6366F1]/35 bg-[#131120] px-3.5 py-2 text-xs font-semibold text-[#F8FAFC] transition-all hover:border-[#818CF8]/75 hover:bg-[#818CF8]/15 hover:text-[#C7D2FE] disabled:opacity-45 disabled:cursor-not-allowed"
                             >
                               {chip}
                             </button>
@@ -3993,13 +3997,13 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                             }}
                             className={`rounded-full border px-3.5 py-2 text-xs font-semibold transition-all disabled:opacity-45 disabled:cursor-not-allowed ${
                               isOtherModeFocused
-                                ? 'border-[#10B981] bg-[#10B981]/15 text-[#6EE7B7]'
-                                : 'border-[#F59E0B]/45 bg-[#131120] text-[#FEF08A] hover:border-[#10B981]/70 hover:bg-[#10B981]/10 hover:text-white'
+                                ? 'border-[#818CF8] bg-[#818CF8]/15 text-[#A5B4FC]'
+                                : 'border-[#818CF8]/45 bg-[#131120] text-[#C7D2FE] hover:border-[#818CF8]/70 hover:bg-[#818CF8]/10 hover:text-white'
                             }`}
                           >
                             {language === 'roman'
-                              ? 'âœï¸ Other (Apna Jawab Likhein)'
-                              : 'âœï¸ Other (Write Your Own)'}
+                              ? '✍️ Other (Apna Jawab Likhein)'
+                              : '✍️ Other (Write Your Own)'}
                           </button>
                         </div>
                       ) : (
@@ -4009,7 +4013,7 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                               type="button"
                               onClick={() => scrollChipsBy(-200)}
                               aria-label="Scroll options left"
-                              className="absolute left-0 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-[#050508]/95 text-white shadow-lg backdrop-blur-md hover:border-[#F59E0B] transition-colors"
+                              className="absolute left-0 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-[#050508]/95 text-white shadow-lg backdrop-blur-md hover:border-[#818CF8] transition-colors"
                             >
                               <ChevronLeft className="h-4 w-4" />
                             </button>
@@ -4026,7 +4030,7 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                                 type="button"
                                 disabled={isWorkspaceBusy}
                                 onClick={() => handleSend(chip, 'Chip')}
-                                className="rounded-lg border border-white/[0.12] bg-[#131120] px-3.5 py-2 text-xs font-medium text-[#F8FAFC] transition-colors hover:border-[#F59E0B]/70 hover:bg-[#F59E0B]/15 hover:text-[#FEF08A] whitespace-nowrap shrink-0 disabled:opacity-45 disabled:cursor-not-allowed"
+                                className="rounded-lg border border-white/[0.12] bg-[#131120] px-3.5 py-2 text-xs font-medium text-[#F8FAFC] transition-colors hover:border-[#818CF8]/70 hover:bg-[#818CF8]/15 hover:text-[#C7D2FE] whitespace-nowrap shrink-0 disabled:opacity-45 disabled:cursor-not-allowed"
                               >
                                 {chip}
                               </button>
@@ -4038,7 +4042,7 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                               type="button"
                               onClick={() => scrollChipsBy(200)}
                               aria-label="Scroll options right"
-                              className="absolute right-0 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-[#050508]/95 text-white shadow-lg backdrop-blur-md hover:border-[#F59E0B] transition-colors"
+                              className="absolute right-0 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-[#050508]/95 text-white shadow-lg backdrop-blur-md hover:border-[#818CF8] transition-colors"
                             >
                               <ChevronRight className="h-4 w-4" />
                             </button>
@@ -4049,9 +4053,9 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                     {trollGuardError && (
                       <div
                         role="alert"
-                        className="mb-2.5 flex items-start gap-2 rounded-xl border border-[#F59E0B]/55 bg-[#F59E0B]/12 px-3.5 py-2.5 text-xs leading-relaxed text-[#FEF3C7]"
+                        className="mb-2.5 flex items-start gap-2 rounded-xl border border-[#818CF8]/55 bg-[#818CF8]/12 px-3.5 py-2.5 text-xs leading-relaxed text-[#C7D2FE]"
                       >
-                        <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#FDE047]" />
+                        <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#C7D2FE]" />
                         <span>{trollGuardError}</span>
                       </div>
                     )}
@@ -4060,7 +4064,7 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                       onSubmit={handleFormSubmit}
                       className={`flex items-center gap-2 rounded-2xl transition-all ${
                         isOtherModeFocused
-                          ? 'p-1 -m-1 ring-2 ring-[#F59E0B]/65 shadow-[0_0_22px_rgba(245,158,11,0.22)]'
+                          ? 'p-1 -m-1 ring-2 ring-[#818CF8]/65'
                           : ''
                       }`}
                     >
@@ -4072,10 +4076,10 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                         title={copy.voiceButtonLabel}
                         className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border transition-all disabled:opacity-40 disabled:cursor-not-allowed ${
                           isListening
-                            ? 'animate-pulse border-[#10B981] bg-gradient-to-r from-[#10B981]/25 to-[#F59E0B]/20 text-[#6EE7B7] shadow-[0_0_20px_rgba(16,185,129,0.45)]'
+                            ? 'animate-pulse border-[#818CF8] bg-gradient-to-r from-[#818CF8]/25 to-[#818CF8]/20 text-[#A5B4FC]'
                             : !isIdea
-                            ? 'border-[#8B5CF6]/45 bg-[#131120] text-[#C4B5FD] hover:border-[#F59E0B]/70 hover:text-[#FEF08A]'
-                            : 'border-white/[0.12] bg-[#131120] text-[#CBD5E1] hover:border-[#10B981]/50 hover:text-white'
+                            ? 'border-[#6366F1]/45 bg-[#131120] text-[#A5B4FC] hover:border-[#818CF8]/70 hover:text-[#C7D2FE]'
+                            : 'border-white/[0.12] bg-[#131120] text-[#CBD5E1] hover:border-[#818CF8]/50 hover:text-white'
                         }`}
                       >
                         {isListening ? <MicOff className="h-4.5 w-4.5" /> : <Mic className="h-4.5 w-4.5" />}
@@ -4101,10 +4105,10 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                               : 'Type your custom answer here or tap the Mic to speak...'
                             : activeQuestion.placeholder[language]
                         }
-                        className={`h-11 flex-1 rounded-xl border bg-[#050508] px-4 text-sm text-[#F8FAFC] placeholder-[#94A3B8]/65 focus:outline-none disabled:opacity-50 transition-colors ${
+                        className={`h-11 flex-1 rounded-xl border bg-[#050508] px-4 text-sm text-[#F8FAFC] placeholder-[#64748b] focus:outline-none disabled:opacity-50 transition-colors ${
                           isOtherModeFocused
-                            ? 'border-[#10B981]/75 focus:border-[#10B981]'
-                            : 'border-white/[0.14] focus:border-[#F59E0B]'
+                            ? 'border-[#818CF8]/75 focus:border-[#818CF8]'
+                            : 'border-white/[0.14] focus:border-[#818CF8] focus:ring-2 focus:ring-[#818CF8]/20'
                         }`}
                       />
 
@@ -4157,7 +4161,7 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
             <div className="p-5 sm:p-6">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-start gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#F59E0B]/40 bg-[#F59E0B]/15 text-[#FEF08A]">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#818CF8]/40 bg-[#818CF8]/15 text-[#C7D2FE]">
                     <AlertTriangle className="h-5 w-5" />
                   </div>
                   <div>
@@ -4237,10 +4241,10 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md"
         >
           <div className="beam-gold-black beam-thick sv-surface-card relative w-full max-w-md overflow-hidden rounded-2xl bg-[#050508] shadow-[0_24px_70px_rgba(0,0,0,0.9)]">
-            <div className="relative z-10 h-1 w-full bg-gradient-to-r from-[#8B5CF6] via-[#FDE047] to-[#10B981]" />
+            <div className="relative z-10 h-1 w-full bg-gradient-to-r from-[#6366F1] via-[#C7D2FE] to-[#818CF8]" />
             <div className="relative z-10 p-6 sm:p-8 text-center">
-              <div className="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full border border-[#8B5CF6]/40 bg-gradient-to-br from-[#8B5CF6]/20 via-[#F59E0B]/10 to-[#10B981]/20">
-                <User className="h-10 w-10 text-[#FEF08A]" />
+              <div className="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full border border-[#6366F1]/40 bg-gradient-to-br from-[#6366F1]/20 via-[#818CF8]/10 to-[#818CF8]/20">
+                <User className="h-10 w-10 text-[#C7D2FE]" />
               </div>
               <h2 id="login-gate-title" className="font-display text-xl sm:text-2xl font-extrabold text-white">
                 {language === 'roman' ? 'Login Ya Signup Zaroori Hai' : 'Login or Signup Required'}
@@ -4266,7 +4270,7 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
                     // This is handled via the onOpenAuth callback in Navbar
                     window.dispatchEvent(new CustomEvent('sv:open-auth', { detail: { tab: 'login' } }));
                   }}
-                  className="btn-prestige flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-[#8B5CF6]/40 bg-[#131120] px-5 py-3 text-sm font-bold text-[#C4B5FD] hover:border-[#F59E0B] hover:text-white"
+                  className="btn-prestige flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-[#6366F1]/40 bg-[#131120] px-5 py-3 text-sm font-bold text-[#A5B4FC] hover:border-[#818CF8] hover:text-white"
                 >
                   <Lock className="h-5 w-5" />
                   <span>{language === 'roman' ? 'Login Karein' : 'Sign In'}</span>

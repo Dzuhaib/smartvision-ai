@@ -138,7 +138,29 @@ const LEGACY_DUMMY_ACCOUNT_NUMBERS = new Set([
   'PK00MEZN0001234567890123',
 ]);
 
+const DEV_DUMMY_PAYMENT_ACCOUNTS: PaymentAccountRecord[] = [
+  { id: 'acc_jazzcash_test', walletName: 'JazzCash', accountTitle: 'JazzCash Test Account', accountNumber: '03021112233', isActive: true, createdAt: '2026-01-01T00:00:00.000Z', updatedAt: '2026-01-01T00:00:00.000Z' },
+  { id: 'acc_easypaisa_test', walletName: 'Easypaisa', accountTitle: 'Easypaisa Test Account', accountNumber: '03034445566', isActive: true, createdAt: '2026-01-01T00:00:00.000Z', updatedAt: '2026-01-01T00:00:00.000Z' },
+];
+
+function isLocalDevEnvironment(): boolean {
+  try {
+    if (typeof window !== 'undefined') {
+      const host = window.location.hostname;
+      if (host === 'localhost' || host === '127.0.0.1' || host === '0.0.0.0') return true;
+    }
+  } catch {
+    // ignore
+  }
+  try {
+    return Boolean((import.meta as any).env?.DEV);
+  } catch {
+    return false;
+  }
+}
+
 function buildDefaultPaymentAccounts(): PaymentAccountRecord[] {
+  if (isLocalDevEnvironment()) return DEV_DUMMY_PAYMENT_ACCOUNTS;
   return [];
 }
 
@@ -182,19 +204,19 @@ export function getPaymentAccountsSync(): PaymentAccountRecord[] {
     if (raw === null) {
       window.localStorage.setItem(PAYMENT_ACCOUNTS_KEY, '[]');
       window.localStorage.setItem(DUMMY_ACCOUNTS_PURGED_KEY, '1');
-      return [];
+      return buildDefaultPaymentAccounts();
     }
     const parsed = JSON.parse(raw) as PaymentAccountRecord[];
-    if (!Array.isArray(parsed)) return [];
+    if (!Array.isArray(parsed)) return buildDefaultPaymentAccounts();
     if (window.localStorage.getItem(DUMMY_ACCOUNTS_PURGED_KEY) !== '1') {
       const cleaned = parsed.filter(
         (acc) => !LEGACY_DUMMY_ACCOUNT_NUMBERS.has((acc.accountNumber || '').trim())
       );
       window.localStorage.setItem(PAYMENT_ACCOUNTS_KEY, JSON.stringify(cleaned));
       window.localStorage.setItem(DUMMY_ACCOUNTS_PURGED_KEY, '1');
-      return cleaned;
+      return cleaned.length ? cleaned : buildDefaultPaymentAccounts();
     }
-    return parsed;
+    return parsed.length ? parsed : buildDefaultPaymentAccounts();
   } catch {
     return buildDefaultPaymentAccounts();
   }
@@ -639,54 +661,6 @@ async function updatePaymentStatusInSupabase(
         phone: identifiers?.mobile || '',
         reason: identifiers?.reason || '',
       });
-  if (status === 'approved' && res.ok) {
-    const creds = getEffectiveSupabaseCredentials();
-    if (creds) {
-      const sessionId = identifiers?.sessionId || '';
-      const now = new Date().toISOString();
-      const filters = [
-        identifiers?.paymentId ? `id=eq.${encodeURIComponent(identifiers.paymentId)}` : '',
-        sessionId ? `session_id=eq.${encodeURIComponent(sessionId)}` : '',
-        identifiers?.userId ? `user_id=eq.${encodeURIComponent(identifiers.userId)}` : '',
-        identifiers?.mobile ? `mobile=eq.${encodeURIComponent(identifiers.mobile)}` : '',
-        cleanTid ? `tid=eq.${encodeURIComponent(cleanTid)}` : '',
-      ].filter(Boolean);
-      const filter = filters[0] || `tid=eq.${encodeURIComponent(cleanTid)}`;
-      const headers = {
-        'Content-Type': 'application/json',
-        apikey: creds.anonKey,
-        Authorization: `Bearer ${creds.anonKey}`,
-        Prefer: 'return=minimal',
-      };
-      await Promise.all([
-        fetch(`${creds.baseUrl}/rest/v1/payments?${filter}`, {
-          method: 'PATCH',
-          headers,
-          body: JSON.stringify({
-            status: 'approved',
-            payment_status: 'verified',
-            is_paid: true,
-            is_verified: true,
-            approved_at: now,
-          }),
-        }).catch(() => undefined),
-        sessionId
-          ? fetch(`${creds.baseUrl}/rest/v1/sv_sessions?session_id=eq.${encodeURIComponent(sessionId)}`, {
-              method: 'PATCH',
-              headers,
-              body: JSON.stringify({ is_paid: true, payment_status: 'verified', status: 'Paid (PKR 99)', approved_at: now, updated_at: now }),
-            }).catch(() => undefined)
-          : Promise.resolve(undefined),
-        sessionId
-          ? fetch(`${creds.baseUrl}/rest/v1/user_vaults?session_id=eq.${encodeURIComponent(sessionId)}`, {
-              method: 'PATCH',
-              headers,
-              body: JSON.stringify({ is_paid: true, payment_status: 'verified', status: 'in_progress_paid', updated_at: now }),
-            }).catch(() => undefined)
-          : Promise.resolve(undefined),
-      ]);
-    }
-  }
   return {
     configured: res.configured,
     ok: res.ok,
@@ -2127,6 +2101,32 @@ export const telemetryStore = {
       return remote;
     } catch {
       return local;
+    }
+  },
+
+  async fetchActivePaymentAccounts(): Promise<PaymentAccountRecord[]> {
+    const localActive = () => getPaymentAccountsSync().filter((a) => a.isActive);
+    const creds = getEffectiveSupabaseCredentials();
+    if (!creds) return localActive();
+    try {
+      const res = await fetch(
+        `${creds.baseUrl}/rest/v1/payment_accounts?select=id,wallet_name,account_title,account_number,qr_code_data_url,is_active,created_at,updated_at&is_active=eq.true&order=updated_at.desc`,
+        {
+          method: 'GET',
+          headers: {
+            apikey: creds.anonKey,
+            Authorization: `Bearer ${creds.anonKey}`,
+          },
+        }
+      );
+      if (!res.ok) return localActive();
+      const rows = (await res.json()) as Array<Record<string, unknown>>;
+      if (Array.isArray(rows) && rows.length) {
+        this.mergeCloudPaymentAccounts(rows);
+      }
+      return localActive();
+    } catch {
+      return localActive();
     }
   },
 
@@ -3675,5 +3675,3 @@ export function downloadCsvFile(filename: string, rows: string[][]): void {
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
 }
-
-

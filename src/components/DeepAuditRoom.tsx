@@ -317,31 +317,31 @@ export const DeepAuditRoom: React.FC<DeepAuditRoomProps> = ({
   const circumference = 2 * Math.PI * radius;
   const strokeDashoffset = circumference - (progressPct / 100) * circumference;
 
-  const accentColor = isIdea ? '#10B981' : '#F59E0B';
-  const secondaryAccent = isIdea ? '#6EE7B7' : '#FEF08A';
+  const accentColor = isIdea ? '#818CF8' : '#818CF8';
+  const secondaryAccent = isIdea ? '#A5B4FC' : '#C7D2FE';
 
   return (
     <div className="mx-auto max-w-6xl px-3 sm:px-6 py-6 sm:py-10 space-y-6">
       {isPaymentApproved && !isTimerComplete && (
-        <div className="beam-jade-gold sv-surface-elevated rounded-2xl border border-[#10B981]/45 bg-[#081210] px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 text-xs sm:text-sm font-bold text-[#6EE7B7]">
-            <Clock className="h-4 w-4 shrink-0 text-[#10B981]" />
+        <div className="beam-jade-gold sv-surface-elevated rounded-2xl border border-[#818CF8]/45 bg-[#081210] px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 text-xs sm:text-sm font-bold text-[#A5B4FC]">
+            <Clock className="h-4 w-4 shrink-0 text-[#818CF8]" />
             <span>
               {language === 'roman'
                 ? 'Payment Verified! Deep Psychometric Audit chal raha hai — timer complete hotay hi report unlock ho jayegi.'
                 : 'Payment Verified! Deep Psychometric Synthesis in progress — report unlocks automatically when the audit timer completes.'}
             </span>
           </div>
-          <span className="no-border-anim rounded-md border border-[#10B981]/40 bg-[#10B981]/15 px-2.5 py-1 font-mono text-[10px] font-bold uppercase text-[#6EE7B7]">
+          <span className="no-border-anim rounded-md border border-[#818CF8]/40 bg-[#818CF8]/15 px-2.5 py-1 font-mono text-[10px] font-bold uppercase text-[#A5B4FC]">
             Payment Verified · Synthesizing
           </span>
         </div>
       )}
 
       {!isPaymentApproved && paymentVerificationStatus !== 'REJECTED' && (
-        <div className="beam-gold-black sv-surface-elevated rounded-2xl border border-[#F59E0B]/45 bg-[#0C0B14] px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 text-xs sm:text-sm font-bold text-[#FEF08A]">
-            <Clock className="h-4 w-4 shrink-0 text-[#F59E0B]" />
+        <div className="beam-gold-black sv-surface-elevated rounded-2xl border border-[#818CF8]/45 bg-[#0C0B14] px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 text-xs sm:text-sm font-bold text-[#C7D2FE]">
+            <Clock className="h-4 w-4 shrink-0 text-[#818CF8]" />
             <span>
               {isTimerComplete
                 ? language === 'roman'
@@ -350,15 +350,15 @@ export const DeepAuditRoom: React.FC<DeepAuditRoomProps> = ({
                 : 'Payment Submitted — Manual Verification in Progress (Report unlocks once timer completes & Admin approves).'}
             </span>
           </div>
-          <span className="no-border-anim rounded-md border border-[#F59E0B]/40 bg-[#F59E0B]/15 px-2.5 py-1 font-mono text-[10px] font-bold uppercase text-[#FEF08A]">
+          <span className="no-border-anim rounded-md border border-[#818CF8]/40 bg-[#818CF8]/15 px-2.5 py-1 font-mono text-[10px] font-bold uppercase text-[#C7D2FE]">
             {isTimerComplete ? 'Awaiting Admin Approval' : 'Pending Admin Review'}
           </span>
         </div>
       )}
 
       {showRevealBanner && (
-        <div className="beam-jade-gold sv-surface-card rounded-2xl bg-[#050508] px-5 py-4 text-center shadow-[0_0_40px_rgba(16,185,129,0.28)]">
-          <p className="font-display text-base sm:text-lg font-extrabold text-[#6EE7B7]">
+        <div className="beam-jade-gold sv-surface-card rounded-2xl bg-[#050508] px-5 py-4 text-center shadow-[0_0_40px_rgba(129,140,248,0.28)]">
+          <p className="font-display text-base sm:text-lg font-extrabold text-[#A5B4FC]">
             {isIdea
               ? language === 'roman'
                 ? '100.0% Deep Audit Mukammal! Aapki Bilingual 8-Module Report Unlock Ho Rahi Hai...'
@@ -375,7 +375,7 @@ export const DeepAuditRoom: React.FC<DeepAuditRoomProps> = ({
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full blur-[110px]"
-          style={{ backgroundColor: isIdea ? 'rgba(16,185,129,0.16)' : 'rgba(245,158,11,0.16)' }}
+          style={{ backgroundColor: isIdea ? 'rgba(129,140,248,0.16)' : 'rgba(129,140,248,0.16)' }}
         />
 
         <div className="relative grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
@@ -446,8 +446,8 @@ export const DeepAuditRoom: React.FC<DeepAuditRoomProps> = ({
 
           {/* Right HUD Headline + Actions */}
           <div className="space-y-4 lg:col-span-8">
-            <div className="no-border-anim inline-flex items-center gap-2 rounded-lg border border-[#F59E0B]/35 bg-[#0C0B14] px-3 py-1 font-mono text-[11px] font-bold text-[#FEF08A]">
-              <Clock className="h-3.5 w-3.5 text-[#F59E0B]" />
+            <div className="no-border-anim inline-flex items-center gap-2 rounded-lg border border-[#818CF8]/35 bg-[#0C0B14] px-3 py-1 font-mono text-[11px] font-bold text-[#C7D2FE]">
+              <Clock className="h-3.5 w-3.5 text-[#818CF8]" />
               <span>10:00 Executive Behavioral &amp; Market Audit Room</span>
             </div>
 
@@ -475,7 +475,7 @@ export const DeepAuditRoom: React.FC<DeepAuditRoomProps> = ({
             <div>
               <div className="mb-1.5 flex items-center justify-between font-mono text-[11px] text-[#94A3B8]">
                 <span>00:00</span>
-                <span className="font-bold text-[#FEF08A]">
+                <span className="font-bold text-[#C7D2FE]">
                   {progressPct.toFixed(1)}% Complete · 10:00 Window
                 </span>
                 <span>10:00</span>
@@ -486,8 +486,8 @@ export const DeepAuditRoom: React.FC<DeepAuditRoomProps> = ({
                   style={{
                     width: `${progressPct}%`,
                     background: isIdea
-                      ? 'linear-gradient(90deg, #10B981, #F59E0B)'
-                      : 'linear-gradient(90deg, #F59E0B, #8B5CF6, #10B981)',
+                      ? 'linear-gradient(90deg, #818CF8, #818CF8)'
+                      : 'linear-gradient(90deg, #818CF8, #6366F1, #818CF8)',
                   }}
                 />
               </div>
@@ -541,7 +541,7 @@ export const DeepAuditRoom: React.FC<DeepAuditRoomProps> = ({
             <h2 className="font-display text-base sm:text-lg font-extrabold text-grad-gold">
               6-Stage Behavioral &amp; Market Audit Sequence
             </h2>
-            <span className="font-mono text-[11px] font-bold text-[#10B981]">
+            <span className="font-mono text-[11px] font-bold text-[#818CF8]">
               LIVE SYNC
             </span>
           </div>
@@ -560,9 +560,9 @@ export const DeepAuditRoom: React.FC<DeepAuditRoomProps> = ({
                   key={phase.id}
                   className={`rounded-xl border p-3.5 transition-all ${
                     isCompleted
-                      ? 'border-[#10B981]/40 bg-[#10B981]/8'
+                      ? 'border-[#818CF8]/40 bg-[#818CF8]/8'
                       : isActive
-                      ? 'border-[#F59E0B]/55 bg-[#0C0B14] shadow-[0_0_24px_rgba(245,158,11,0.14)]'
+                      ? 'border-[#818CF8]/55 bg-[#0C0B14] shadow-[0_0_24px_rgba(129,140,248,0.14)]'
                       : 'border-white/[0.07] bg-[#0C0B14]/70 opacity-75'
                   }`}
                 >
@@ -571,13 +571,13 @@ export const DeepAuditRoom: React.FC<DeepAuditRoomProps> = ({
                       {language === 'roman' ? phase.labelRoman : phase.labelEn}
                     </span>
                     {isCompleted ? (
-                      <span className="inline-flex items-center gap-1 font-mono text-[11px] font-bold text-[#6EE7B7]">
+                      <span className="inline-flex items-center gap-1 font-mono text-[11px] font-bold text-[#A5B4FC]">
                         <CheckCircle2 className="h-3.5 w-3.5" />
                         <span>Completed ✓</span>
                       </span>
                     ) : isActive ? (
-                      <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold text-[#FEF08A]">
-                        <span className="h-2 w-2 rounded-full bg-[#F59E0B] animate-ping" />
+                      <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold text-[#C7D2FE]">
+                        <span className="h-2 w-2 rounded-full bg-[#818CF8] animate-ping" />
                         <span>
                           In Progress — ~{rm}m {rs}s left
                         </span>
@@ -603,12 +603,12 @@ export const DeepAuditRoom: React.FC<DeepAuditRoomProps> = ({
           <section className="beam-jade-gold beam-slow sv-surface-card rounded-2xl bg-[#050508] p-5 space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Activity className="h-4.5 w-4.5 text-[#10B981] animate-pulse" />
+                <Activity className="h-4.5 w-4.5 text-[#818CF8] animate-pulse" />
                 <h3 className="font-display text-sm font-bold text-[#F8FAFC]">
                   {isIdea ? 'Live Neural Telemetry Stream' : 'Live Executive Diagnostic Stream'}
                 </h3>
               </div>
-              <span className="font-mono text-[10px] text-[#FEF08A]">
+              <span className="font-mono text-[10px] text-[#C7D2FE]">
                 ENCRYPTED
               </span>
             </div>
@@ -621,7 +621,7 @@ export const DeepAuditRoom: React.FC<DeepAuditRoomProps> = ({
                   className="flex-1 rounded-full animate-pulse"
                   style={{
                     height: `${Math.max(25, ((h + elapsedSec * 7 + i * 11) % 85) + 15)}%`,
-                    background: isIdea ? '#10B981' : '#F59E0B',
+                    background: isIdea ? '#818CF8' : '#818CF8',
                     opacity: 0.8,
                     animationDelay: `${i * 90}ms`,
                   }}
@@ -637,11 +637,11 @@ export const DeepAuditRoom: React.FC<DeepAuditRoomProps> = ({
                     key={line}
                     className={`flex items-center gap-2 rounded-lg border px-3 py-2 font-mono text-[11px] ${
                       lit
-                        ? 'border-[#10B981]/35 bg-[#10B981]/10 text-[#6EE7B7]'
+                        ? 'border-[#818CF8]/35 bg-[#818CF8]/10 text-[#A5B4FC]'
                         : 'border-white/[0.06] bg-[#0C0B14] text-[#94A3B8]/65'
                     }`}
                   >
-                    <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#10B981]" />
+                    <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#818CF8]" />
                     <span className="truncate">{line}</span>
                   </div>
                 );
@@ -652,8 +652,8 @@ export const DeepAuditRoom: React.FC<DeepAuditRoomProps> = ({
           {/* Interactive Executive Strategy Flash-Card */}
           <section className="beam-gold-black beam-med sv-surface-card rounded-2xl bg-[#050508] p-5 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#FEF08A]">
-                <Sparkles className="h-3.5 w-3.5 text-[#F59E0B]" />
+              <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#C7D2FE]">
+                <Sparkles className="h-3.5 w-3.5 text-[#818CF8]" />
                 <span>{activeCard.tag}</span>
               </span>
               <span className="font-mono text-[10px] text-[#94A3B8]">

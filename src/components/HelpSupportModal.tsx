@@ -122,17 +122,17 @@ export const HelpSupportModal: React.FC<HelpSupportModalProps> = ({
       aria-modal="true"
       aria-labelledby="help-support-modal-title"
     >
-      <div className="relative w-full max-w-lg rounded-3xl border border-[#2563EB]/45 bg-[#050508] shadow-[0_24px_80px_rgba(37,99,235,0.28),0_0_40px_rgba(245,158,11,0.12)] overflow-hidden my-auto">
+      <div className="relative w-full max-w-lg rounded-3xl border border-[#4F46E5]/45 bg-[#050508] shadow-[0_24px_80px_rgba(79,70,229,0.28),0_0_40px_rgba(129,140,248,0.12)] overflow-hidden my-auto">
         {/* Top Sapphire & Gold Accent Line */}
-        <div className="h-1 w-full bg-gradient-to-r from-[#2563EB] via-[#F59E0B] to-[#38BDF8]" />
+        <div className="h-1 w-full bg-gradient-to-r from-[#4F46E5] via-[#818CF8] to-[#818CF8]" />
 
         {/* Header */}
-        <div className="flex items-start justify-between gap-3 border-b border-[#2563EB]/25 bg-[#0C0B14]/95 px-5 py-4 sm:px-6">
+        <div className="flex items-start justify-between gap-3 border-b border-[#4F46E5]/25 bg-[#0C0B14]/95 px-5 py-4 sm:px-6">
           <div className="flex items-center gap-3">
             <img
               src="/smart-vision-logo.png"
               alt="Smart Vision AI"
-              className="w-10 h-10 shrink-0 rounded-full object-cover border border-amber-400/50 shadow-[0_0_15px_rgba(245,158,11,0.35)]"
+              className="w-10 h-10 shrink-0 rounded-full object-cover border border-amber-indigo-400/50 shadow-[0_0_15px_rgba(129,140,248,0.35)]"
             />
             <div>
               <h2
@@ -152,7 +152,7 @@ export const HelpSupportModal: React.FC<HelpSupportModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close Help and Support Center"
-            className="no-border-anim flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#8B5CF6]/35 bg-[#050508] text-[#CBD5E1] hover:text-white transition-colors"
+            className="no-border-anim flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#6366F1]/35 bg-[#050508] text-[#CBD5E1] hover:text-white transition-colors"
           >
             <X className="h-4 w-4" />
           </button>
@@ -160,9 +160,9 @@ export const HelpSupportModal: React.FC<HelpSupportModalProps> = ({
 
         <div className="p-5 sm:p-6 bg-[#050508]">
           {submittedId ? (
-            <div className="rounded-2xl border border-[#10B981]/45 bg-[#0C0B14] p-5 text-center space-y-4">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[#10B981]/50 bg-[#10B981]/15">
-                <CheckCircle2 className="h-6 w-6 text-[#34D399]" />
+            <div className="rounded-2xl border border-[#818CF8]/45 bg-[#0C0B14] p-5 text-center space-y-4">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[#818CF8]/50 bg-[#818CF8]/15">
+                <CheckCircle2 className="h-6 w-6 text-[#818CF8]" />
               </div>
               <div className="space-y-1.5">
                 <h3 className="font-display text-lg font-extrabold text-white">
@@ -173,7 +173,7 @@ export const HelpSupportModal: React.FC<HelpSupportModalProps> = ({
                     ? 'Hamari support team ne aapka message receive kar liya hai aur jald aapke diye gaye Phone / Email par rabta karegi.'
                     : 'Our support team has received your inquiry and will respond to your provided Phone / Email shortly.'}
                 </p>
-                <p className="text-[11px] font-mono text-[#FEF08A]">
+                <p className="text-[11px] font-mono text-[#C7D2FE]">
                   Ticket Ref: {submittedId}
                 </p>
               </div>
@@ -181,14 +181,14 @@ export const HelpSupportModal: React.FC<HelpSupportModalProps> = ({
                 <button
                   type="button"
                   onClick={handleResetForm}
-                  className="no-border-anim rounded-xl border border-[#2563EB]/45 bg-[#050508] px-4 py-2 text-xs font-bold text-[#93C5FD] hover:text-white transition-colors"
+                  className="no-border-anim rounded-xl border border-[#4F46E5]/45 bg-[#050508] px-4 py-2 text-xs font-bold text-[#93C5FD] hover:text-white transition-colors"
                 >
                   {isRoman ? 'Ek Aur Sawal Bhejein' : 'Send Another Query'}
                 </button>
                 <button
                   type="button"
                   onClick={onClose}
-                  className="no-border-anim rounded-xl bg-gradient-to-r from-[#2563EB] via-[#3B82F6] to-[#F59E0B] px-5 py-2 text-xs font-extrabold text-white"
+                  className="no-border-anim rounded-xl bg-gradient-to-r from-[#4F46E5] via-[#6366F1] to-[#818CF8] px-5 py-2 text-xs font-extrabold text-white"
                 >
                   {isRoman ? 'Band Karein' : 'Done'}
                 </button>
@@ -199,7 +199,7 @@ export const HelpSupportModal: React.FC<HelpSupportModalProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
                   <label className="mb-1.5 flex items-center gap-1.5 text-xs font-bold text-[#F8FAFC]">
-                    <User className="h-3.5 w-3.5 text-[#38BDF8]" />
+                    <User className="h-3.5 w-3.5 text-[#818CF8]" />
                     <span>Full Name *</span>
                   </label>
                   <input
@@ -208,12 +208,12 @@ export const HelpSupportModal: React.FC<HelpSupportModalProps> = ({
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder={isRoman ? 'e.g. Ayesha Khan' : 'Enter your full name'}
-                    className="w-full rounded-xl border border-[#2563EB]/35 bg-[#0C0B14] px-3.5 py-2.5 text-sm text-white placeholder-[#64748B] focus:border-[#F59E0B]/70 focus:outline-none"
+                    className="w-full rounded-xl border border-[#4F46E5]/35 bg-[#0C0B14] px-3.5 py-2.5 text-sm text-white placeholder-[#64748B] focus:border-[#818CF8]/70 focus:outline-none"
                   />
                 </div>
                 <div>
                   <label className="mb-1.5 flex items-center gap-1.5 text-xs font-bold text-[#F8FAFC]">
-                    <Phone className="h-3.5 w-3.5 text-[#F59E0B]" />
+                    <Phone className="h-3.5 w-3.5 text-[#818CF8]" />
                     <span>Phone / WhatsApp Number *</span>
                   </label>
                   <input
@@ -222,14 +222,14 @@ export const HelpSupportModal: React.FC<HelpSupportModalProps> = ({
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="03XX-XXXXXXX"
-                    className="w-full rounded-xl border border-[#2563EB]/35 bg-[#0C0B14] px-3.5 py-2.5 text-sm text-white placeholder-[#64748B] focus:border-[#F59E0B]/70 focus:outline-none"
+                    className="w-full rounded-xl border border-[#4F46E5]/35 bg-[#0C0B14] px-3.5 py-2.5 text-sm text-white placeholder-[#64748B] focus:border-[#818CF8]/70 focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
                 <label className="mb-1.5 flex items-center gap-1.5 text-xs font-bold text-[#F8FAFC]">
-                  <Mail className="h-3.5 w-3.5 text-[#38BDF8]" />
+                  <Mail className="h-3.5 w-3.5 text-[#818CF8]" />
                   <span>Email Address *</span>
                 </label>
                 <input
@@ -238,13 +238,13 @@ export const HelpSupportModal: React.FC<HelpSupportModalProps> = ({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@example.com"
-                  className="w-full rounded-xl border border-[#2563EB]/35 bg-[#0C0B14] px-3.5 py-2.5 text-sm text-white placeholder-[#64748B] focus:border-[#F59E0B]/70 focus:outline-none"
+                  className="w-full rounded-xl border border-[#4F46E5]/35 bg-[#0C0B14] px-3.5 py-2.5 text-sm text-white placeholder-[#64748B] focus:border-[#818CF8]/70 focus:outline-none"
                 />
               </div>
 
               <div>
                 <label className="mb-1.5 flex items-center gap-1.5 text-xs font-bold text-[#F8FAFC]">
-                  <MessageSquare className="h-3.5 w-3.5 text-[#F59E0B]" />
+                  <MessageSquare className="h-3.5 w-3.5 text-[#818CF8]" />
                   <span>Your Question / Payment Query *</span>
                 </label>
                 <textarea
@@ -257,7 +257,7 @@ export const HelpSupportModal: React.FC<HelpSupportModalProps> = ({
                       ? 'Payment TID, verification status, ya career report ke mutalliq apna sawal likhein...'
                       : 'Write your payment TID, verification question, or diagnostic inquiry here...'
                   }
-                  className="w-full rounded-xl border border-[#2563EB]/35 bg-[#0C0B14] px-3.5 py-2.5 text-sm text-white placeholder-[#64748B] focus:border-[#F59E0B]/70 focus:outline-none resize-none"
+                  className="w-full rounded-xl border border-[#4F46E5]/35 bg-[#0C0B14] px-3.5 py-2.5 text-sm text-white placeholder-[#64748B] focus:border-[#818CF8]/70 focus:outline-none resize-none"
                 />
               </div>
 
@@ -269,13 +269,13 @@ export const HelpSupportModal: React.FC<HelpSupportModalProps> = ({
 
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
                 <div className="inline-flex items-center gap-1.5 text-[11px] text-[#94A3B8]">
-                  <ShieldCheck className="h-3.5 w-3.5 text-[#38BDF8]" />
+                  <ShieldCheck className="h-3.5 w-3.5 text-[#818CF8]" />
                   <span>Direct encrypted delivery to Admin Desk</span>
                 </div>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="no-border-anim inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] via-[#3B82F6] to-[#F59E0B] px-5 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-[0_10px_28px_rgba(37,99,235,0.35)] hover:opacity-95 disabled:opacity-60 transition-opacity"
+                  className="no-border-anim inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#4F46E5] via-[#6366F1] to-[#818CF8] px-5 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-[0_10px_28px_rgba(79,70,229,0.35)] hover:opacity-95 disabled:opacity-60 transition-opacity"
                 >
                   <Send className="h-4 w-4" />
                   <span>{isSubmitting ? 'Sending...' : 'Submit Support Query'}</span>

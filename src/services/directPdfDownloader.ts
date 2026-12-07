@@ -176,7 +176,7 @@ const SIX_PAGE_MAGAZINE_CSS = `
     background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%) !important;
     color: #FFFFFF !important;
     border-radius: 10px !important;
-    border-bottom: 3px solid #D97706 !important;
+    border-bottom: 3px solid #6366F1 !important;
     padding: 9px 14px !important;
     margin-bottom: 9px !important;
   }
@@ -190,7 +190,7 @@ const SIX_PAGE_MAGAZINE_CSS = `
     height: 32px !important;
     border-radius: 9999px !important;
     object-fit: cover !important;
-    border: 1.5px solid #F59E0B !important;
+    border: 1.5px solid #818CF8 !important;
     flex-shrink: 0 !important;
     background: #0F172A !important;
   }
@@ -199,7 +199,7 @@ const SIX_PAGE_MAGAZINE_CSS = `
     font-weight: 700 !important;
     letter-spacing: 0.6px !important;
     text-transform: uppercase !important;
-    color: #FDE68A !important;
+    color: #C7D2FE !important;
     margin-bottom: 2px !important;
     line-height: 1.15 !important;
   }
@@ -226,7 +226,7 @@ const SIX_PAGE_MAGAZINE_CSS = `
     line-height: 1.1 !important;
     vertical-align: middle !important;
     border-radius: 999px !important;
-    background: #B45309 !important;
+    background: #4338CA !important;
     color: #FFFFFF !important;
     font-size: 6.9pt !important;
     font-weight: 700 !important;
@@ -240,7 +240,7 @@ const SIX_PAGE_MAGAZINE_CSS = `
     font-weight: 800 !important;
     text-transform: uppercase !important;
     letter-spacing: 0.8px !important;
-    color: #B45309 !important;
+    color: #4338CA !important;
     margin-bottom: 1px !important;
     line-height: 1.15 !important;
   }
@@ -277,7 +277,7 @@ const SIX_PAGE_MAGAZINE_CSS = `
     border-bottom: 1px solid #E2E8F0 !important;
     font-size: 9.2pt !important;
     font-weight: 800 !important;
-    color: #B45309 !important;
+    color: #4338CA !important;
     text-transform: uppercase !important;
     letter-spacing: 0.4px !important;
     line-height: 1.2 !important;
@@ -301,9 +301,9 @@ const SIX_PAGE_MAGAZINE_CSS = `
     justify-content: space-between !important;
     align-items: center !important;
     gap: 10px !important;
-    background: linear-gradient(90deg, #FEF3C7 0%, #ECFDF5 100%) !important;
-    border: 1px solid #F59E0B !important;
-    border-left: 4px solid #059669 !important;
+    background: linear-gradient(90deg, #C7D2FE 0%, #ECFDF5 100%) !important;
+    border: 1px solid #818CF8 !important;
+    border-left: 4px solid #4F46E5 !important;
     border-radius: 8px !important;
     padding: 7px 11px !important;
     margin-bottom: 9px !important;
@@ -329,7 +329,7 @@ const SIX_PAGE_MAGAZINE_CSS = `
     margin: 0 !important;
   }
   .sv-pdf-export-root .motivational-banner {
-    background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%) !important;
+    background: linear-gradient(135deg, #C7D2FE 0%, #C7D2FE 100%) !important;
     border: 1px solid #FCD34D !important;
     border-radius: 8px !important;
     padding: 9px 13px !important;
@@ -342,15 +342,15 @@ const SIX_PAGE_MAGAZINE_CSS = `
   .sv-pdf-export-root .nlp-type-headline {
     font-size: 11.5pt !important;
     font-weight: 800 !important;
-    color: #B45309 !important;
+    color: #4338CA !important;
     margin: 0 0 4px 0 !important;
   }
 
   /* Page 2 Strengths, Cognitive DNA & Friction Forensics */
   .sv-pdf-export-root .gold-callout {
-    background: #FEF3C7 !important;
+    background: #C7D2FE !important;
     border: 1px solid #FCD34D !important;
-    border-left: 4px solid #B45309 !important;
+    border-left: 4px solid #4338CA !important;
     border-radius: 8px !important;
     padding: 8px 12px !important;
     margin-bottom: 8px !important;
@@ -358,7 +358,7 @@ const SIX_PAGE_MAGAZINE_CSS = `
   .sv-pdf-export-root .strength-card {
     background: #FFFFFF !important;
     border: 1px solid #E2E8F0 !important;
-    border-left: 4px solid #B45309 !important;
+    border-left: 4px solid #4338CA !important;
     border-radius: 7px !important;
     padding: 7px 10px !important;
   }
@@ -384,7 +384,7 @@ const SIX_PAGE_MAGAZINE_CSS = `
   .sv-pdf-export-root .dna-label {
     font-size: 7.8pt !important;
     font-weight: 800 !important;
-    color: #B45309 !important;
+    color: #4338CA !important;
     text-transform: uppercase !important;
     margin-bottom: 3px !important;
     line-height: 1.15 !important;
@@ -392,7 +392,7 @@ const SIX_PAGE_MAGAZINE_CSS = `
   .sv-pdf-export-root .forensics-box {
     background: #F5F3FF !important;
     border: 1px solid #DDD6FE !important;
-    border-left: 4px solid #7C3AED !important;
+    border-left: 4px solid #4F46E5 !important;
     border-radius: 8px !important;
     padding: 8px 12px !important;
   }
@@ -404,8 +404,8 @@ const SIX_PAGE_MAGAZINE_CSS = `
   }
   .sv-pdf-export-root .pause-chip {
     display: inline-block !important;
-    background: #FEF3C7 !important;
-    border: 1px solid #F59E0B !important;
+    background: #C7D2FE !important;
+    border: 1px solid #818CF8 !important;
     color: #92400E !important;
     font-size: 7.2pt !important;
     font-weight: 700 !important;
@@ -425,7 +425,7 @@ const SIX_PAGE_MAGAZINE_CSS = `
   .sv-pdf-export-root .career-card {
     background: #FFFFFF !important;
     border: 1px solid #CBD5E1 !important;
-    border-top: 3px solid #B45309 !important;
+    border-top: 3px solid #4338CA !important;
     border-radius: 8px !important;
     padding: 8px 10px !important;
     display: flex !important;
@@ -445,7 +445,7 @@ const SIX_PAGE_MAGAZINE_CSS = `
     text-align: center !important;
     padding: 0 !important;
     border-radius: 50% !important;
-    background: #B45309 !important;
+    background: #4338CA !important;
     color: #FFFFFF !important;
     font-size: 8pt !important;
     font-weight: 800 !important;
@@ -503,7 +503,7 @@ const SIX_PAGE_MAGAZINE_CSS = `
     color: #7F1D1D !important;
   }
   .sv-pdf-export-root .loss-warning-box {
-    background: linear-gradient(90deg, #7F1D1D 0%, #991B1B 65%, #B45309 100%) !important;
+    background: linear-gradient(90deg, #7F1D1D 0%, #991B1B 65%, #4338CA 100%) !important;
     color: #FFFFFF !important;
     border-radius: 8px !important;
     padding: 8px 12px !important;
@@ -513,7 +513,7 @@ const SIX_PAGE_MAGAZINE_CSS = `
     font-weight: 800 !important;
     text-transform: uppercase !important;
     letter-spacing: 0.4px !important;
-    color: #FDE68A !important;
+    color: #C7D2FE !important;
     margin-bottom: 2px !important;
     line-height: 1.2 !important;
   }
@@ -586,7 +586,7 @@ const SIX_PAGE_MAGAZINE_CSS = `
   .sv-pdf-export-root .sl-box {
     background: #FFFBEB !important;
     border: 1px solid #FCD34D !important;
-    border-left: 4px solid #B45309 !important;
+    border-left: 4px solid #4338CA !important;
     border-radius: 9px !important;
     padding: 10px 13px !important;
     margin-bottom: 9px !important;
@@ -595,7 +595,7 @@ const SIX_PAGE_MAGAZINE_CSS = `
     display: flex !important;
     justify-content: space-between !important;
     align-items: center !important;
-    border-bottom: 1px solid #FDE68A !important;
+    border-bottom: 1px solid #C7D2FE !important;
     padding-bottom: 5px !important;
     margin-bottom: 6px !important;
   }
@@ -606,7 +606,7 @@ const SIX_PAGE_MAGAZINE_CSS = `
   }
   .sv-pdf-export-root .sl-badge {
     display: inline-block !important;
-    background: #B45309 !important;
+    background: #4338CA !important;
     color: #FFFFFF !important;
     font-size: 7.2pt !important;
     font-weight: 800 !important;
@@ -637,7 +637,7 @@ const SIX_PAGE_MAGAZINE_CSS = `
   .sv-pdf-export-root .action-phase {
     background: #FFFFFF !important;
     border: 1px solid #E2E8F0 !important;
-    border-top: 3px solid #B45309 !important;
+    border-top: 3px solid #4338CA !important;
     border-radius: 7px !important;
     padding: 7px 9px !important;
   }
@@ -671,7 +671,7 @@ const SIX_PAGE_MAGAZINE_CSS = `
     text-align: center !important;
     padding: 0 !important;
     border-radius: 50% !important;
-    background: #B45309 !important;
+    background: #4338CA !important;
     color: #FFFFFF !important;
     font-size: 7.5pt !important;
     font-weight: 800 !important;
@@ -704,15 +704,15 @@ const SIX_PAGE_MAGAZINE_CSS = `
   }
   .sv-pdf-export-root .circle-box {
     background: linear-gradient(90deg, #F5F3FF 0%, #ECFDF5 100%) !important;
-    border: 1px solid #C4B5FD !important;
-    border-left: 4px solid #7C3AED !important;
+    border: 1px solid #A5B4FC !important;
+    border-left: 4px solid #4F46E5 !important;
     border-radius: 9px !important;
     padding: 9px 13px !important;
     margin-bottom: 10px !important;
   }
   .sv-pdf-export-root .vip-pass-box {
     background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%) !important;
-    border: 2px solid #F59E0B !important;
+    border: 2px solid #818CF8 !important;
     border-radius: 11px !important;
     padding: 14px 16px !important;
     text-align: center !important;
@@ -720,9 +720,9 @@ const SIX_PAGE_MAGAZINE_CSS = `
   }
   .sv-pdf-export-root .vip-pass-seal {
     display: inline-block !important;
-    background: rgba(245, 158, 11, 0.2) !important;
-    border: 1px solid #FBBF24 !important;
-    color: #FDE68A !important;
+    background: rgba(129,140,248, 0.2) !important;
+    border: 1px solid #A5B4FC !important;
+    color: #C7D2FE !important;
     font-size: 7.2pt !important;
     font-weight: 800 !important;
     letter-spacing: 0.7px !important;
@@ -742,7 +742,7 @@ const SIX_PAGE_MAGAZINE_CSS = `
   .sv-pdf-export-root .vip-address {
     font-size: 9.2pt !important;
     font-weight: 700 !important;
-    color: #FDE68A !important;
+    color: #C7D2FE !important;
     margin: 0 0 5px 0 !important;
   }
   .sv-pdf-export-root .vip-note {
@@ -755,7 +755,7 @@ const SIX_PAGE_MAGAZINE_CSS = `
     line-height: 1.15 !important;
     vertical-align: middle !important;
     padding: 9px 26px !important;
-    background: #B45309 !important;
+    background: #4338CA !important;
     color: #FFFFFF !important;
     font-size: 9pt !important;
     font-weight: 800 !important;
@@ -937,7 +937,7 @@ function buildSixPageMagazineHtml(
         </div>
         <div class="section-card" style="margin-bottom:0;">
           <h3>VAK Sensory Profile</h3>
-          <p><strong>Dominant Channel:</strong> <span style="color:#B45309;font-weight:700;">${escapeHtml(p1.vak_sensory_profile?.dominant_channel || metaVakDefaults.dominantChannel)}</span></p>
+          <p><strong>Dominant Channel:</strong> <span style="color:#4338CA;font-weight:700;">${escapeHtml(p1.vak_sensory_profile?.dominant_channel || metaVakDefaults.dominantChannel)}</span></p>
           <p class="${rtlClass}">${escapeHtml(p1.vak_sensory_profile?.learning_and_work_implication || metaVakDefaults.learningAndWorkImplication)}</p>
         </div>
       </div>
@@ -1033,11 +1033,11 @@ function buildSixPageMagazineHtml(
         <h3>AI Reality Check (2026–2030) &amp; IKIGAI Strategy</h3>
         <p class="${rtlClass}" style="font-size:8pt;">${escapeHtml(p4.ai_and_skill_reality_note)}</p>
         <div class="grid-2" style="margin-bottom:0;margin-top:5px;">
-          <div class="dna-col" style="border-top-color:#B45309;">
+          <div class="dna-col" style="border-top-color:#4338CA;">
             <div class="dna-label">Missing IKIGAI Piece</div>
             <p class="${rtlClass}" style="font-size:7.8pt;">${escapeHtml(p4.ikigai_and_learning_strategy?.missing_ikigai_piece)}</p>
           </div>
-          <div class="dna-col" style="border-top-color:#059669;">
+          <div class="dna-col" style="border-top-color:#4F46E5;">
             <div class="dna-label">Drop-Off Risk &amp; 48-Hour Fix</div>
             <p class="${rtlClass}" style="font-size:7.8pt;">${escapeHtml(p4.ikigai_and_learning_strategy?.drop_off_risk_and_fix)}</p>
           </div>
@@ -1105,7 +1105,7 @@ function buildSixPageMagazineHtml(
             ? `<p style="font-size:8.1pt;color:#7F1D1D;"><strong>Challenges &amp; Fix:</strong> ${escapeHtml(sl.potential_challenges_and_fix)}</p>`
             : ''
         }
-        <p style="font-size:8.3pt;font-weight:700;color:#B45309;">Next Step: ${escapeHtml(sl.recommended_next_step)}</p>
+        <p style="font-size:8.3pt;font-weight:700;color:#4338CA;">Next Step: ${escapeHtml(sl.recommended_next_step)}</p>
       </div>
 
       <div class="section-card">
@@ -1115,11 +1115,11 @@ function buildSixPageMagazineHtml(
             <div class="action-phase-title">Months 1–2 · Practical Training</div>
             <p style="font-size:8pt;">${escapeHtml(ap.months_1_to_2_learning)}</p>
           </div>
-          <div class="action-phase" style="border-top-color:#059669;background:#ECFDF5;">
+          <div class="action-phase" style="border-top-color:#4F46E5;background:#ECFDF5;">
             <div class="action-phase-title" style="color:#065F46;">Month 3 · Smart Learning Internship</div>
             <p style="font-size:8pt;">${escapeHtml(ap.month_3_internship)}</p>
           </div>
-          <div class="action-phase" style="border-top-color:#7C3AED;">
+          <div class="action-phase" style="border-top-color:#4F46E5;">
             <div class="action-phase-title">Months 4–6 · Market Launch</div>
             <p style="font-size:8pt;">${escapeHtml(ap.months_4_to_6_launch)}</p>
           </div>
@@ -1142,7 +1142,7 @@ function buildSixPageMagazineHtml(
       <h2 class="page-section-heading">First $100/Month Milestone, Parents Brief &amp; VIP Pass</h2>
 
       <div class="gold-callout">
-        <div style="font-size:8.8pt;font-weight:800;color:#B45309;text-transform:uppercase;margin-bottom:3px;">First $100/Month Realistic Milestone</div>
+        <div style="font-size:8.8pt;font-weight:800;color:#4338CA;text-transform:uppercase;margin-bottom:3px;">First $100/Month Realistic Milestone</div>
         <p class="${rtlClass}" style="font-weight:600;color:#0F172A;">${escapeHtml(p4.earning_milestone_timeline)}</p>
       </div>
 

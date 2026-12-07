@@ -88,9 +88,9 @@ export const ParentsBriefCard: React.FC<ParentsBriefCardProps> = ({
     <section className="beam-jade-gold beam-thick beam-slow sv-surface-card print-surface print-break-inside-avoid rounded-2xl p-4 sm:p-8">
       <div className="flex flex-col justify-between gap-4 border-b border-white/[0.08] pb-5 sm:flex-row sm:items-center">
         <div className="flex items-start gap-3">
-          <Shield className="mt-1 h-5 w-5 shrink-0 text-[#6EE7B7]" />
+          <Shield className="mt-1 h-5 w-5 shrink-0 text-[#A5B4FC]" />
           <div>
-            <p className="text-xs font-semibold text-[#6EE7B7]">
+            <p className="text-xs font-semibold text-[#A5B4FC]">
               {language === 'roman'
                 ? 'Walidain Ke Liye Official Briefing'
                 : 'Guardian Assurance Summary'}
@@ -111,12 +111,12 @@ export const ParentsBriefCard: React.FC<ParentsBriefCardProps> = ({
           >
             {copied ? (
               <>
-                <Check className="h-3.5 w-3.5 text-[#6EE7B7]" />
+                <Check className="h-3.5 w-3.5 text-[#A5B4FC]" />
                 <span>{language === 'roman' ? 'Message Copied!' : 'Copied!'}</span>
               </>
             ) : (
               <>
-                <Copy className="h-3.5 w-3.5 text-[#6EE7B7]" />
+                <Copy className="h-3.5 w-3.5 text-[#A5B4FC]" />
                 <span>Copy Message for Parents</span>
               </>
             )}
@@ -127,7 +127,7 @@ export const ParentsBriefCard: React.FC<ParentsBriefCardProps> = ({
             onClick={onPrint}
             className="btn-prestige no-border-anim inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-semibold"
           >
-            <Printer className="h-3.5 w-3.5 text-[#FDE047]" />
+            <Printer className="h-3.5 w-3.5 text-[#A5B4FC]" />
             <span>Print Formal Brief</span>
           </button>
         </div>

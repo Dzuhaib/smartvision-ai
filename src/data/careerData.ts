@@ -158,7 +158,7 @@ export const UI_COPY: Record<
       headlineHighlight: 'Earning Plan Payein — PKR 99',
       subheadline:
         'Fatima Zara AI ke 4 free diagnostic sawalon ke jawab dein aur apne Mobile ya Laptop ke mutabiq unbiased career fit ya idea viability audit payein.',
-      primaryCta: 'Apna Free Career Checkup Shuru Karein â†’',
+      primaryCta: 'Apna Free Career Checkup Shuru Karein →',
       secondaryCta: 'How Diagnostic Works',
       trustItems: [
         '1,500+ Pakistani Youth Guided',
@@ -275,7 +275,7 @@ export const UI_COPY: Record<
       unlockButton: 'Unlock PKR 99 Plan',
       interviewCompleteNotice:
         'MashaAllah! Aapke tamam 7 Submits aur 27 sawalat (Q01–Q27) mukammal ho chuke hain. Aapka custom Career Intelligence Blueprint aur Physical Meeting pass tayar hai.',
-      viewDashboardBtn: 'Apna Career Dashboard Kholain â†’',
+      viewDashboardBtn: 'Apna Career Dashboard Kholain →',
     },
     paywall: {
       title: 'Aapki Profile Analysis 40% Mukammal! 3 High-Earning Career Tracks Match Ho Gayi Hain',
@@ -294,7 +294,7 @@ export const UI_COPY: Record<
       simulateBtn: 'Simulate PKR 99 Payment & Unlock Full Interview',
       verifyingText: 'Payment Verify Ho Rahi Hai (PKR 99)...',
       verifiedText: 'Payment Verified! PKR 99 — Deep Interview Unlocked',
-      oneTimeNote: 'One-time fee (1 Report) Â· Instant access Â· Unique SV-VIP Voucher shamil hai',
+      oneTimeNote: 'One-time fee (1 Report) · Instant access · Unique SV-VIP Voucher shamil hai',
     },
     dashboard: {
       greetingPrefix: 'Assalam-o-Alaikum,',
@@ -338,7 +338,7 @@ export const UI_COPY: Record<
       headlineHighlight: 'Earning Plan — Just PKR 99',
       subheadline:
         'Answer 4 free diagnostic questions with Fatima Zara AI to get an unbiased career fit or idea viability audit calibrated to your Mobile or Laptop.',
-      primaryCta: 'Start Your Free Career Checkup â†’',
+      primaryCta: 'Start Your Free Career Checkup →',
       secondaryCta: 'How Diagnostic Works',
       trustItems: [
         '1,500+ Pakistani Youth Guided',
@@ -455,7 +455,7 @@ export const UI_COPY: Record<
       unlockButton: 'Unlock PKR 99 Plan',
       interviewCompleteNotice:
         'Wonderful! All 7 Submits and 27 psychometric questions (Q01–Q27) are complete. Your custom Career Intelligence Blueprint & Physical Meeting Pass are ready.',
-      viewDashboardBtn: 'Open Career Command Dashboard â†’',
+      viewDashboardBtn: 'Open Career Command Dashboard →',
     },
     paywall: {
       title: 'Your Profile Analysis is 40% Complete! 3 High-Earning Career Tracks Matched',
@@ -474,7 +474,7 @@ export const UI_COPY: Record<
       simulateBtn: 'Simulate PKR 99 Payment & Unlock Full Interview',
       verifyingText: 'Verifying Payment (PKR 99)...',
       verifiedText: 'Payment Verified! PKR 99 — Deep Interview Unlocked',
-      oneTimeNote: 'One-time fee (1 Report) Â· Instant access Â· Includes Unique SV-VIP Voucher',
+      oneTimeNote: 'One-time fee (1 Report) · Instant access · Includes Unique SV-VIP Voucher',
     },
     dashboard: {
       greetingPrefix: 'Assalam-o-Alaikum,',
@@ -1917,10 +1917,10 @@ export const DEFAULT_DEMO_ANSWERS: StudentAnswers = {
   nameAndAge: 'Zainab Tariq, 21 Years',
   city: 'Lahore',
   education: 'Bachelors / University',
-  device: 'Laptop / PC Hai ðŸ’»',
+  device: 'Laptop / PC Hai 💻',
   dailyHours: '3–4 Hours Daily',
   experience: 'Thora Bohat Canva / Office',
-  interest: 'AI, Tech & Coding ðŸ¤–',
+  interest: 'AI, Tech & Coding 🤖',
   englishLevel: 'Samajh Leta Hoon (Intermediate)',
   careerGoal: 'Ghar Baith Kar Dollar Freelancing',
   biggestFear: 'Samajh Nahi Aata Kahan Se Shuru Karun',
@@ -2150,12 +2150,12 @@ function createCourseSet(
   return [
     {
       id: 'sl-level-1',
-      levelBadge: 'Level 1 Â· Basic Foundation',
+      levelBadge: 'Level 1 · Basic Foundation',
       title: 'Smart Learning: Digital & AI Foundations',
       subtitle: 'Zero se digital literacy, AI productivity prompts aur professional workflow mastery.',
       classesCount: 18,
       duration: '3 Weeks',
-      languageNote: 'Urdu + English Â· Certificate Included',
+      languageNote: 'Urdu + English · Certificate Included',
       originalPricePkr: 3500,
       voucherPricePkr: 2500,
       highlights: [
@@ -2178,12 +2178,12 @@ function createCourseSet(
     },
     {
       id: 'sl-level-2',
-      levelBadge: 'Level 2 Â· Core Skill Mastery',
+      levelBadge: 'Level 2 · Core Skill Mastery',
       title: `Smart Learning: ${level2Title}`,
       subtitle: level2Subtitle,
       classesCount: 42,
       duration: '8 Weeks',
-      languageNote: 'Urdu + English Â· Live Projects Â· Anti-Skip Verified',
+      languageNote: 'Urdu + English · Live Projects · Anti-Skip Verified',
       originalPricePkr: 5500,
       voucherPricePkr: 4500,
       highlights: [
@@ -2206,12 +2206,12 @@ function createCourseSet(
     },
     {
       id: 'sl-level-3',
-      levelBadge: 'Level 3 Â· Advance Earning & Clients',
+      levelBadge: 'Level 3 · Advance Earning & Clients',
       title: `Smart Learning: ${level3Title}`,
       subtitle: level3Subtitle,
       classesCount: 24,
       duration: '4 Weeks',
-      languageNote: 'Urdu + English Â· Scripts & Funnels Â· Certificate',
+      languageNote: 'Urdu + English · Scripts & Funnels · Certificate',
       originalPricePkr: 4500,
       voucherPricePkr: 3500,
       highlights: [
@@ -2287,10 +2287,10 @@ function getMobileTracks(answers: StudentAnswers, lang: Language): CareerTrack[]
           title: 'Core Foundations & Visual Storytelling',
           objective: 'Smartphone camera settings, lighting hacks aur viral 3-second hook writing seekhein.',
           tasks: [
-            { id: 'mc-1', weekLabel: 'Week 1', title: 'Mobile Camera, Audio & Natural Lighting Setup', smartLearningModule: 'Smart Learning Level 1 Â· Mod 01', deliverable: '2 clean talking-head test clips' },
-            { id: 'mc-2', weekLabel: 'Week 2', title: 'Short-Form Hook Psychology (Urdu & English)', smartLearningModule: 'Smart Learning Level 2 Â· Mod 01', deliverable: '15 viral hook scripts document' },
-            { id: 'mc-3', weekLabel: 'Week 3', title: 'Mobile Timeline Editing, Pacing & Captions', smartLearningModule: 'Smart Learning Level 2 Â· Mod 02', deliverable: '3 edited 45-sec commercial reels' },
-            { id: 'mc-4', weekLabel: 'Week 4', title: 'Content Calendar & Instagram/TikTok Algorithm', smartLearningModule: 'Smart Learning Level 2 Â· Mod 03', deliverable: '30-day sample brand calendar' },
+            { id: 'mc-1', weekLabel: 'Week 1', title: 'Mobile Camera, Audio & Natural Lighting Setup', smartLearningModule: 'Smart Learning Level 1 · Mod 01', deliverable: '2 clean talking-head test clips' },
+            { id: 'mc-2', weekLabel: 'Week 2', title: 'Short-Form Hook Psychology (Urdu & English)', smartLearningModule: 'Smart Learning Level 2 · Mod 01', deliverable: '15 viral hook scripts document' },
+            { id: 'mc-3', weekLabel: 'Week 3', title: 'Mobile Timeline Editing, Pacing & Captions', smartLearningModule: 'Smart Learning Level 2 · Mod 02', deliverable: '3 edited 45-sec commercial reels' },
+            { id: 'mc-4', weekLabel: 'Week 4', title: 'Content Calendar & Instagram/TikTok Algorithm', smartLearningModule: 'Smart Learning Level 2 · Mod 03', deliverable: '30-day sample brand calendar' },
           ],
         },
         {
@@ -2299,10 +2299,10 @@ function getMobileTracks(answers: StudentAnswers, lang: Language): CareerTrack[]
           title: 'Practical Tools & Live Brand Portfolio',
           objective: '3 Pakistani businesses (clothing, restaurant, real estate) ke liye spec portfolio reels banayein.',
           tasks: [
-            { id: 'mc-5', weekLabel: 'Week 5', title: 'Canva Mobile Carousel & Cover Architecture', smartLearningModule: 'Smart Learning Level 2 Â· Mod 04', deliverable: '5 branded carousel templates' },
-            { id: 'mc-6', weekLabel: 'Week 6', title: 'Spec Portfolio Case Study #1 (E-Commerce Brand)', smartLearningModule: 'Smart Learning Level 2 Â· Lab 01', deliverable: 'Complete 4-reel brand revamp' },
-            { id: 'mc-7', weekLabel: 'Week 7', title: 'Spec Portfolio Case Study #2 (Coach / Education)', smartLearningModule: 'Smart Learning Level 2 Â· Lab 02', deliverable: '4 educational authority clips' },
-            { id: 'mc-8', weekLabel: 'Week 8', title: 'Mobile Portfolio Linktree / Notion Showcase', smartLearningModule: 'Smart Learning Level 2 Â· Capstone', deliverable: 'Live shareable portfolio link' },
+            { id: 'mc-5', weekLabel: 'Week 5', title: 'Canva Mobile Carousel & Cover Architecture', smartLearningModule: 'Smart Learning Level 2 · Mod 04', deliverable: '5 branded carousel templates' },
+            { id: 'mc-6', weekLabel: 'Week 6', title: 'Spec Portfolio Case Study #1 (E-Commerce Brand)', smartLearningModule: 'Smart Learning Level 2 · Lab 01', deliverable: 'Complete 4-reel brand revamp' },
+            { id: 'mc-7', weekLabel: 'Week 7', title: 'Spec Portfolio Case Study #2 (Coach / Education)', smartLearningModule: 'Smart Learning Level 2 · Lab 02', deliverable: '4 educational authority clips' },
+            { id: 'mc-8', weekLabel: 'Week 8', title: 'Mobile Portfolio Linktree / Notion Showcase', smartLearningModule: 'Smart Learning Level 2 · Capstone', deliverable: 'Live shareable portfolio link' },
           ],
         },
         {
@@ -2311,10 +2311,10 @@ function getMobileTracks(answers: StudentAnswers, lang: Language): CareerTrack[]
           title: 'Portfolio & Client Hunting (Laptop Fund Milestone)',
           objective: 'Local businesses aur Fiverr/Upwork se pehle 2 retainer clients close karein.',
           tasks: [
-            { id: 'mc-9', weekLabel: 'Week 9', title: 'Fiverr & Upwork Mobile Video Editor Profile Setup', smartLearningModule: 'Smart Learning Level 3 Â· Mod 01', deliverable: '3 optimized service gigs' },
-            { id: 'mc-10', weekLabel: 'Week 10', title: 'Instagram DM & WhatsApp Pitching to Local Brands', smartLearningModule: 'Smart Learning Level 3 Â· Mod 02', deliverable: '50 tailored brand audits sent' },
-            { id: 'mc-11', weekLabel: 'Week 11', title: 'Closing Your First PKR 20,000–35,000 Retainer', smartLearningModule: 'Smart Learning Level 3 Â· Mod 03', deliverable: 'First signed monthly client' },
-            { id: 'mc-12', weekLabel: 'Week 12', title: 'Delivering Weekly Analytics & Retention Reports', smartLearningModule: 'Smart Learning Level 3 Â· Mod 04', deliverable: 'Month-end growth report' },
+            { id: 'mc-9', weekLabel: 'Week 9', title: 'Fiverr & Upwork Mobile Video Editor Profile Setup', smartLearningModule: 'Smart Learning Level 3 · Mod 01', deliverable: '3 optimized service gigs' },
+            { id: 'mc-10', weekLabel: 'Week 10', title: 'Instagram DM & WhatsApp Pitching to Local Brands', smartLearningModule: 'Smart Learning Level 3 · Mod 02', deliverable: '50 tailored brand audits sent' },
+            { id: 'mc-11', weekLabel: 'Week 11', title: 'Closing Your First PKR 20,000–35,000 Retainer', smartLearningModule: 'Smart Learning Level 3 · Mod 03', deliverable: 'First signed monthly client' },
+            { id: 'mc-12', weekLabel: 'Week 12', title: 'Delivering Weekly Analytics & Retention Reports', smartLearningModule: 'Smart Learning Level 3 · Mod 04', deliverable: 'Month-end growth report' },
           ],
         },
         {
@@ -2323,7 +2323,7 @@ function getMobileTracks(answers: StudentAnswers, lang: Language): CareerTrack[]
           title: 'Scaling Income & Laptop Upgrade',
           objective: 'PKR 60k+ monthly savings se laptop le kar high-ticket international retainers par scale karein.',
           tasks: [
-            { id: 'mc-13', weekLabel: 'Month 4', title: 'Stacking 3 Concurrent Monthly Retainers', smartLearningModule: 'Smart Learning Level 3 Â· Scale Lab', deliverable: 'PKR 55,000+ monthly baseline' },
+            { id: 'mc-13', weekLabel: 'Month 4', title: 'Stacking 3 Concurrent Monthly Retainers', smartLearningModule: 'Smart Learning Level 3 · Scale Lab', deliverable: 'PKR 55,000+ monthly baseline' },
             { id: 'mc-14', weekLabel: 'Month 5', title: 'Upgrading to Laptop & Batch Content Workflows', smartLearningModule: 'Smart Learning Growth Track', deliverable: '2x faster production speed' },
             { id: 'mc-15', weekLabel: 'Month 6', title: 'Transitioning into International $400–$800 Retainers', smartLearningModule: 'Smart Learning Agency Track', deliverable: 'USD global retainer client' },
           ],
@@ -2345,7 +2345,7 @@ function getMobileTracks(answers: StudentAnswers, lang: Language): CareerTrack[]
       ),
       hiringTargets: [
         { name: 'Local D2C Clothing & Food Brands', category: 'Pakistani Company', locationOrScope: answers.city || 'Lahore / Karachi', applicationTip: 'Unke Instagram page ke liye 1 sample reel edit kar ke DM aur WhatsApp par bhejein.' },
-        { name: 'Digital Media & Creator Agencies', category: 'Pakistani Company', locationOrScope: 'Lahore Â· Karachi Â· Islamabad', applicationTip: 'Retention-focused short-form portfolio link ke sath Junior Content Producer apply karein.' },
+        { name: 'Digital Media & Creator Agencies', category: 'Pakistani Company', locationOrScope: 'Lahore · Karachi · Islamabad', applicationTip: 'Retention-focused short-form portfolio link ke sath Junior Content Producer apply karein.' },
         { name: 'Fiverr & Upwork', category: 'Global Platform', locationOrScope: 'Remote Worldwide (USD)', applicationTip: '"TikTok / Instagram Reels Editor for Coaches & E-Commerce" niche gigs banayein.' },
         { name: 'LinkedIn & Contra', category: 'Global Platform', locationOrScope: 'Remote Contract', applicationTip: 'Founders ki podcasts se 45-second vertical clips bana kar pitch karein.' },
       ],
@@ -2373,9 +2373,9 @@ function getMobileTracks(answers: StudentAnswers, lang: Language): CareerTrack[]
           objective: 'Design ke basic principles (alignment, spacing, contrast) aur Canva mobile mastery.',
           tasks: [
             { id: 'cb-1', weekLabel: 'Week 1', title: 'Color Theory, Pairing & Grid Alignment', smartLearningModule: 'Smart Learning Level 1', deliverable: '5 cohesive color palettes' },
-            { id: 'cb-2', weekLabel: 'Week 2', title: 'Social Carousel & Ad Creative Layouts', smartLearningModule: 'Smart Learning Level 2 Â· Mod 01', deliverable: '10 ad creative templates' },
-            { id: 'cb-3', weekLabel: 'Week 3', title: 'Packaging, Menus & Print Flyers', smartLearningModule: 'Smart Learning Level 2 Â· Mod 02', deliverable: '3 local business print kits' },
-            { id: 'cb-4', weekLabel: 'Week 4', title: 'Brand Style Guides & Logo Systems', smartLearningModule: 'Smart Learning Level 2 Â· Mod 03', deliverable: '2 complete brand kits' },
+            { id: 'cb-2', weekLabel: 'Week 2', title: 'Social Carousel & Ad Creative Layouts', smartLearningModule: 'Smart Learning Level 2 · Mod 01', deliverable: '10 ad creative templates' },
+            { id: 'cb-3', weekLabel: 'Week 3', title: 'Packaging, Menus & Print Flyers', smartLearningModule: 'Smart Learning Level 2 · Mod 02', deliverable: '3 local business print kits' },
+            { id: 'cb-4', weekLabel: 'Week 4', title: 'Brand Style Guides & Logo Systems', smartLearningModule: 'Smart Learning Level 2 · Mod 03', deliverable: '2 complete brand kits' },
           ],
         },
         {
@@ -2384,10 +2384,10 @@ function getMobileTracks(answers: StudentAnswers, lang: Language): CareerTrack[]
           title: 'Commercial Portfolio & Mockups',
           objective: 'Real estate, clinics aur salons ke liye high-converting social media packs tayar karein.',
           tasks: [
-            { id: 'cb-5', weekLabel: 'Week 5', title: '3D Mockups & Client Presentation Decks', smartLearningModule: 'Smart Learning Level 2 Â· Mod 04', deliverable: 'Behance-ready mockup deck' },
-            { id: 'cb-6', weekLabel: 'Week 6', title: 'High-CTR Thumbnail & Ad Hook Graphics', smartLearningModule: 'Smart Learning Level 2 Â· Lab 01', deliverable: '8 conversion-tested covers' },
-            { id: 'cb-7', weekLabel: 'Week 7', title: 'Reusable Canva Template Links for Clients', smartLearningModule: 'Smart Learning Level 2 Â· Lab 02', deliverable: '30-post editable pack' },
-            { id: 'cb-8', weekLabel: 'Week 8', title: 'Portfolio Packaging & Pricing Sheet', smartLearningModule: 'Smart Learning Level 2 Â· Capstone', deliverable: 'PDF service rate card' },
+            { id: 'cb-5', weekLabel: 'Week 5', title: '3D Mockups & Client Presentation Decks', smartLearningModule: 'Smart Learning Level 2 · Mod 04', deliverable: 'Behance-ready mockup deck' },
+            { id: 'cb-6', weekLabel: 'Week 6', title: 'High-CTR Thumbnail & Ad Hook Graphics', smartLearningModule: 'Smart Learning Level 2 · Lab 01', deliverable: '8 conversion-tested covers' },
+            { id: 'cb-7', weekLabel: 'Week 7', title: 'Reusable Canva Template Links for Clients', smartLearningModule: 'Smart Learning Level 2 · Lab 02', deliverable: '30-post editable pack' },
+            { id: 'cb-8', weekLabel: 'Week 8', title: 'Portfolio Packaging & Pricing Sheet', smartLearningModule: 'Smart Learning Level 2 · Capstone', deliverable: 'PDF service rate card' },
           ],
         },
         {
@@ -2396,10 +2396,10 @@ function getMobileTracks(answers: StudentAnswers, lang: Language): CareerTrack[]
           title: 'Freelance Marketplaces & Local Retainers',
           objective: 'Fiverr template gigs aur local monthly design retainers se income start karein.',
           tasks: [
-            { id: 'cb-9', weekLabel: 'Week 9', title: 'Fiverr Canva Template & Brand Kit Gigs', smartLearningModule: 'Smart Learning Level 3 Â· Mod 01', deliverable: '3 live marketplace gigs' },
-            { id: 'cb-10', weekLabel: 'Week 10', title: 'Local SME Outreach (Clinics, Salons, Cafes)', smartLearningModule: 'Smart Learning Level 3 Â· Mod 02', deliverable: '40 pitches with 2 free samples' },
-            { id: 'cb-11', weekLabel: 'Week 11', title: 'First Paid Monthly Design Retainer', smartLearningModule: 'Smart Learning Level 3 Â· Mod 03', deliverable: 'PKR 25,000+ client closed' },
-            { id: 'cb-12', weekLabel: 'Week 12', title: 'Revision Workflow & Asset Handover', smartLearningModule: 'Smart Learning Level 3 Â· Mod 04', deliverable: '5-star testimonial' },
+            { id: 'cb-9', weekLabel: 'Week 9', title: 'Fiverr Canva Template & Brand Kit Gigs', smartLearningModule: 'Smart Learning Level 3 · Mod 01', deliverable: '3 live marketplace gigs' },
+            { id: 'cb-10', weekLabel: 'Week 10', title: 'Local SME Outreach (Clinics, Salons, Cafes)', smartLearningModule: 'Smart Learning Level 3 · Mod 02', deliverable: '40 pitches with 2 free samples' },
+            { id: 'cb-11', weekLabel: 'Week 11', title: 'First Paid Monthly Design Retainer', smartLearningModule: 'Smart Learning Level 3 · Mod 03', deliverable: 'PKR 25,000+ client closed' },
+            { id: 'cb-12', weekLabel: 'Week 12', title: 'Revision Workflow & Asset Handover', smartLearningModule: 'Smart Learning Level 3 · Mod 04', deliverable: '5-star testimonial' },
           ],
         },
         {
@@ -2408,7 +2408,7 @@ function getMobileTracks(answers: StudentAnswers, lang: Language): CareerTrack[]
           title: 'Template Store & Agency Scaling',
           objective: 'Passive template bundles aur international monthly design retainers build karein.',
           tasks: [
-            { id: 'cb-13', weekLabel: 'Month 4', title: 'Launching Niche Social Media Template Packs', smartLearningModule: 'Smart Learning Level 3 Â· Scale', deliverable: 'Digital product storefront' },
+            { id: 'cb-13', weekLabel: 'Month 4', title: 'Launching Niche Social Media Template Packs', smartLearningModule: 'Smart Learning Level 3 · Scale', deliverable: 'Digital product storefront' },
             { id: 'cb-14', weekLabel: 'Month 5', title: 'Partnering with Marketing Agencies as Design Support', smartLearningModule: 'Smart Learning Agency Bridge', deliverable: '2 agency sub-contracts' },
             { id: 'cb-15', weekLabel: 'Month 6', title: 'Upgrading Gear & Expanding to Full Brand Systems', smartLearningModule: 'Smart Learning Pro Track', deliverable: 'PKR 75,000+ monthly run rate' },
           ],
@@ -2450,9 +2450,9 @@ function getMobileTracks(answers: StudentAnswers, lang: Language): CareerTrack[]
           objective: 'Catalog setup, quick replies, labels aur trust-building sales scripts seekhein.',
           tasks: [
             { id: 'ws-1', weekLabel: 'Week 1', title: 'WhatsApp Business Catalogs & Labels Setup', smartLearningModule: 'Smart Learning Level 1', deliverable: 'Demo store catalog configured' },
-            { id: 'ws-2', weekLabel: 'Week 2', title: 'Urdu/English DM Sales Objection Scripts', smartLearningModule: 'Smart Learning Level 2 Â· Mod 01', deliverable: '20-scenario reply playbook' },
-            { id: 'ws-3', weekLabel: 'Week 3', title: 'COD Verification & Return Reduction Flows', smartLearningModule: 'Smart Learning Level 2 Â· Mod 02', deliverable: 'Order confirmation checklist' },
-            { id: 'ws-4', weekLabel: 'Week 4', title: 'Broadcast Lists & Repeat Customer Offers', smartLearningModule: 'Smart Learning Level 2 Â· Mod 03', deliverable: 'Retention campaign calendar' },
+            { id: 'ws-2', weekLabel: 'Week 2', title: 'Urdu/English DM Sales Objection Scripts', smartLearningModule: 'Smart Learning Level 2 · Mod 01', deliverable: '20-scenario reply playbook' },
+            { id: 'ws-3', weekLabel: 'Week 3', title: 'COD Verification & Return Reduction Flows', smartLearningModule: 'Smart Learning Level 2 · Mod 02', deliverable: 'Order confirmation checklist' },
+            { id: 'ws-4', weekLabel: 'Week 4', title: 'Broadcast Lists & Repeat Customer Offers', smartLearningModule: 'Smart Learning Level 2 · Mod 03', deliverable: 'Retention campaign calendar' },
           ],
         },
         {
@@ -2461,9 +2461,9 @@ function getMobileTracks(answers: StudentAnswers, lang: Language): CareerTrack[]
           title: 'Live D2C Store Placement & Commission Scaling',
           objective: 'Pakistani clothing, cosmetics aur electronics pages ke sath base + commission par kaam karein.',
           tasks: [
-            { id: 'ws-5', weekLabel: 'Week 5–6', title: 'Applying to Active Instagram/TikTok Sellers', smartLearningModule: 'Smart Learning Level 3 Â· Mod 01', deliverable: '30 store pitches sent' },
-            { id: 'ws-6', weekLabel: 'Week 7–8', title: 'Tracking Conversion Rates & Upselling', smartLearningModule: 'Smart Learning Level 3 Â· Mod 02', deliverable: '15%+ DM conversion rate' },
-            { id: 'ws-7', weekLabel: 'Week 9–12', title: 'Managing 2 Brands Simultaneously', smartLearningModule: 'Smart Learning Level 3 Â· Mod 03', deliverable: 'PKR 45,000+ combined income' },
+            { id: 'ws-5', weekLabel: 'Week 5–6', title: 'Applying to Active Instagram/TikTok Sellers', smartLearningModule: 'Smart Learning Level 3 · Mod 01', deliverable: '30 store pitches sent' },
+            { id: 'ws-6', weekLabel: 'Week 7–8', title: 'Tracking Conversion Rates & Upselling', smartLearningModule: 'Smart Learning Level 3 · Mod 02', deliverable: '15%+ DM conversion rate' },
+            { id: 'ws-7', weekLabel: 'Week 9–12', title: 'Managing 2 Brands Simultaneously', smartLearningModule: 'Smart Learning Level 3 · Mod 03', deliverable: 'PKR 45,000+ combined income' },
           ],
         },
       ],
@@ -2475,7 +2475,7 @@ function getMobileTracks(answers: StudentAnswers, lang: Language): CareerTrack[]
         'Local aur overseas e-commerce stores ke sath fixed + commission partnerships hasil karein.'
       ),
       hiringTargets: [
-        { name: 'Pakistani D2C E-Commerce Brands', category: 'Pakistani Company', locationOrScope: 'Lahore Â· Karachi Â· Faisalabad', applicationTip: 'TikTok Shop / Instagram sellers ko DM response audit bhej kar trial week offer karein.' },
+        { name: 'Pakistani D2C E-Commerce Brands', category: 'Pakistani Company', locationOrScope: 'Lahore · Karachi · Faisalabad', applicationTip: 'TikTok Shop / Instagram sellers ko DM response audit bhej kar trial week offer karein.' },
         { name: 'Ibex & Remote Support Teams', category: 'Pakistani Company', locationOrScope: 'Onsite & Remote', applicationTip: 'Structured CRM aur customer handling portfolio highlight karein.' },
         { name: 'Upwork Chat & CRM Support', category: 'Global Platform', locationOrScope: 'Remote Worldwide', applicationTip: 'Shopify customer support & WhatsApp concierge roles par apply karein.' },
       ],
@@ -2535,10 +2535,10 @@ function getLaptopTechTracks(answers: StudentAnswers, lang: Language): CareerTra
           title: 'Core Foundations: AI Prompts, JSON & Webhooks',
           objective: 'AI models ko business workflows se jorne ke basic building blocks samjhein.',
           tasks: [
-            { id: 'ai-1', weekLabel: 'Week 1', title: 'Structured Prompt Engineering & System Roles', smartLearningModule: 'Smart Learning Level 1 Â· Mod 01', deliverable: '5 tested business prompt templates' },
-            { id: 'ai-2', weekLabel: 'Week 2', title: 'APIs, JSON Payloads & Webhooks Explained Simply', smartLearningModule: 'Smart Learning Level 2 Â· Mod 01', deliverable: 'First webhook data flow' },
-            { id: 'ai-3', weekLabel: 'Week 3', title: 'No-Code Automation Pipelines (n8n / Make Flows)', smartLearningModule: 'Smart Learning Level 2 Â· Mod 02', deliverable: 'Automated Google Sheets + Email bot' },
-            { id: 'ai-4', weekLabel: 'Week 4', title: 'Knowledge-Base RAG Chatbots for Websites', smartLearningModule: 'Smart Learning Level 2 Â· Mod 03', deliverable: 'Live FAQ AI assistant demo' },
+            { id: 'ai-1', weekLabel: 'Week 1', title: 'Structured Prompt Engineering & System Roles', smartLearningModule: 'Smart Learning Level 1 · Mod 01', deliverable: '5 tested business prompt templates' },
+            { id: 'ai-2', weekLabel: 'Week 2', title: 'APIs, JSON Payloads & Webhooks Explained Simply', smartLearningModule: 'Smart Learning Level 2 · Mod 01', deliverable: 'First webhook data flow' },
+            { id: 'ai-3', weekLabel: 'Week 3', title: 'No-Code Automation Pipelines (n8n / Make Flows)', smartLearningModule: 'Smart Learning Level 2 · Mod 02', deliverable: 'Automated Google Sheets + Email bot' },
+            { id: 'ai-4', weekLabel: 'Week 4', title: 'Knowledge-Base RAG Chatbots for Websites', smartLearningModule: 'Smart Learning Level 2 · Mod 03', deliverable: 'Live FAQ AI assistant demo' },
           ],
         },
         {
@@ -2547,10 +2547,10 @@ function getLaptopTechTracks(answers: StudentAnswers, lang: Language): CareerTra
           title: 'Practical Tools & 3 Commercial AI Agents',
           objective: 'Real estate, clinics aur e-commerce brands ke liye live demo agents deploy karein.',
           tasks: [
-            { id: 'ai-5', weekLabel: 'Week 5', title: 'WhatsApp & CRM Lead Qualification AI Agent', smartLearningModule: 'Smart Learning Level 2 Â· Lab 01', deliverable: 'Working WhatsApp booking bot' },
-            { id: 'ai-6', weekLabel: 'Week 6', title: 'E-Commerce Order & Support AI Assistant', smartLearningModule: 'Smart Learning Level 2 Â· Lab 02', deliverable: 'Store support agent case study' },
-            { id: 'ai-7', weekLabel: 'Week 7', title: 'Content & Social Research Automation System', smartLearningModule: 'Smart Learning Level 2 Â· Lab 03', deliverable: 'Automated content brief pipeline' },
-            { id: 'ai-8', weekLabel: 'Week 8', title: 'Interactive Demo Portfolio & Loom Walkthroughs', smartLearningModule: 'Smart Learning Level 2 Â· Capstone', deliverable: '3 video walkthrough case studies' },
+            { id: 'ai-5', weekLabel: 'Week 5', title: 'WhatsApp & CRM Lead Qualification AI Agent', smartLearningModule: 'Smart Learning Level 2 · Lab 01', deliverable: 'Working WhatsApp booking bot' },
+            { id: 'ai-6', weekLabel: 'Week 6', title: 'E-Commerce Order & Support AI Assistant', smartLearningModule: 'Smart Learning Level 2 · Lab 02', deliverable: 'Store support agent case study' },
+            { id: 'ai-7', weekLabel: 'Week 7', title: 'Content & Social Research Automation System', smartLearningModule: 'Smart Learning Level 2 · Lab 03', deliverable: 'Automated content brief pipeline' },
+            { id: 'ai-8', weekLabel: 'Week 8', title: 'Interactive Demo Portfolio & Loom Walkthroughs', smartLearningModule: 'Smart Learning Level 2 · Capstone', deliverable: '3 video walkthrough case studies' },
           ],
         },
         {
@@ -2559,10 +2559,10 @@ function getLaptopTechTracks(answers: StudentAnswers, lang: Language): CareerTra
           title: 'Portfolio & Client Hunting (USD + PKR)',
           objective: 'Upwork, LinkedIn aur Pakistani tech agencies mein AI automation pitches bhejein.',
           tasks: [
-            { id: 'ai-9', weekLabel: 'Week 9', title: 'Upwork Specialized AI Automation Profile', smartLearningModule: 'Smart Learning Level 3 Â· Mod 01', deliverable: '2 project catalog listings' },
-            { id: 'ai-10', weekLabel: 'Week 10', title: 'Cold Outreach to US/UK/UAE Agency Founders', smartLearningModule: 'Smart Learning Level 3 Â· Mod 02', deliverable: '40 personalized demo Looms sent' },
-            { id: 'ai-11', weekLabel: 'Week 11', title: 'Pakistani Software House Interview Prep', smartLearningModule: 'Smart Learning Level 3 Â· Mod 03', deliverable: 'Technical + architecture mock test' },
-            { id: 'ai-12', weekLabel: 'Week 12', title: 'Closing Your First $250–$500 Automation Project', smartLearningModule: 'Smart Learning Level 3 Â· Mod 04', deliverable: 'First paid deployment' },
+            { id: 'ai-9', weekLabel: 'Week 9', title: 'Upwork Specialized AI Automation Profile', smartLearningModule: 'Smart Learning Level 3 · Mod 01', deliverable: '2 project catalog listings' },
+            { id: 'ai-10', weekLabel: 'Week 10', title: 'Cold Outreach to US/UK/UAE Agency Founders', smartLearningModule: 'Smart Learning Level 3 · Mod 02', deliverable: '40 personalized demo Looms sent' },
+            { id: 'ai-11', weekLabel: 'Week 11', title: 'Pakistani Software House Interview Prep', smartLearningModule: 'Smart Learning Level 3 · Mod 03', deliverable: 'Technical + architecture mock test' },
+            { id: 'ai-12', weekLabel: 'Week 12', title: 'Closing Your First $250–$500 Automation Project', smartLearningModule: 'Smart Learning Level 3 · Mod 04', deliverable: 'First paid deployment' },
           ],
         },
         {
@@ -2571,7 +2571,7 @@ function getLaptopTechTracks(answers: StudentAnswers, lang: Language): CareerTra
           title: 'Scaling Income & Monthly Retainers',
           objective: 'One-time builds ko monthly AI maintenance retainers aur full-time senior roles mein badlein.',
           tasks: [
-            { id: 'ai-13', weekLabel: 'Month 4', title: 'Adding Custom TypeScript / Python Helper Scripts', smartLearningModule: 'Smart Learning Level 3 Â· Pro', deliverable: 'Custom API connector built' },
+            { id: 'ai-13', weekLabel: 'Month 4', title: 'Adding Custom TypeScript / Python Helper Scripts', smartLearningModule: 'Smart Learning Level 3 · Pro', deliverable: 'Custom API connector built' },
             { id: 'ai-14', weekLabel: 'Month 5', title: 'Structuring $300–$600/mo Support Retainers', smartLearningModule: 'Smart Learning Agency Track', deliverable: '2 recurring retainer clients' },
             { id: 'ai-15', weekLabel: 'Month 6', title: 'Scaling to PKR 150k+ / $1,000+ Monthly Run Rate', smartLearningModule: 'Smart Learning Pro Track', deliverable: 'Verified pro portfolio' },
           ],
@@ -2585,8 +2585,8 @@ function getLaptopTechTracks(answers: StudentAnswers, lang: Language): CareerTra
         'Global clients ko $400–$1,500 AI automation systems pitch aur deliver karne ka proven framework.'
       ),
       hiringTargets: [
-        { name: 'Systems Limited & Arbisoft', category: 'Pakistani Company', locationOrScope: 'Lahore Â· Karachi Â· Islamabad', applicationTip: 'AI workflow integration aur automation capstone demos LinkedIn par showcase karein.' },
-        { name: 'Devsinc & Motive', category: 'Pakistani Company', locationOrScope: 'Lahore Â· Islamabad Â· Remote', applicationTip: 'Practical problem-solving aur API-driven automation projects highlight karein.' },
+        { name: 'Systems Limited & Arbisoft', category: 'Pakistani Company', locationOrScope: 'Lahore · Karachi · Islamabad', applicationTip: 'AI workflow integration aur automation capstone demos LinkedIn par showcase karein.' },
+        { name: 'Devsinc & Motive', category: 'Pakistani Company', locationOrScope: 'Lahore · Islamabad · Remote', applicationTip: 'Practical problem-solving aur API-driven automation projects highlight karein.' },
         { name: 'Upwork AI & Automation', category: 'Global Platform', locationOrScope: 'Remote Global (USD)', applicationTip: 'Proposals ke sath 60-second screen recording demo bhejein — reply rate 3x barhta hai.' },
         { name: 'LinkedIn & Contra', category: 'Global Platform', locationOrScope: 'US / UK / UAE Startups', applicationTip: 'Founders ko unki manual lead sheet automate karne ka free 1-workflow prototype dikhayein.' },
       ],
@@ -2614,9 +2614,9 @@ function getLaptopTechTracks(answers: StudentAnswers, lang: Language): CareerTra
           objective: 'Clean responsive layouts aur JavaScript logic par mazboot grip banayein.',
           tasks: [
             { id: 'fs-1', weekLabel: 'Week 1', title: 'Semantic HTML5 & Responsive Tailwind CSS', smartLearningModule: 'Smart Learning Level 1', deliverable: 'Responsive landing page' },
-            { id: 'fs-2', weekLabel: 'Week 2', title: 'JavaScript Logic, Arrays, Async/Await & Fetch', smartLearningModule: 'Smart Learning Level 2 Â· Mod 01', deliverable: 'Interactive task & API app' },
-            { id: 'fs-3', weekLabel: 'Week 3', title: 'Git, GitHub & Clean Code Architecture', smartLearningModule: 'Smart Learning Level 2 Â· Mod 02', deliverable: 'Clean GitHub profile' },
-            { id: 'fs-4', weekLabel: 'Week 4', title: 'TypeScript Essentials for Scalable Apps', smartLearningModule: 'Smart Learning Level 2 Â· Mod 03', deliverable: 'Typed utility module' },
+            { id: 'fs-2', weekLabel: 'Week 2', title: 'JavaScript Logic, Arrays, Async/Await & Fetch', smartLearningModule: 'Smart Learning Level 2 · Mod 01', deliverable: 'Interactive task & API app' },
+            { id: 'fs-3', weekLabel: 'Week 3', title: 'Git, GitHub & Clean Code Architecture', smartLearningModule: 'Smart Learning Level 2 · Mod 02', deliverable: 'Clean GitHub profile' },
+            { id: 'fs-4', weekLabel: 'Week 4', title: 'TypeScript Essentials for Scalable Apps', smartLearningModule: 'Smart Learning Level 2 · Mod 03', deliverable: 'Typed utility module' },
           ],
         },
         {
@@ -2625,9 +2625,9 @@ function getLaptopTechTracks(answers: StudentAnswers, lang: Language): CareerTra
           title: 'React, Backend APIs & Database Deployment',
           objective: '2 complete full-stack applications build aur deploy karein.',
           tasks: [
-            { id: 'fs-5', weekLabel: 'Week 5–6', title: 'React Components, Hooks & State Architecture', smartLearningModule: 'Smart Learning Level 2 Â· Mod 04', deliverable: 'SaaS analytics frontend' },
-            { id: 'fs-6', weekLabel: 'Week 7–8', title: 'Express / Node.js REST APIs & Auth', smartLearningModule: 'Smart Learning Level 2 Â· Lab 01', deliverable: 'Authenticated backend API' },
-            { id: 'fs-7', weekLabel: 'Week 9–10', title: 'Database Modeling & Full-Stack Capstone', smartLearningModule: 'Smart Learning Level 2 Â· Capstone', deliverable: 'Live deployed web product' },
+            { id: 'fs-5', weekLabel: 'Week 5–6', title: 'React Components, Hooks & State Architecture', smartLearningModule: 'Smart Learning Level 2 · Mod 04', deliverable: 'SaaS analytics frontend' },
+            { id: 'fs-6', weekLabel: 'Week 7–8', title: 'Express / Node.js REST APIs & Auth', smartLearningModule: 'Smart Learning Level 2 · Lab 01', deliverable: 'Authenticated backend API' },
+            { id: 'fs-7', weekLabel: 'Week 9–10', title: 'Database Modeling & Full-Stack Capstone', smartLearningModule: 'Smart Learning Level 2 · Capstone', deliverable: 'Live deployed web product' },
             { id: 'fs-8', weekLabel: 'Week 11–12', title: 'Technical Resume, Upwork & Software House Applications', smartLearningModule: 'Smart Learning Level 3', deliverable: '25 targeted applications' },
           ],
         },
@@ -2637,7 +2637,7 @@ function getLaptopTechTracks(answers: StudentAnswers, lang: Language): CareerTra
           title: 'Interview Mastery & Remote Scaling',
           objective: 'Technical interviews clear kar ke PKR 95k+ job ya international remote contract secure karein.',
           tasks: [
-            { id: 'fs-9', weekLabel: 'Month 4', title: 'Data Structures & Live Coding Practice', smartLearningModule: 'Smart Learning Level 3 Â· Tech Prep', deliverable: '3 mock interviews passed' },
+            { id: 'fs-9', weekLabel: 'Month 4', title: 'Data Structures & Live Coding Practice', smartLearningModule: 'Smart Learning Level 3 · Tech Prep', deliverable: '3 mock interviews passed' },
             { id: 'fs-10', weekLabel: 'Month 5–6', title: 'Production Optimization & Remote Client Delivery', smartLearningModule: 'Smart Learning Pro Track', deliverable: 'Full-time / remote offer' },
           ],
         },
@@ -2650,8 +2650,8 @@ function getLaptopTechTracks(answers: StudentAnswers, lang: Language): CareerTra
         'Pakistani software houses aur global remote startups ke technical interviews crack karne ki complete tayari.'
       ),
       hiringTargets: [
-        { name: 'Netsol, Arbisoft & Systems Ltd', category: 'Pakistani Company', locationOrScope: 'Lahore Â· Karachi Â· Islamabad', applicationTip: 'Deployed live project links aur clean GitHub README ke sath apply karein.' },
-        { name: '10Pearls & Contour Software', category: 'Pakistani Company', locationOrScope: 'Karachi Â· Lahore Â· Hybrid', applicationTip: 'TypeScript + React + API architecture par focus karein.' },
+        { name: 'Netsol, Arbisoft & Systems Ltd', category: 'Pakistani Company', locationOrScope: 'Lahore · Karachi · Islamabad', applicationTip: 'Deployed live project links aur clean GitHub README ke sath apply karein.' },
+        { name: '10Pearls & Contour Software', category: 'Pakistani Company', locationOrScope: 'Karachi · Lahore · Hybrid', applicationTip: 'TypeScript + React + API architecture par focus karein.' },
         { name: 'Upwork & LinkedIn Remote', category: 'Global Platform', locationOrScope: 'Remote Global', applicationTip: 'MVP web apps aur custom dashboard development projects par pitch karein.' },
       ],
     },
@@ -2677,8 +2677,8 @@ function getLaptopTechTracks(answers: StudentAnswers, lang: Language): CareerTra
           title: 'Shopify Architecture & Store Engineering',
           objective: 'Store setup, collections, checkout optimization aur Pakistani/global payment gateways.',
           tasks: [
-            { id: 'st-1', weekLabel: 'Week 1–2', title: 'Theme Architecture, Liquid Basics & Page Speed', smartLearningModule: 'Smart Learning Level 2 Â· Mod 01', deliverable: 'Fast mobile-first store' },
-            { id: 'st-2', weekLabel: 'Week 3–4', title: 'Tracking Pixels, Courier Apps & Upsells', smartLearningModule: 'Smart Learning Level 2 Â· Mod 02', deliverable: 'Conversion-ready demo store' },
+            { id: 'st-1', weekLabel: 'Week 1–2', title: 'Theme Architecture, Liquid Basics & Page Speed', smartLearningModule: 'Smart Learning Level 2 · Mod 01', deliverable: 'Fast mobile-first store' },
+            { id: 'st-2', weekLabel: 'Week 3–4', title: 'Tracking Pixels, Courier Apps & Upsells', smartLearningModule: 'Smart Learning Level 2 · Mod 02', deliverable: 'Conversion-ready demo store' },
           ],
         },
         {
@@ -2700,7 +2700,7 @@ function getLaptopTechTracks(answers: StudentAnswers, lang: Language): CareerTra
         'High-paying Shopify store design aur monthly maintenance retainers close karne ka roadmap.'
       ),
       hiringTargets: [
-        { name: 'Pakistani D2C Fashion & Beauty Brands', category: 'Pakistani Company', locationOrScope: 'Lahore Â· Karachi Â· Faisalabad', applicationTip: 'Mobile checkout speed audit dikha kar store revamp pitch karein.' },
+        { name: 'Pakistani D2C Fashion & Beauty Brands', category: 'Pakistani Company', locationOrScope: 'Lahore · Karachi · Faisalabad', applicationTip: 'Mobile checkout speed audit dikha kar store revamp pitch karein.' },
         { name: 'Upwork & Fiverr Shopify', category: 'Global Platform', locationOrScope: 'Remote USD', applicationTip: 'Store speed + product page conversion optimization gigs launch karein.' },
       ],
     },
@@ -2739,9 +2739,9 @@ function getMarketingTracks(answers: StudentAnswers, lang: Language): CareerTrac
           objective: 'Customer journey, offer positioning aur Meta/TikTok Pixel setup seekhein.',
           tasks: [
             { id: 'pm-1', weekLabel: 'Week 1', title: 'Marketing Funnels (TOF, MOF, BOF) & Offer Design', smartLearningModule: 'Smart Learning Level 1', deliverable: 'Complete funnel map for 1 brand' },
-            { id: 'pm-2', weekLabel: 'Week 2', title: 'Business Manager, Pixel & Conversion API Setup', smartLearningModule: 'Smart Learning Level 2 Â· Mod 01', deliverable: 'Verified Pixel test setup' },
-            { id: 'pm-3', weekLabel: 'Week 3', title: 'Ad Copywriting & High-Converting Creative Angles', smartLearningModule: 'Smart Learning Level 2 Â· Mod 02', deliverable: '6 ad script & copy variations' },
-            { id: 'pm-4', weekLabel: 'Week 4', title: 'Meta Ads Campaign Architecture (CBO vs ABO)', smartLearningModule: 'Smart Learning Level 2 Â· Mod 03', deliverable: 'Launch-ready campaign blueprint' },
+            { id: 'pm-2', weekLabel: 'Week 2', title: 'Business Manager, Pixel & Conversion API Setup', smartLearningModule: 'Smart Learning Level 2 · Mod 01', deliverable: 'Verified Pixel test setup' },
+            { id: 'pm-3', weekLabel: 'Week 3', title: 'Ad Copywriting & High-Converting Creative Angles', smartLearningModule: 'Smart Learning Level 2 · Mod 02', deliverable: '6 ad script & copy variations' },
+            { id: 'pm-4', weekLabel: 'Week 4', title: 'Meta Ads Campaign Architecture (CBO vs ABO)', smartLearningModule: 'Smart Learning Level 2 · Mod 03', deliverable: 'Launch-ready campaign blueprint' },
           ],
         },
         {
@@ -2750,10 +2750,10 @@ function getMarketingTracks(answers: StudentAnswers, lang: Language): CareerTrac
           title: 'Practical Tools, TikTok Ads & ROAS Optimization',
           objective: 'Metrics (CPA, CTR, ROAS) read karna aur losing ads ko profitable banana seekhein.',
           tasks: [
-            { id: 'pm-5', weekLabel: 'Week 5', title: 'TikTok Ads Manager & Viral Creative Testing', smartLearningModule: 'Smart Learning Level 2 Â· Mod 04', deliverable: 'TikTok testing framework' },
-            { id: 'pm-6', weekLabel: 'Week 6', title: 'Reading Ad Metrics: Fixing CTR, CPM & Checkout Drop', smartLearningModule: 'Smart Learning Level 2 Â· Lab 01', deliverable: 'Metric diagnosis sheet' },
-            { id: 'pm-7', weekLabel: 'Week 7', title: 'Retargeting & Scaling Winning Ad Sets Safely', smartLearningModule: 'Smart Learning Level 2 Â· Lab 02', deliverable: 'Scaling SOP checklist' },
-            { id: 'pm-8', weekLabel: 'Week 8', title: 'Mock Ad Account Audit Case Study', smartLearningModule: 'Smart Learning Level 2 Â· Capstone', deliverable: '10-page brand audit deck' },
+            { id: 'pm-5', weekLabel: 'Week 5', title: 'TikTok Ads Manager & Viral Creative Testing', smartLearningModule: 'Smart Learning Level 2 · Mod 04', deliverable: 'TikTok testing framework' },
+            { id: 'pm-6', weekLabel: 'Week 6', title: 'Reading Ad Metrics: Fixing CTR, CPM & Checkout Drop', smartLearningModule: 'Smart Learning Level 2 · Lab 01', deliverable: 'Metric diagnosis sheet' },
+            { id: 'pm-7', weekLabel: 'Week 7', title: 'Retargeting & Scaling Winning Ad Sets Safely', smartLearningModule: 'Smart Learning Level 2 · Lab 02', deliverable: 'Scaling SOP checklist' },
+            { id: 'pm-8', weekLabel: 'Week 8', title: 'Mock Ad Account Audit Case Study', smartLearningModule: 'Smart Learning Level 2 · Capstone', deliverable: '10-page brand audit deck' },
           ],
         },
         {
@@ -2762,10 +2762,10 @@ function getMarketingTracks(answers: StudentAnswers, lang: Language): CareerTrac
           title: 'Agency Jobs & Direct Brand Retainers',
           objective: 'Pakistani performance agencies ya direct e-commerce stores ke sath pehle paid clients close karein.',
           tasks: [
-            { id: 'pm-9', weekLabel: 'Week 9', title: 'Recording 3-Min Loom Ad Account Audits for Brands', smartLearningModule: 'Smart Learning Level 3 Â· Mod 01', deliverable: '25 brand audit videos sent' },
-            { id: 'pm-10', weekLabel: 'Week 10', title: 'Upwork & LinkedIn Media Buyer Positioning', smartLearningModule: 'Smart Learning Level 3 Â· Mod 02', deliverable: 'Optimized media buyer profile' },
-            { id: 'pm-11', weekLabel: 'Week 11', title: 'Closing PKR 30k–50k/mo Ad Management Clients', smartLearningModule: 'Smart Learning Level 3 Â· Mod 03', deliverable: 'First retainer closed' },
-            { id: 'pm-12', weekLabel: 'Week 12', title: 'Weekly Client Reporting Dashboards', smartLearningModule: 'Smart Learning Level 3 Â· Mod 04', deliverable: 'Automated client KPI report' },
+            { id: 'pm-9', weekLabel: 'Week 9', title: 'Recording 3-Min Loom Ad Account Audits for Brands', smartLearningModule: 'Smart Learning Level 3 · Mod 01', deliverable: '25 brand audit videos sent' },
+            { id: 'pm-10', weekLabel: 'Week 10', title: 'Upwork & LinkedIn Media Buyer Positioning', smartLearningModule: 'Smart Learning Level 3 · Mod 02', deliverable: 'Optimized media buyer profile' },
+            { id: 'pm-11', weekLabel: 'Week 11', title: 'Closing PKR 30k–50k/mo Ad Management Clients', smartLearningModule: 'Smart Learning Level 3 · Mod 03', deliverable: 'First retainer closed' },
+            { id: 'pm-12', weekLabel: 'Week 12', title: 'Weekly Client Reporting Dashboards', smartLearningModule: 'Smart Learning Level 3 · Mod 04', deliverable: 'Automated client KPI report' },
           ],
         },
         {
@@ -2774,7 +2774,7 @@ function getMarketingTracks(answers: StudentAnswers, lang: Language): CareerTrac
           title: 'Multi-Client Scaling & Agency Building',
           objective: '4–5 recurring clients ya senior agency media buyer role par income PKR 120k+ tak le jayein.',
           tasks: [
-            { id: 'pm-13', weekLabel: 'Month 4', title: 'Managing High-Budget Campaigns & Creative Teams', smartLearningModule: 'Smart Learning Level 3 Â· Scale', deliverable: '3+ active brand retainers' },
+            { id: 'pm-13', weekLabel: 'Month 4', title: 'Managing High-Budget Campaigns & Creative Teams', smartLearningModule: 'Smart Learning Level 3 · Scale', deliverable: '3+ active brand retainers' },
             { id: 'pm-14', weekLabel: 'Month 5–6', title: 'International E-Com Retainers ($500–$1,200/mo)', smartLearningModule: 'Smart Learning Agency Track', deliverable: 'USD performance retainer' },
           ],
         },
@@ -2787,7 +2787,7 @@ function getMarketingTracks(answers: StudentAnswers, lang: Language): CareerTrac
         'Pakistani aur global brands ko monthly ad management retainers par onboard karne ka complete playbook.'
       ),
       hiringTargets: [
-        { name: 'Performance & Growth Agencies', category: 'Pakistani Company', locationOrScope: 'Lahore Â· Karachi Â· Islamabad', applicationTip: 'Case study audit PDF ke sath Junior Media Buyer ke liye apply karein.' },
+        { name: 'Performance & Growth Agencies', category: 'Pakistani Company', locationOrScope: 'Lahore · Karachi · Islamabad', applicationTip: 'Case study audit PDF ke sath Junior Media Buyer ke liye apply karein.' },
         { name: 'Local D2C Apparel & Skincare Brands', category: 'Pakistani Company', locationOrScope: 'Nationwide', applicationTip: 'Unki active Meta Ad Library check kar ke 3 improvement ideas pitch karein.' },
         { name: 'Upwork & LinkedIn', category: 'Global Platform', locationOrScope: 'Remote Global (USD)', applicationTip: '"Meta & TikTok Ads Specialist for Shopify Brands" title use karein.' },
       ],
@@ -2814,8 +2814,8 @@ function getMarketingTracks(answers: StudentAnswers, lang: Language): CareerTrac
           title: 'Product Hunting & High-Converting Store Setup',
           objective: 'Problem-solving products aur mobile-first Shopify store design karna seekhein.',
           tasks: [
-            { id: 'se-1', weekLabel: 'Week 1–2', title: 'Winning Product Criteria & Supplier Sourcing', smartLearningModule: 'Smart Learning Level 2 Â· Mod 01', deliverable: '5 validated product sheets' },
-            { id: 'se-2', weekLabel: 'Week 3–4', title: 'High-Trust Product Pages & COD App Setup', smartLearningModule: 'Smart Learning Level 2 Â· Mod 02', deliverable: 'Launch-ready Shopify store' },
+            { id: 'se-1', weekLabel: 'Week 1–2', title: 'Winning Product Criteria & Supplier Sourcing', smartLearningModule: 'Smart Learning Level 2 · Mod 01', deliverable: '5 validated product sheets' },
+            { id: 'se-2', weekLabel: 'Week 3–4', title: 'High-Trust Product Pages & COD App Setup', smartLearningModule: 'Smart Learning Level 2 · Mod 02', deliverable: 'Launch-ready Shopify store' },
           ],
         },
         {
@@ -2824,7 +2824,7 @@ function getMarketingTracks(answers: StudentAnswers, lang: Language): CareerTrac
           title: 'Paid Traffic Testing, Fulfillment & Brand Scaling',
           objective: 'Orders test karna, courier returns control karna aur profitable SKUs scale karna.',
           tasks: [
-            { id: 'se-3', weekLabel: 'Month 2–3', title: 'Creative Video Ads & First 100 Orders', smartLearningModule: 'Smart Learning Level 2 Â· Lab', deliverable: 'Profitable ROAS product' },
+            { id: 'se-3', weekLabel: 'Month 2–3', title: 'Creative Video Ads & First 100 Orders', smartLearningModule: 'Smart Learning Level 2 · Lab', deliverable: 'Profitable ROAS product' },
             { id: 'se-4', weekLabel: 'Month 4–6', title: 'Private Label Branding & E-Com Service Retainers', smartLearningModule: 'Smart Learning Level 3', deliverable: 'Consistent monthly net profit' },
           ],
         },
@@ -2863,7 +2863,7 @@ function getMarketingTracks(answers: StudentAnswers, lang: Language): CareerTrac
           title: 'B2B Prospecting, Cold Email & Funnel Pages',
           objective: 'Decision-maker emails verify karna aur high-reply outbound sequences likhna seekhein.',
           tasks: [
-            { id: 'b2b-1', weekLabel: 'Month 1', title: 'ICP Research, Data Enrichment & Verification', smartLearningModule: 'Smart Learning Level 2 Â· Mod 01', deliverable: '500 verified B2B leads' },
+            { id: 'b2b-1', weekLabel: 'Month 1', title: 'ICP Research, Data Enrichment & Verification', smartLearningModule: 'Smart Learning Level 2 · Mod 01', deliverable: '500 verified B2B leads' },
             { id: 'b2b-2', weekLabel: 'Month 2–3', title: 'Cold Email Deliverability & LinkedIn Funnels', smartLearningModule: 'Smart Learning Level 3', deliverable: 'First international retainer' },
           ],
         },
@@ -2876,7 +2876,7 @@ function getMarketingTracks(answers: StudentAnswers, lang: Language): CareerTrac
         'US/UK software aur marketing companies ke sath remote SDR ya lead-gen partner ban kar USD kamayein.'
       ),
       hiringTargets: [
-        { name: 'Pakistani Software Export Houses', category: 'Pakistani Company', locationOrScope: 'Lahore Â· Islamabad Â· Karachi', applicationTip: 'Business Development / B2B Lead Gen roles ke liye sample prospect campaign dikhayein.' },
+        { name: 'Pakistani Software Export Houses', category: 'Pakistani Company', locationOrScope: 'Lahore · Islamabad · Karachi', applicationTip: 'Business Development / B2B Lead Gen roles ke liye sample prospect campaign dikhayein.' },
         { name: 'Upwork Lead Generation', category: 'Global Platform', locationOrScope: 'Remote USD', applicationTip: 'Verified niche prospect lists + outreach copywriting packages offer karein.' },
       ],
     },
@@ -2975,19 +2975,19 @@ export function generateDailyTimetable(dailyHours?: string, lang: Language = 'ro
   ) {
     return [
       {
-        slotName: lang === 'roman' ? 'Slot 1 Â· Focused Lesson' : 'Slot 1 Â· Video Lesson',
+        slotName: lang === 'roman' ? 'Slot 1 · Focused Lesson' : 'Slot 1 · Video Lesson',
         duration: '35 Mins',
         activity: 'Smart Learning A-to-Z Class',
         focusNote: lang === 'roman' ? 'Sirf ek concept dekhein aur Roman Urdu notes banayein.' : 'Watch 1 core lesson and take concise action notes.',
       },
       {
-        slotName: lang === 'roman' ? 'Slot 2 Â· Hands-On Lab' : 'Slot 2 Â· Hands-On Practice',
+        slotName: lang === 'roman' ? 'Slot 2 · Hands-On Lab' : 'Slot 2 · Hands-On Practice',
         duration: '40 Mins',
         activity: lang === 'roman' ? 'Practical Tool Execution' : 'Practical Tool Execution',
         focusNote: lang === 'roman' ? 'Jo seekha usay foran real task par apply karein.' : 'Replicate the lesson workflow inside your actual workspace.',
       },
       {
-        slotName: lang === 'roman' ? 'Slot 3 Â· Portfolio / Revision' : 'Slot 3 Â· Portfolio & Outreach',
+        slotName: lang === 'roman' ? 'Slot 3 · Portfolio / Revision' : 'Slot 3 · Portfolio & Outreach',
         duration: '20 Mins',
         activity: lang === 'roman' ? 'Sample Save & Progress Check' : 'Deliverable Polish & Checklist',
         focusNote: lang === 'roman' ? 'Rozana apna ek chota output portfolio folder mein save karein.' : 'Save one tangible artifact daily into your portfolio.',
@@ -2998,19 +2998,19 @@ export function generateDailyTimetable(dailyHours?: string, lang: Language = 'ro
   if (hrs.includes('6+')) {
     return [
       {
-        slotName: lang === 'roman' ? 'Morning Block Â· Deep Learning' : 'Morning Block Â· Video Lessons',
+        slotName: lang === 'roman' ? 'Morning Block · Deep Learning' : 'Morning Block · Video Lessons',
         duration: '2 Hours',
         activity: 'Smart Learning A-to-Z Core Modules',
         focusNote: lang === 'roman' ? '2 se 3 classes complete kar ke core concepts lock karein.' : 'Complete 2–3 structured modules with zero distractions.',
       },
       {
-        slotName: lang === 'roman' ? 'Afternoon Block Â· Live Projects' : 'Afternoon Block Â· Hands-On Practice',
+        slotName: lang === 'roman' ? 'Afternoon Block · Live Projects' : 'Afternoon Block · Hands-On Practice',
         duration: '2.5 Hours',
         activity: lang === 'roman' ? 'Real Portfolio Case Studies' : 'Real Portfolio Case Studies',
         focusNote: lang === 'roman' ? 'Daily client-level projects aur capstone tasks banayein.' : 'Build end-to-end commercial sample projects.',
       },
       {
-        slotName: lang === 'roman' ? 'Evening Block Â· Client Hunting' : 'Evening Block Â· Portfolio & Outreach',
+        slotName: lang === 'roman' ? 'Evening Block · Client Hunting' : 'Evening Block · Portfolio & Outreach',
         duration: '1.5 Hours',
         activity: lang === 'roman' ? 'Outreach, LinkedIn & Market Research' : 'Outreach, Profiles & Applications',
         focusNote: lang === 'roman' ? 'Week 8 ke baad daily 5 tailored client proposals bhejein.' : 'Send 5 tailored proposals or agency applications daily.',
@@ -3021,19 +3021,19 @@ export function generateDailyTimetable(dailyHours?: string, lang: Language = 'ro
   // Default 3-4 Hours Daily
   return [
     {
-      slotName: lang === 'roman' ? 'Block 1 Â· Smart Learning Class' : 'Block 1 Â· Video Lesson',
+      slotName: lang === 'roman' ? 'Block 1 · Smart Learning Class' : 'Block 1 · Video Lesson',
       duration: '1 Hour',
       activity: 'Smart Learning A-to-Z Module',
       focusNote: lang === 'roman' ? 'Aasan Urdu+English lecture dekhein aur workflow samjhein.' : 'Complete 1–2 focused lessons with structured notes.',
     },
     {
-      slotName: lang === 'roman' ? 'Block 2 Â· Hands-On Practice' : 'Block 2 Â· Hands-On Practice',
+      slotName: lang === 'roman' ? 'Block 2 · Hands-On Practice' : 'Block 2 · Hands-On Practice',
       duration: '1.5 Hours',
       activity: lang === 'roman' ? 'Practical Tool & Assignment Build' : 'Practical Assignment Execution',
       focusNote: lang === 'roman' ? 'Bina pause kiye practical assignment mukammal karein.' : 'Execute the module assignment inside real tools.',
     },
     {
-      slotName: lang === 'roman' ? 'Block 3 Â· Portfolio & Outreach' : 'Block 3 Â· Portfolio & Outreach',
+      slotName: lang === 'roman' ? 'Block 3 · Portfolio & Outreach' : 'Block 3 · Portfolio & Outreach',
       duration: '45 Mins',
       activity: lang === 'roman' ? 'Portfolio Polish & Client Prep' : 'Portfolio Documentation & Outreach',
       focusNote: lang === 'roman' ? 'Har hafte ek verified portfolio case study tayar karein.' : 'Package work into clean portfolio proof and outreach.',

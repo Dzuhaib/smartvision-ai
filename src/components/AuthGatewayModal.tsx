@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   AtSign,
@@ -47,7 +47,7 @@ interface AuthGatewayModalProps {
 export const AuthGatewayModal: React.FC<AuthGatewayModalProps> = ({
   isOpen,
   initialTab = 'signup',
-  language: _language,
+  language,
   pendingContextLabel,
   whatsappSupportNumber: _whatsappSupportNumber,
   onClose,
@@ -80,14 +80,73 @@ export const AuthGatewayModal: React.FC<AuthGatewayModalProps> = ({
       setErrorMsg(null);
       setDuplicateHint(false);
       setShowForgotBox(false);
+      setShowPassword(false);
       setPassword('');
     }
   }, [isOpen, initialTab]);
+
+  // Escape to close + lock background scroll while the modal is open.
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onCloseRef.current();
+    };
+    document.addEventListener('keydown', onKeyDown);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [isOpen]);
 
   const usernameCheck = useMemo(
     () => checkUsernameAvailability(username),
     [username]
   );
+
+  const cardRef = useRef<HTMLDivElement | null>(null);
+
+  // Move focus into the dialog, trap Tab, and restore focus on close.
+  useEffect(() => {
+    if (!isOpen) return;
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    const focusTimer = window.setTimeout(() => cardRef.current?.focus(), 0);
+
+    const handleTab = (event: KeyboardEvent) => {
+      if (event.key !== 'Tab') return;
+      const node = cardRef.current;
+      if (!node) return;
+      const focusables = Array.from(
+        node.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      );
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const active = document.activeElement;
+      if (event.shiftKey && (active === first || active === node)) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener('keydown', handleTab);
+    return () => {
+      window.clearTimeout(focusTimer);
+      document.removeEventListener('keydown', handleTab);
+      previouslyFocused?.focus?.();
+    };
+  }, [isOpen]);
 
   const phoneLiveCheck = useMemo(() => {
     if (!phone.trim()) return null;
@@ -100,6 +159,8 @@ export const AuthGatewayModal: React.FC<AuthGatewayModalProps> = ({
   }, [email]);
 
   if (!isOpen) return null;
+
+  const isRoman = language === 'roman';
 
   const handleSwitchTab = (tab: AuthModalTab) => {
     setActiveTab(tab);
@@ -157,43 +218,69 @@ export const AuthGatewayModal: React.FC<AuthGatewayModalProps> = ({
     }
   };
 
+  const labelClass = 'block text-xs font-semibold text-[#CBD5E1]';
+  const inputBase =
+    'min-h-[48px] w-full rounded-xl border border-white/10 bg-[#050508] pl-10 text-base text-white placeholder-slate-500 transition-colors focus:border-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 sm:text-sm';
+  const inputClass = `${inputBase} pr-3`;
+  const inputClassPassword = `${inputBase} pr-11`;
+  const iconClass = 'pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500';
+
   return (
     <div
       role="dialog"
       aria-modal="true"
       aria-labelledby="auth-gateway-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#050508]/85 p-3 sm:p-6 backdrop-blur-md overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#050508]/85 p-3 backdrop-blur-md sm:p-6"
+      onClick={onClose}
     >
-      <div className="sv-surface-elevated beam-violet-gold beam-thick beam-slow relative my-auto w-full max-w-md overflow-hidden rounded-2xl shadow-[0_0_70px_rgba(139,92,246,0.2)]">
-        {/* Top Luminous Bar */}
-        <div className="relative z-10 h-1 w-full bg-gradient-to-r from-[#8B5CF6] via-[#FDE047] to-[#10B981]" />
+      <div
+        ref={cardRef}
+        tabIndex={-1}
+        onClick={(event) => event.stopPropagation()}
+        className="sv-surface-elevated relative my-auto w-full max-w-lg overflow-hidden rounded-2xl border border-white/10 shadow-2xl shadow-black/50 focus:outline-none sm:max-w-xl"
+      >
+        {/* Top brand accent */}
+        <div className="h-1 w-full bg-gradient-to-r from-indigo-500 via-[#6366F1] to-emerald-indigo-400" />
 
-        <div className="relative z-10 max-h-[90vh] overflow-y-auto p-5 sm:p-7">
+        <div className="max-h-[92vh] overflow-y-auto overscroll-contain p-5 sm:p-7">
           {/* Header */}
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-start gap-3">
               <img
                 src="/smart-vision-logo.png"
                 alt="Smart Vision AI"
-                className="mt-0.5 w-10 h-10 shrink-0 rounded-full object-cover border border-amber-400/50 shadow-[0_0_15px_rgba(245,158,11,0.35)]"
+                className="mt-0.5 h-11 w-11 shrink-0 rounded-full border border-amber-indigo-400/40 object-cover"
               />
               <div>
-                <p className="font-mono text-[11px] font-bold text-[#6EE7B7]">
+                <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-emerald-indigo-300">
                   Smart Vision Private Vault
                 </p>
                 <h2
                   id="auth-gateway-title"
-                  className="mt-0.5 font-display text-lg sm:text-xl font-extrabold text-white"
+                  className="mt-1 font-display text-xl font-extrabold text-white sm:text-2xl"
                 >
-                {activeTab === 'signup'
-                  ? 'Create Your Free Account'
-                  : 'Sign In to Your Account'}
-              </h2>
-              {pendingContextLabel && (
-                <p className="mt-1 text-xs font-medium text-[#FEF08A]">
-                  {pendingContextLabel}
+                  {activeTab === 'signup'
+                    ? isRoman
+                      ? 'Apna Muft Account Banayein'
+                      : 'Create Your Free Account'
+                    : isRoman
+                      ? 'Wapas Khush Aamdeed'
+                      : 'Welcome Back'}
+                </h2>
+                <p className="mt-1 text-xs leading-relaxed text-slate-400">
+                  {activeTab === 'signup'
+                    ? isRoman
+                      ? 'Pehle 4 sawal bilkul muft — koi card nahi chahiye.'
+                      : 'Your first 4 questions are free — no card required.'
+                    : isRoman
+                      ? 'Apna career blueprint continue karne ke liye sign in karein.'
+                      : 'Sign in to continue your career blueprint.'}
                 </p>
-              )}
+                {pendingContextLabel && (
+                  <p className="mt-1 text-xs font-medium text-amber-indigo-300">
+                    {pendingContextLabel}
+                  </p>
+                )}
               </div>
             </div>
 
@@ -201,161 +288,197 @@ export const AuthGatewayModal: React.FC<AuthGatewayModalProps> = ({
               type="button"
               onClick={onClose}
               aria-label="Close authentication modal"
-              className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg border border-white/[0.1] p-2 text-[#94A3B8] hover:text-white transition-colors shrink-0"
+              className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-lg border border-white/10 text-slate-400 transition-colors hover:border-white/20 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400/60"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
 
-          {/* 100% Free Account Reassurance Badge */}
-          <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-[#10B981]/35 bg-[#10B981]/10 px-3.5 py-2.5 text-xs text-[#D1FAE5]">
-            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#6EE7B7]" />
+          {/* Free account reassurance */}
+          <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-emerald-indigo-400/25 bg-emerald-indigo-400/10 px-3.5 py-2.5 text-xs text-emerald-indigo-100">
+            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-indigo-300" />
             <p className="leading-relaxed">
-              100% Free Account — Your first 4 questions are completely free, and all your Career &amp; Idea reports stay securely saved in your private Vault.
+              {isRoman
+                ? '100% muft account — pehle 4 sawal free, aur tamam reports aap ke private Vault mein mehfooz.'
+                : '100% free account — your first 4 questions are on us, and every report stays saved in your private Vault.'}
             </p>
           </div>
 
-          {/* Tabs: Login vs Create Free Account */}
-          <div className="mt-5 grid grid-cols-2 gap-1.5 rounded-xl border border-[#F59E0B]/25 bg-[#050508] p-1">
+          {/* Tabs */}
+          <div
+            role="group"
+            aria-label="Authentication mode"
+            className="mt-5 grid grid-cols-2 gap-1 rounded-xl border border-white/10 bg-[#050508] p-1"
+          >
             <button
               type="button"
+              aria-pressed={activeTab === 'login'}
               onClick={() => handleSwitchTab('login')}
-              className={`min-h-[44px] rounded-lg px-3 py-2 text-xs font-extrabold transition-all ${
+              className={`min-h-[44px] rounded-lg px-3 text-xs font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400/60 ${
                 activeTab === 'login'
-                  ? 'bg-gradient-to-r from-[#FEF08A] via-[#F59E0B] to-[#D97706] text-[#050508] shadow-[0_0_20px_rgba(245,158,11,0.28)]'
-                  : 'text-[#94A3B8] hover:text-white'
+                  ? 'bg-indigo-600 text-white shadow-sm'
+                  : 'text-slate-400 hover:text-white'
               }`}
             >
               Login
             </button>
             <button
               type="button"
+              aria-pressed={activeTab === 'signup'}
               onClick={() => handleSwitchTab('signup')}
-              className={`min-h-[44px] rounded-lg px-3 py-2 text-xs font-extrabold transition-all ${
+              className={`min-h-[44px] rounded-lg px-3 text-xs font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400/60 ${
                 activeTab === 'signup'
-                  ? 'bg-gradient-to-r from-[#8B5CF6] to-[#10B981] text-[#050508] shadow-[0_0_20px_rgba(139,92,246,0.28)]'
-                  : 'text-[#94A3B8] hover:text-white'
+                  ? 'bg-indigo-600 text-white shadow-sm'
+                  : 'text-slate-400 hover:text-white'
               }`}
             >
-              Create Free Account
+              {isRoman ? 'Muft Account' : 'Create Free Account'}
             </button>
           </div>
 
           {/* Form */}
-          <form onSubmit={(e) => void handleSubmit(e)} className="mt-4 space-y-3.5">
+          <form onSubmit={(e) => void handleSubmit(e)} className="mt-4 space-y-4">
             {activeTab === 'signup' ? (
-              <>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {/* 1. Full Name */}
                 <div>
-                  <label className="block text-xs font-medium text-[#CBD5E1]">
+                  <label htmlFor="auth-fullname" className={labelClass}>
                     Full Name
                   </label>
                   <div className="relative mt-1.5">
-                    <User className="absolute left-3 top-3 h-4 w-4 text-[#94A3B8]" />
+                    <User className={iconClass} />
                     <input
+                      id="auth-fullname"
                       type="text"
                       required
                       minLength={2}
+                      autoComplete="name"
+                      autoCapitalize="words"
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
-                      placeholder="e.g. Ayesha Khan / Hamza Ali"
-                      className="h-11 w-full rounded-xl border border-white/[0.12] bg-[#050508] pl-9 pr-3 text-xs text-white placeholder-[#94A3B8]/50 focus:border-[#8B5CF6] focus:outline-none"
+                      placeholder="e.g. Ayesha Khan"
+                      className={inputClass}
                     />
                   </div>
                 </div>
 
                 {/* 2. City */}
                 <div>
-                  <label className="block text-xs font-medium text-[#CBD5E1]">
+                  <label htmlFor="auth-city" className={labelClass}>
                     City
                   </label>
                   <div className="relative mt-1.5">
-                    <MapPin className="absolute left-3 top-3 h-4 w-4 text-[#94A3B8]" />
+                    <MapPin className={iconClass} />
                     <input
+                      id="auth-city"
                       type="text"
                       required
                       maxLength={80}
+                      autoComplete="address-level2"
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
                       placeholder="e.g. Wah Cantt"
-                      className="h-11 w-full rounded-xl border border-white/[0.12] bg-[#050508] pl-9 pr-3 text-xs text-white placeholder-[#94A3B8]/50 focus:border-[#8B5CF6] focus:outline-none"
+                      className={inputClass}
                     />
                   </div>
                 </div>
 
-                {/* 3. 11-Digit Mobile Number (Pakistan) */}
+                {/* 3. Mobile Number */}
                 <div>
-                  <label className="block text-xs font-medium text-[#CBD5E1]">
-                    11-Digit Mobile Number (Pakistan)
+                  <label htmlFor="auth-phone" className={labelClass}>
+                    11-Digit Mobile Number
                   </label>
                   <div className="relative mt-1.5">
-                    <Phone className="absolute left-3 top-3 h-4 w-4 text-[#94A3B8]" />
+                    <Phone className={iconClass} />
                     <input
+                      id="auth-phone"
                       type="tel"
+                      inputMode="tel"
                       required
                       maxLength={12}
+                      autoComplete="tel"
+                      aria-invalid={phoneLiveCheck && !phoneLiveCheck.valid ? true : undefined}
+                      aria-describedby={
+                        phoneLiveCheck && !phoneLiveCheck.valid ? 'auth-phone-error' : undefined
+                      }
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="03001234567"
-                      className="h-11 w-full rounded-xl border border-white/[0.12] bg-[#050508] pl-9 pr-3 font-mono text-xs text-white placeholder-[#94A3B8]/50 focus:border-[#8B5CF6] focus:outline-none"
+                      className={`${inputClass} font-mono`}
                     />
                   </div>
                   {phoneLiveCheck && !phoneLiveCheck.valid && (
-                    <p className="mt-1 text-[11px] font-medium text-[#FDA4AF]">
+                    <p id="auth-phone-error" className="mt-1 text-[11px] font-medium text-rose-300">
                       {phoneLiveCheck.error}
                     </p>
                   )}
                 </div>
 
-                {/* 3. Email Address (Optional) */}
+                {/* 4. Email (optional) */}
                 <div>
-                  <label className="block text-xs font-medium text-[#CBD5E1]">
-                    Email Address (Optional)
+                  <label htmlFor="auth-email" className={labelClass}>
+                    Email <span className="font-normal text-slate-500">(optional)</span>
                   </label>
                   <div className="relative mt-1.5">
-                    <Mail className="absolute left-3 top-3 h-4 w-4 text-[#94A3B8]" />
+                    <Mail className={iconClass} />
                     <input
+                      id="auth-email"
                       type="email"
+                      inputMode="email"
+                      autoComplete="email"
+                      aria-invalid={emailLiveCheck && !emailLiveCheck.valid ? true : undefined}
+                      aria-describedby={
+                        emailLiveCheck && !emailLiveCheck.valid ? 'auth-email-error' : undefined
+                      }
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="name@gmail.com (optional)"
-                      className="h-11 w-full rounded-xl border border-white/[0.12] bg-[#050508] pl-9 pr-3 font-mono text-xs text-white placeholder-[#94A3B8]/50 focus:border-[#8B5CF6] focus:outline-none"
+                      placeholder="name@gmail.com"
+                      className={`${inputClass} font-mono`}
                     />
                   </div>
                   {emailLiveCheck && !emailLiveCheck.valid && (
-                    <p className="mt-1 text-[11px] font-medium text-[#FDA4AF]">
+                    <p id="auth-email-error" className="mt-1 text-[11px] font-medium text-rose-300">
                       {emailLiveCheck.error}
                     </p>
                   )}
                 </div>
 
-                {/* 4. Unique Username (Letters + Numbers) */}
+                {/* 5. Username */}
                 <div>
-                  <label className="block text-xs font-medium text-[#CBD5E1]">
-                    Unique Username (Letters + Numbers)
+                  <label htmlFor="auth-username" className={labelClass}>
+                    Unique Username
                   </label>
                   <div className="relative mt-1.5">
-                    <AtSign className="absolute left-3 top-3 h-4 w-4 text-[#94A3B8]" />
+                    <AtSign className={iconClass} />
                     <input
+                      id="auth-username"
                       type="text"
                       required
                       maxLength={20}
+                      autoComplete="username"
+                      autoCapitalize="none"
+                      spellCheck={false}
+                      aria-describedby={
+                        usernameCheck.status !== 'empty' ? 'auth-username-status' : undefined
+                      }
                       value={username}
                       onChange={(e) =>
                         setUsername(e.target.value.toLowerCase().replace(/\s+/g, ''))
                       }
-                      placeholder="e.g. hamza99 or ayesha_01"
-                      className="h-11 w-full rounded-xl border border-white/[0.12] bg-[#050508] pl-9 pr-3 font-mono text-xs text-white placeholder-[#94A3B8]/50 focus:border-[#8B5CF6] focus:outline-none"
+                      placeholder="e.g. hamza99"
+                      className={`${inputClass} font-mono`}
                     />
                   </div>
                   {usernameCheck.status !== 'empty' && (
                     <p
+                      id="auth-username-status"
+                      aria-live="polite"
                       className={`mt-1 text-[11px] font-medium ${
                         usernameCheck.status === 'available'
-                          ? 'text-[#6EE7B7]'
+                          ? 'text-emerald-indigo-300'
                           : usernameCheck.status === 'taken'
-                          ? 'text-[#FDA4AF]'
-                          : 'text-[#FEF08A]'
+                            ? 'text-rose-300'
+                            : 'text-amber-indigo-300'
                       }`}
                     >
                       {usernameCheck.message}
@@ -363,27 +486,30 @@ export const AuthGatewayModal: React.FC<AuthGatewayModalProps> = ({
                   )}
                 </div>
 
-                {/* 5. Password */}
+                {/* 6. Password */}
                 <div>
-                  <label className="block text-xs font-medium text-[#CBD5E1]">
-                    Password (minimum 6 characters)
+                  <label htmlFor="auth-password" className={labelClass}>
+                    Password
                   </label>
                   <div className="relative mt-1.5">
-                    <Lock className="absolute left-3 top-3 h-4 w-4 text-[#94A3B8]" />
+                    <Lock className={iconClass} />
                     <input
+                      id="auth-password"
                       type={showPassword ? 'text' : 'password'}
                       required
                       minLength={6}
+                      autoComplete="new-password"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      placeholder="••••••••"
-                      className="h-11 w-full rounded-xl border border-white/[0.12] bg-[#050508] pl-9 pr-10 text-xs text-white placeholder-[#94A3B8]/50 focus:border-[#8B5CF6] focus:outline-none"
+                      placeholder="Minimum 6 characters"
+                      className={inputClassPassword}
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword((prev) => !prev)}
                       aria-label={showPassword ? 'Hide password' : 'Show password'}
-                      className="absolute right-3 top-3 text-[#94A3B8] hover:text-white"
+                      aria-pressed={showPassword}
+                      className="absolute right-2 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-lg text-slate-500 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400/60"
                     >
                       {showPassword ? (
                         <EyeOff className="h-4 w-4" />
@@ -392,58 +518,66 @@ export const AuthGatewayModal: React.FC<AuthGatewayModalProps> = ({
                       )}
                     </button>
                   </div>
+                  <p className="mt-1 text-[11px] text-slate-500">Use at least 6 characters.</p>
                 </div>
-              </>
+              </div>
             ) : (
-              <>
-                {/* Login: 3-Way Identifier */}
+              <div className="space-y-4">
+                {/* Login: 3-way identifier */}
                 <div>
-                  <label className="block text-xs font-medium text-[#CBD5E1]">
-                    Username, 11-Digit Mobile Number, or Email
+                  <label htmlFor="auth-login-id" className={labelClass}>
+                    Username, Mobile Number, or Email
                   </label>
                   <div className="relative mt-1.5">
-                    <User className="absolute left-3 top-3 h-4 w-4 text-[#94A3B8]" />
+                    <User className={iconClass} />
                     <input
+                      id="auth-login-id"
                       type="text"
                       required
+                      autoComplete="username"
+                      autoCapitalize="none"
+                      spellCheck={false}
                       value={loginIdentifier}
                       onChange={(e) => setLoginIdentifier(e.target.value)}
                       placeholder="e.g. hamza99, 03001234567, or name@email.com"
-                      className="h-11 w-full rounded-xl border border-white/[0.12] bg-[#050508] pl-9 pr-3 font-mono text-xs text-white placeholder-[#94A3B8]/50 focus:border-[#F59E0B] focus:outline-none"
+                      className={`${inputClass} font-mono`}
                     />
                   </div>
                 </div>
 
-                {/* Login: Password + Forgot Password? */}
+                {/* Login: password + forgot */}
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <label className="block text-xs font-medium text-[#CBD5E1]">
+                    <label htmlFor="auth-login-password" className={labelClass}>
                       Password
                     </label>
                     <button
                       type="button"
                       onClick={() => setShowForgotBox((prev) => !prev)}
-                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#FEF08A] hover:underline"
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-300 transition-colors hover:text-indigo-200"
                     >
                       <HelpCircle className="h-3 w-3" />
-                      <span>Forgot Password?</span>
+                      <span>Forgot password?</span>
                     </button>
                   </div>
                   <div className="relative mt-1.5">
-                    <Lock className="absolute left-3 top-3 h-4 w-4 text-[#94A3B8]" />
+                    <Lock className={iconClass} />
                     <input
+                      id="auth-login-password"
                       type={showPassword ? 'text' : 'password'}
                       required
+                      autoComplete="current-password"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      placeholder="••••••••"
-                      className="h-11 w-full rounded-xl border border-white/[0.12] bg-[#050508] pl-9 pr-10 text-xs text-white placeholder-[#94A3B8]/50 focus:border-[#F59E0B] focus:outline-none"
+                      placeholder="Your password"
+                      className={inputClassPassword}
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword((prev) => !prev)}
                       aria-label={showPassword ? 'Hide password' : 'Show password'}
-                      className="absolute right-3 top-3 text-[#94A3B8] hover:text-white"
+                      aria-pressed={showPassword}
+                      className="absolute right-2 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-lg text-slate-500 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400/60"
                     >
                       {showPassword ? (
                         <EyeOff className="h-4 w-4" />
@@ -454,38 +588,44 @@ export const AuthGatewayModal: React.FC<AuthGatewayModalProps> = ({
                   </div>
                 </div>
 
-                {/* Inline Help & Support Password Recovery Box */}
                 {showForgotBox && (
-                  <div className="rounded-xl border border-[#2563EB]/40 bg-[#2563EB]/10 p-3.5 text-xs text-[#E2E8F0]">
+                  <div className="rounded-xl border border-indigo-400/25 bg-indigo-500/10 p-3.5 text-xs text-slate-200">
                     <p className="font-semibold text-white">
                       Need help recovering your password?
                     </p>
                     <p className="mt-1 text-[11px] leading-relaxed text-[#CBD5E1]">
-                      Send your Username or 11-digit Mobile Number via our Help &amp; Support Center and our team will help restore your account access.
+                      Send your username or 11-digit mobile number via our Help &amp;
+                      Support Center and our team will help restore access.
                     </p>
                     <button
                       type="button"
-                      onClick={() => onOpenSupport?.()}
-                      className="mt-2.5 min-h-[40px] inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-[#2563EB] to-[#F59E0B] px-3 py-2 text-[11px] font-bold text-white hover:opacity-95 transition-opacity"
+                      onClick={() => {
+                        onClose();
+                        onOpenSupport?.();
+                      }}
+                      className="mt-2.5 inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-2 text-[11px] font-bold text-white transition-colors hover:bg-indigo-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400/60"
                     >
                       <LifeBuoy className="h-3.5 w-3.5" />
                       <span>Open Help &amp; Support Center →</span>
                     </button>
                   </div>
                 )}
-              </>
+              </div>
             )}
 
             {errorMsg && (
-              <div className="rounded-xl border border-[#F43F5E]/45 bg-[#F43F5E]/12 px-3.5 py-2.5 text-xs text-[#FECDD3]">
+              <div
+                role="alert"
+                className="rounded-xl border border-rose-400/30 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-100"
+              >
                 <p>{errorMsg}</p>
                 {duplicateHint && (
                   <button
                     type="button"
                     onClick={() => handleSwitchTab('login')}
-                    className="mt-1.5 font-bold text-[#FEF08A] underline hover:text-white"
+                    className="mt-1.5 font-bold text-amber-indigo-300 underline underline-offset-2 hover:text-white"
                   >
-                    Switch to Login Tab →
+                    Switch to Login →
                   </button>
                 )}
               </div>
@@ -494,7 +634,7 @@ export const AuthGatewayModal: React.FC<AuthGatewayModalProps> = ({
             <button
               type="submit"
               disabled={isSubmitting}
-              className="amber-cta flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl py-3 text-xs sm:text-sm font-extrabold disabled:opacity-60"
+              className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 text-sm font-extrabold text-white transition-colors hover:bg-indigo-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0C0B14] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isSubmitting ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -502,13 +642,24 @@ export const AuthGatewayModal: React.FC<AuthGatewayModalProps> = ({
                 <>
                   <span>
                     {activeTab === 'signup'
-                      ? 'Create Free Account & Continue'
-                      : 'Sign In & Open Vault'}
+                      ? isRoman
+                        ? 'Muft Account Banayein aur Continue Karein'
+                        : 'Create Free Account & Continue'
+                      : isRoman
+                        ? 'Sign In Karein aur Vault Kholein'
+                        : 'Sign In & Open Vault'}
                   </span>
                   <ArrowRight className="h-4 w-4" />
                 </>
               )}
             </button>
+
+            <p className="flex items-center justify-center gap-1.5 text-[11px] text-slate-500">
+              <Lock className="h-3 w-3 text-emerald-indigo-300" />
+              {isRoman
+                ? 'Secure login · Aap ka data private rehta hai'
+                : 'Secure sign-in · Your data stays private'}
+            </p>
           </form>
         </div>
       </div>

@@ -2575,7 +2575,7 @@ export default function App() {
   }
 
   return (
-    <div className="bg-obsidian-grid min-h-screen flex flex-col text-[#E2E8F0] overflow-x-hidden">
+    <div className="theme-dark bg-obsidian-grid min-h-screen flex flex-col text-[#E2E8F0]">
       <Navbar
         language={language}
         onToggleLanguage={handleToggleLanguage}
@@ -2595,7 +2595,7 @@ export default function App() {
         onLogout={handleLogout}
       />
 
-      <main className="flex-1">
+      <main className="flex-1 overflow-x-hidden">
         {stage === 'landing' && (
           <HeroLanding
             language={language}
@@ -2660,8 +2660,8 @@ export default function App() {
           currentUser &&
           activeSession &&
           isPaymentPending(activeSession) && (
-            <section className="mx-auto my-12 max-w-3xl rounded-3xl border border-amber-400/30 bg-[#0A0A0F] p-8 text-center shadow-[0_0_40px_rgba(245,158,11,0.12)]">
-              <h1 className="font-display text-2xl font-extrabold text-amber-300">
+            <section className="mx-auto my-12 max-w-3xl rounded-3xl border border-amber-indigo-400/30 bg-[#0A0A0F] p-8 text-center shadow-[0_0_40px_rgba(129,140,248,0.12)]">
+              <h1 className="font-display text-2xl font-extrabold text-amber-indigo-300">
                 {language === 'roman'
                   ? 'Payment Verification Pending'
                   : 'Payment Verification Pending'}
@@ -2675,7 +2675,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => window.dispatchEvent(new Event('sv_vault_refresh'))}
-                  className="rounded-xl border border-amber-400/40 px-5 py-3 text-sm font-bold text-amber-200 hover:bg-amber-400/10"
+                  className="rounded-xl border border-amber-indigo-400/40 px-5 py-3 text-sm font-bold text-amber-indigo-200 hover:bg-amber-indigo-400/10"
                 >
                   {language === 'roman'
                     ? 'Verification Status Check Karein'
@@ -2684,7 +2684,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setIsHelpSupportOpen(true)}
-                  className="rounded-xl border border-sky-400/40 px-5 py-3 text-sm font-bold text-sky-200 hover:bg-sky-400/10"
+                  className="rounded-xl border border-sky-indigo-400/40 px-5 py-3 text-sm font-bold text-sky-indigo-200 hover:bg-sky-indigo-400/10"
                 >
                   {language === 'roman' ? 'Help & Support' : 'Help & Support'}
                 </button>
@@ -2768,20 +2768,20 @@ export default function App() {
           )}
       </main>
 
-      {/* Quiet Luxury Public Footer */}
-      <footer className="no-print border-t border-[#F59E0B]/20 bg-[#050508]/95">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-6 text-xs text-[#CBD5E1] sm:flex-row sm:px-6">
-          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 sm:gap-3 text-center sm:text-left">
+      {/* Public Footer */}
+      <footer className="no-print border-t border-slate-200 bg-white">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-6 text-xs text-slate-500 sm:flex-row sm:px-6">
+          <div className="flex flex-wrap items-center justify-center gap-2 text-center sm:justify-start sm:gap-3 sm:text-left">
             <img
               src="/smart-vision-logo.png"
               alt="Smart Vision AI"
-              className="w-7 h-7 shrink-0 rounded-full object-cover border border-amber-400/50 shadow-[0_0_12px_rgba(245,158,11,0.35)]"
+              className="h-7 w-7 shrink-0 rounded-lg border border-slate-200 object-cover"
             />
-            <span className="font-display font-extrabold text-grad-gold">
-              Smart Vision AI Counselor
+            <span className="font-display font-bold text-slate-900">
+              Smart Vision <span className="text-indigo-600">AI</span> Counselor
             </span>
-            <span aria-hidden="true" className="text-[#8B5CF6]">Â·</span>
-            <span>Powered by Fatima Zara Â· Neutral AI Career &amp; Idea Diagnostic Lab</span>
+            <span aria-hidden="true" className="text-slate-300">·</span>
+            <span>Powered by Fatima Zara · Neutral AI Career &amp; Idea Diagnostic Lab</span>
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
@@ -2789,24 +2789,24 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => void triggerPwaInstall()}
-                className="btn-prestige no-border-anim min-h-[40px] inline-flex items-center gap-2 rounded-lg border border-[#8B5CF6]/45 px-3.5 py-1.5 text-xs font-bold text-[#C4B5FD] hover:text-white transition-colors"
+                className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50"
               >
-                <Download className="h-3.5 w-3.5 text-[#8B5CF6]" />
+                <Download className="h-3.5 w-3.5 text-indigo-600" />
                 <span>Install App</span>
               </button>
             )}
             <button
               type="button"
               onClick={() => setIsHelpSupportOpen(true)}
-              className="btn-prestige no-border-anim min-h-[40px] inline-flex items-center gap-2 rounded-lg border border-[#2563EB]/45 px-3.5 py-1.5 text-xs font-bold text-[#93C5FD] hover:text-white transition-colors"
+              className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50"
             >
-              <LifeBuoy className="h-3.5 w-3.5 text-[#38BDF8]" />
+              <LifeBuoy className="h-3.5 w-3.5 text-indigo-600" />
               <span>Help &amp; Support</span>
             </button>
             <button
               type="button"
               onClick={handleResetSession}
-              className="btn-prestige no-border-anim min-h-[40px] inline-flex items-center rounded-lg px-3.5 py-1.5 text-xs font-bold transition-colors"
+              className="inline-flex min-h-[40px] items-center rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-indigo-700"
             >
               <span>{language === 'roman' ? 'Home Par Wapas Jayein' : 'Back to Home'}</span>
             </button>

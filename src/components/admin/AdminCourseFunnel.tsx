@@ -37,7 +37,7 @@ export const AdminCourseFunnel: React.FC<AdminCourseFunnelProps> = ({
               <span className="text-xs font-medium text-[#94A3B8]">
                 Course Syllabus Views
               </span>
-              <BookOpen className="h-4.5 w-4.5 text-[#C4B5FD]" />
+              <BookOpen className="h-4.5 w-4.5 text-[#A5B4FC]" />
             </div>
             <p className="mt-2 font-mono text-2xl font-extrabold text-white">
               {syllabusViews}
@@ -51,9 +51,9 @@ export const AdminCourseFunnel: React.FC<AdminCourseFunnelProps> = ({
               <span className="text-xs font-medium text-[#94A3B8]">
                 Enroll on Smart Learning Clicks
               </span>
-              <GraduationCap className="h-4.5 w-4.5 text-[#F59E0B]" />
+              <GraduationCap className="h-4.5 w-4.5 text-[#818CF8]" />
             </div>
-            <p className="mt-2 font-mono text-2xl font-extrabold text-[#FEF08A]">
+            <p className="mt-2 font-mono text-2xl font-extrabold text-[#C7D2FE]">
               {enrollClicks}
             </p>
           </div>
@@ -65,9 +65,9 @@ export const AdminCourseFunnel: React.FC<AdminCourseFunnelProps> = ({
               <span className="text-xs font-medium text-[#94A3B8]">
                 Ask Advisor WhatsApp Clicks
               </span>
-              <MessageCircle className="h-4.5 w-4.5 text-[#10B981]" />
+              <MessageCircle className="h-4.5 w-4.5 text-[#818CF8]" />
             </div>
-            <p className="mt-2 font-mono text-2xl font-extrabold text-[#6EE7B7]">
+            <p className="mt-2 font-mono text-2xl font-extrabold text-[#A5B4FC]">
               {whatsappClicks}
             </p>
           </div>
@@ -79,7 +79,7 @@ export const AdminCourseFunnel: React.FC<AdminCourseFunnelProps> = ({
               <span className="text-xs font-medium text-[#94A3B8]">
                 Est. Course Pipeline Value
               </span>
-              <Ticket className="h-4.5 w-4.5 text-[#C4B5FD]" />
+              <Ticket className="h-4.5 w-4.5 text-[#A5B4FC]" />
             </div>
             <p className="mt-2 font-mono text-2xl font-extrabold text-white">
               PKR {estimatedPipelinePkr.toLocaleString()}
@@ -99,7 +99,7 @@ export const AdminCourseFunnel: React.FC<AdminCourseFunnelProps> = ({
               Every unique randomized SV-VIP code granting PKR {config.vipDiscountPkr.toLocaleString()} off Smart Learning A-to-Z courses
             </p>
           </div>
-          <span className="font-mono text-xs text-[#6EE7B7]">
+          <span className="font-mono text-xs text-[#A5B4FC]">
             {voucherStudents.filter((s) => s.voucherRedeemed).length} redeemed
           </span>
         </div>
@@ -119,14 +119,14 @@ export const AdminCourseFunnel: React.FC<AdminCourseFunnelProps> = ({
             <tbody className="divide-y divide-white/[0.06]">
               {voucherStudents.map((s) => (
                 <tr key={s.sessionId} className="hover:bg-white/[0.02]">
-                  <td className="px-4 py-3.5 font-mono font-bold text-[#FEF08A]">
+                  <td className="px-4 py-3.5 font-mono font-bold text-[#C7D2FE]">
                     {s.voucherCode}
                   </td>
                   <td className="px-4 py-3.5">
                     <button
                       type="button"
                       onClick={() => onInspectStudent(s)}
-                      className="font-semibold text-white hover:text-[#FEF08A]"
+                      className="font-semibold text-white hover:text-[#C7D2FE]"
                     >
                       {s.name}
                     </button>
@@ -135,13 +135,13 @@ export const AdminCourseFunnel: React.FC<AdminCourseFunnelProps> = ({
                   <td className="px-4 py-3.5 text-[#E2E8F0] max-w-[230px] truncate">
                     {s.recommendedSkill}
                   </td>
-                  <td className="px-4 py-3.5 text-right font-mono font-bold text-[#10B981]">
+                  <td className="px-4 py-3.5 text-right font-mono font-bold text-[#818CF8]">
                     PKR {config.vipDiscountPkr.toLocaleString()}
                   </td>
                   <td className="px-4 py-3.5">
                     <span
                       className={
-                        s.voucherCopied ? 'font-semibold text-[#6EE7B7]' : 'text-[#94A3B8]'
+                        s.voucherCopied ? 'font-semibold text-[#A5B4FC]' : 'text-[#94A3B8]'
                       }
                     >
                       {s.voucherCopied ? 'Copied by Student' : 'Issued'}
@@ -154,7 +154,7 @@ export const AdminCourseFunnel: React.FC<AdminCourseFunnelProps> = ({
                       className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-bold transition-colors ${
                         s.voucherRedeemed
                           ? 'btn-jade-dark no-border-anim'
-                          : 'border border-white/[0.12] bg-[#050508] text-[#94A3B8] hover:border-[#F59E0B]/60 hover:text-white'
+                          : 'border border-white/[0.12] bg-[#050508] text-[#94A3B8] hover:border-[#818CF8]/60 hover:text-white'
                       }`}
                     >
                       <CheckCircle2 className="h-3.5 w-3.5" />

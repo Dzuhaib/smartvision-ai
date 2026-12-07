@@ -675,12 +675,12 @@ ${tracks
       aria-modal="true"
       className="fixed inset-0 z-50 flex justify-end bg-black/85 backdrop-blur-md"
     >
-      <div className="flex h-full w-full max-w-3xl flex-col border-l border-[#F59E0B]/30 bg-[#0C0B14] shadow-2xl">
+      <div className="flex h-full w-full max-w-3xl flex-col border-l border-[#818CF8]/30 bg-[#0C0B14] shadow-2xl">
         <div
           className={`h-1 w-full bg-gradient-to-r ${
             isIdea
-              ? 'from-[#10B981] via-[#FDE047] to-[#8B5CF6]'
-              : 'from-[#F59E0B] via-[#FEF08A] to-[#8B5CF6]'
+              ? 'from-[#818CF8] via-[#C7D2FE] to-[#6366F1]'
+              : 'from-[#818CF8] via-[#C7D2FE] to-[#6366F1]'
           }`}
         />
 
@@ -688,11 +688,11 @@ ${tracks
         <div className="flex items-start justify-between gap-4 border-b border-white/[0.08] px-6 py-5">
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="font-mono font-bold text-[#FEF08A]">
+              <span className="font-mono font-bold text-[#C7D2FE]">
                 {student.sessionId}
               </span>
               {student.isRealUser && (
-                <span className="rounded bg-[#10B981]/20 px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#6EE7B7]">
+                <span className="rounded bg-[#818CF8]/20 px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#A5B4FC]">
                   LIVE USER
                 </span>
               )}
@@ -702,14 +702,14 @@ ${tracks
               <span
                 className={`font-semibold ${
                   student.status === 'Paid (PKR 99)'
-                    ? 'text-[#6EE7B7]'
-                    : 'text-[#FEF08A]'
+                    ? 'text-[#A5B4FC]'
+                    : 'text-[#C7D2FE]'
                 }`}
               >
                 {student.status}
               </span>
               {student.reportStatus === 'Published to Vault' && (
-                <span className="inline-flex items-center gap-1 rounded border border-[#10B981]/45 bg-[#10B981]/15 px-2 py-0.5 text-[11px] font-bold text-[#6EE7B7]">
+                <span className="inline-flex items-center gap-1 rounded border border-[#818CF8]/45 bg-[#818CF8]/15 px-2 py-0.5 text-[11px] font-bold text-[#A5B4FC]">
                   <CheckCircle2 className="h-3 w-3" />
                   Published to Vault ✓
                 </span>
@@ -809,16 +809,16 @@ ${tracks
                 <button
                   type="button"
                   onClick={() => void handleCopyAllQaData()}
-                  className="btn-prestige no-border-anim inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-semibold text-[#FEF08A]"
+                  className="btn-prestige no-border-anim inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-semibold text-[#C7D2FE]"
                 >
                   {copiedQa ? (
                     <>
-                      <Check className="h-3.5 w-3.5 text-[#10B981]" />
+                      <Check className="h-3.5 w-3.5 text-[#818CF8]" />
                       <span>Copied All Q&amp;A</span>
                     </>
                   ) : (
                     <>
-                      <Copy className="h-3.5 w-3.5 text-[#F59E0B]" />
+                      <Copy className="h-3.5 w-3.5 text-[#818CF8]" />
                       <span>Copy All Q&amp;A Data</span>
                     </>
                   )}
@@ -851,7 +851,7 @@ ${tracks
                         >
                           <div className="flex items-center gap-2">
                             {isOpen ? (
-                              <ChevronDown className="h-4 w-4 text-[#6EE7B7]" />
+                              <ChevronDown className="h-4 w-4 text-[#A5B4FC]" />
                             ) : (
                               <ChevronRight className="h-4 w-4 text-[#94A3B8]" />
                             )}
@@ -859,7 +859,7 @@ ${tracks
                               {IDEA_SUBMIT_TITLES[submitNum]}
                             </span>
                           </div>
-                          <span className="font-mono text-xs font-bold text-[#6EE7B7]">
+                          <span className="font-mono text-xs font-bold text-[#A5B4FC]">
                             {answered}/{rows.length} answered
                           </span>
                         </button>
@@ -880,17 +880,17 @@ ${tracks
                                   key={row.questionCode}
                                   className={`p-4 space-y-2 ${
                                     row.isStopLoss || row.isFailureShield
-                                      ? 'bg-[#F59E0B]/[0.06]'
+                                      ? 'bg-[#818CF8]/[0.06]'
                                       : ''
                                   }`}
                                 >
                                   <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
                                     <div className="flex items-center gap-2">
-                                      <span className="font-mono font-bold text-[#6EE7B7]">
+                                      <span className="font-mono font-bold text-[#A5B4FC]">
                                         {row.questionCode}
                                       </span>
                                       {row.isStopLoss && (
-                                        <span className="rounded bg-[#F59E0B]/20 px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#FEF08A]">
+                                        <span className="rounded bg-[#818CF8]/20 px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#C7D2FE]">
                                           STOP-LOSS LIMIT
                                         </span>
                                       )}
@@ -903,12 +903,12 @@ ${tracks
                                     <div className="flex items-center gap-2 text-[#94A3B8]">
                                       <span className="inline-flex items-center gap-1 rounded border border-white/[0.08] bg-[#0C0B14] px-2 py-0.5">
                                         {row.inputMethod === 'Voice Mic' && (
-                                          <Mic className="h-3 w-3 text-[#6EE7B7]" />
+                                          <Mic className="h-3 w-3 text-[#A5B4FC]" />
                                         )}
                                         {row.inputMethod}
                                       </span>
                                       {row.responseTimeSeconds !== undefined && (
-                                        <span className="inline-flex items-center gap-1 font-mono text-[#FEF08A]">
+                                        <span className="inline-flex items-center gap-1 font-mono text-[#C7D2FE]">
                                           <Clock className="h-3 w-3" />
                                           {row.responseTimeSeconds}s
                                         </span>
@@ -925,7 +925,7 @@ ${tracks
                                       {assetsPills.map((asset) => (
                                         <span
                                           key={asset}
-                                          className="rounded-lg border border-[#10B981]/35 bg-[#10B981]/12 px-2.5 py-1 text-xs font-semibold text-[#6EE7B7]"
+                                          className="rounded-lg border border-[#818CF8]/35 bg-[#818CF8]/12 px-2.5 py-1 text-xs font-semibold text-[#A5B4FC]"
                                         >
                                           {asset}
                                         </span>
@@ -973,7 +973,7 @@ ${tracks
                         >
                           <div className="flex items-center gap-2">
                             {isOpen ? (
-                              <ChevronDown className="h-4 w-4 text-[#F59E0B]" />
+                              <ChevronDown className="h-4 w-4 text-[#818CF8]" />
                             ) : (
                               <ChevronRight className="h-4 w-4 text-[#94A3B8]" />
                             )}
@@ -981,12 +981,12 @@ ${tracks
                               {group.title}
                             </span>
                             {(group.num === 3 || group.num === 5) && (
-                              <span className="rounded bg-[#8B5CF6]/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#C4B5FD]">
+                              <span className="rounded bg-[#6366F1]/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#A5B4FC]">
                                 VISUAL ARCHETYPE + VOICE
                               </span>
                             )}
                           </div>
-                          <span className="font-mono text-xs font-bold text-[#FEF08A]">
+                          <span className="font-mono text-xs font-bold text-[#C7D2FE]">
                             {group.answeredCount}/{group.items.length} answered
                           </span>
                         </button>
@@ -998,13 +998,13 @@ ${tracks
                                 key={item.id}
                                 className={`p-4 space-y-2 ${
                                   item.kind === 'voice_text'
-                                    ? 'bg-[#F59E0B]/[0.04]'
+                                    ? 'bg-[#818CF8]/[0.04]'
                                     : ''
                                 }`}
                               >
                                 <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
                                   <div className="flex items-center gap-2">
-                                    <span className="font-mono font-bold text-[#FEF08A]">
+                                    <span className="font-mono font-bold text-[#C7D2FE]">
                                       {item.code}
                                     </span>
                                     <span className="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-[10px] text-[#94A3B8]">
@@ -1023,12 +1023,12 @@ ${tracks
                                     )}
                                     <span className="inline-flex items-center gap-1 rounded border border-white/[0.08] bg-[#0C0B14] px-2 py-0.5">
                                       {item.inputMethod === 'Voice Mic' && (
-                                        <Mic className="h-3 w-3 text-[#6EE7B7]" />
+                                        <Mic className="h-3 w-3 text-[#A5B4FC]" />
                                       )}
                                       {item.inputMethod}
                                     </span>
                                     {item.responseTimeSeconds !== undefined && (
-                                      <span className="inline-flex items-center gap-1 font-mono text-[#C4B5FD]">
+                                      <span className="inline-flex items-center gap-1 font-mono text-[#A5B4FC]">
                                         <Clock className="h-3 w-3" />
                                         {item.responseTimeSeconds}s
                                       </span>
@@ -1043,7 +1043,7 @@ ${tracks
                                     <img
                                       src={item.imageSrc}
                                       alt={item.code}
-                                      className="h-12 w-12 shrink-0 rounded-lg border border-[#F59E0B]/40 object-cover"
+                                      className="h-12 w-12 shrink-0 rounded-lg border border-[#818CF8]/40 object-cover"
                                     />
                                   )}
                                   <p
@@ -1088,7 +1088,7 @@ ${tracks
                         >
                           <div className="flex items-center gap-2">
                             {isOpen ? (
-                              <ChevronDown className="h-4 w-4 text-[#F59E0B]" />
+                              <ChevronDown className="h-4 w-4 text-[#818CF8]" />
                             ) : (
                               <ChevronRight className="h-4 w-4 text-[#94A3B8]" />
                             )}
@@ -1096,12 +1096,12 @@ ${tracks
                               {group.title}
                             </span>
                             {isPsychSubmit && (
-                              <span className="rounded bg-[#8B5CF6]/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#C4B5FD]">
+                              <span className="rounded bg-[#6366F1]/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#A5B4FC]">
                                 PSYCH &amp; VISUAL TRAITS
                               </span>
                             )}
                           </div>
-                          <span className="font-mono text-xs font-bold text-[#FEF08A]">
+                          <span className="font-mono text-xs font-bold text-[#C7D2FE]">
                             {group.answeredCount}/{group.items.length}
                           </span>
                         </button>
@@ -1111,7 +1111,7 @@ ${tracks
                             {group.items.map((item) => (
                               <div key={item.id} className="p-4 space-y-2">
                                 <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                                  <span className="font-mono font-bold text-[#FEF08A]">
+                                  <span className="font-mono font-bold text-[#C7D2FE]">
                                     {item.code}
                                   </span>
                                   <div className="flex items-center gap-2 text-[#94A3B8]">
@@ -1124,7 +1124,7 @@ ${tracks
                                       {item.inputMethod}
                                     </span>
                                     {item.responseTimeSeconds !== undefined && (
-                                      <span className="inline-flex items-center gap-1 font-mono text-[#C4B5FD]">
+                                      <span className="inline-flex items-center gap-1 font-mono text-[#A5B4FC]">
                                         <Clock className="h-3 w-3" />
                                         {item.responseTimeSeconds}s
                                       </span>
@@ -1146,8 +1146,8 @@ ${tracks
                                 {isPsychSubmit &&
                                   item.hiddenBackendValue &&
                                   item.hiddenBackendValue !== item.answerText && (
-                                    <div className="rounded-lg border border-[#8B5CF6]/30 bg-[#8B5CF6]/10 px-3 py-2 text-xs">
-                                      <span className="font-mono font-bold text-[#C4B5FD]">
+                                    <div className="rounded-lg border border-[#6366F1]/30 bg-[#6366F1]/10 px-3 py-2 text-xs">
+                                      <span className="font-mono font-bold text-[#A5B4FC]">
                                         Decoded Psychological Trait:{' '}
                                       </span>
                                       <span className="text-white">
@@ -1157,7 +1157,7 @@ ${tracks
                                   )}
 
                                 {item.isLogicCorrect !== undefined && (
-                                  <p className="font-mono text-[11px] font-bold text-[#6EE7B7]">
+                                  <p className="font-mono text-[11px] font-bold text-[#A5B4FC]">
                                     Logic Accuracy:{' '}
                                     {item.isLogicCorrect
                                       ? 'CORRECT (C = 32)'
@@ -1165,7 +1165,7 @@ ${tracks
                                   </p>
                                 )}
                                 {item.isPuzzleCorrect !== undefined && (
-                                  <p className="font-mono text-[11px] font-bold text-[#6EE7B7]">
+                                  <p className="font-mono text-[11px] font-bold text-[#A5B4FC]">
                                     Puzzle Accuracy:{' '}
                                     {item.isPuzzleCorrect
                                       ? 'CORRECT (C = 4)'
@@ -1211,17 +1211,17 @@ ${tracks
                       <div
                         className={`max-w-[88%] rounded-2xl border px-4 py-3 text-xs leading-relaxed whitespace-pre-wrap ${
                           isUser
-                            ? 'border-[#F59E0B]/40 bg-[#F59E0B]/12 text-white'
+                            ? 'border-[#818CF8]/40 bg-[#818CF8]/12 text-white'
                             : 'border-white/[0.1] bg-[#050508] text-[#E2E8F0]'
                         }`}
                       >
                         <div className="mb-1 flex items-center justify-between gap-3 text-[10px] font-mono text-[#94A3B8]">
-                          <span className={isUser ? 'text-[#FEF08A]' : 'text-[#6EE7B7]'}>
+                          <span className={isUser ? 'text-[#C7D2FE]' : 'text-[#A5B4FC]'}>
                             {isUser ? student.name : 'Fatima Zara (AI)'}
                           </span>
                           <span className="inline-flex items-center gap-1.5">
                             {msg.voiceAudioUrl && (
-                              <span className="text-[#C4B5FD]">Voice Played</span>
+                              <span className="text-[#A5B4FC]">Voice Played</span>
                             )}
                             <span>{msg.timestamp}</span>
                           </span>
@@ -1238,7 +1238,7 @@ ${tracks
                     className="rounded-xl border border-white/[0.08] bg-[#050508] p-3.5 text-xs"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono font-bold text-[#C4B5FD]">
+                      <span className="font-mono font-bold text-[#A5B4FC]">
                         {log.eventType}
                       </span>
                       <span className="font-mono text-[11px] text-[#94A3B8]">
@@ -1266,7 +1266,7 @@ ${tracks
                       <img
                         src={reportStudent.payment?.screenshotDataUrl}
                         alt="Payment Proof"
-                        className="h-14 w-14 shrink-0 rounded-lg border border-[#F59E0B]/40 object-cover"
+                        className="h-14 w-14 shrink-0 rounded-lg border border-[#818CF8]/40 object-cover"
                       />
                     )}
                     <div className="min-w-0 text-xs">
@@ -1274,7 +1274,7 @@ ${tracks
                         {reportStudent.payment?.walletName ||
                           reportStudent.payment?.method?.toUpperCase()}{' '}
                         · TID:{' '}
-                        <span className="font-mono text-[#6EE7B7]">
+                        <span className="font-mono text-[#A5B4FC]">
                           {reportStudent.payment?.transactionId}
                         </span>
                       </p>
@@ -1283,7 +1283,7 @@ ${tracks
                           Sender: {reportStudent.payment?.senderAccountNameOrNumber}
                         </p>
                       )}
-                      <p className="text-[11px] text-[#FEF08A]">
+                      <p className="text-[11px] text-[#C7D2FE]">
                         Payment Status: {reportStudent.payment?.status}
                       </p>
                     </div>
@@ -1320,15 +1320,15 @@ ${tracks
                 <div
                   className={`flex flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-3 text-xs ${
                     isAuditLocked
-                      ? 'border-[#F59E0B]/45 bg-[#F59E0B]/12 text-[#FEF08A]'
-                      : 'border-[#10B981]/40 bg-[#10B981]/10 text-[#A7F3D0]'
+                      ? 'border-[#818CF8]/45 bg-[#818CF8]/12 text-[#C7D2FE]'
+                      : 'border-[#818CF8]/40 bg-[#818CF8]/10 text-[#A7F3D0]'
                   }`}
                 >
                   <div className="flex items-center gap-2.5">
                     {isAuditLocked ? (
-                      <Clock className="h-4 w-4 shrink-0 text-[#F59E0B]" />
+                      <Clock className="h-4 w-4 shrink-0 text-[#818CF8]" />
                     ) : (
-                      <CheckCircle2 className="h-4 w-4 shrink-0 text-[#10B981]" />
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-[#818CF8]" />
                     )}
                     <div>
                       <p className="font-bold text-white">
@@ -1399,20 +1399,20 @@ ${tracks
                       <button
                         type="button"
                         onClick={handleInsertStructuredTemplate}
-                        className="btn-prestige no-border-anim inline-flex items-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-semibold text-[#FEF08A]"
+                        className="btn-prestige no-border-anim inline-flex items-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-semibold text-[#C7D2FE]"
                       >
-                        <FileText className="h-3.5 w-3.5 text-[#F59E0B]" />
+                        <FileText className="h-3.5 w-3.5 text-[#818CF8]" />
                         <span>Insert Structured Draft</span>
                       </button>
                     </div>
                   </div>
 
                   {aiError && (
-                    <div className="flex items-start gap-2.5 rounded-xl border border-[#F59E0B]/45 bg-[#F59E0B]/12 px-4 py-3 text-xs text-[#FEF08A]">
-                      <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-[#F59E0B]" />
+                    <div className="flex items-start gap-2.5 rounded-xl border border-[#818CF8]/45 bg-[#818CF8]/12 px-4 py-3 text-xs text-[#C7D2FE]">
+                      <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-[#818CF8]" />
                       <div className="space-y-1">
                         <p className="font-semibold">{aiError}</p>
-                        <p className="text-[11px] text-[#FEF08A]/85">
+                        <p className="text-[11px] text-[#C7D2FE]/85">
                           You can verify GEMINI_API_KEY in Settings &gt; Secrets, or click &quot;Insert Structured Draft&quot; to compose and publish manually right now.
                         </p>
                       </div>
@@ -1420,7 +1420,7 @@ ${tracks
                   )}
 
                   {reportBanner && (
-                    <div className="rounded-xl border border-[#10B981]/45 bg-[#10B981]/12 px-4 py-2.5 text-xs font-semibold text-[#A7F3D0]">
+                    <div className="rounded-xl border border-[#818CF8]/45 bg-[#818CF8]/12 px-4 py-2.5 text-xs font-semibold text-[#A7F3D0]">
                       {reportBanner}
                     </div>
                   )}
@@ -1438,7 +1438,7 @@ ${tracks
                           value={viabilityScoreInput}
                           onChange={(e) => setViabilityScoreInput(e.target.value)}
                           placeholder="e.g. 78"
-                          className="mt-1 h-9 w-full rounded-lg border border-white/[0.12] bg-[#050508] px-3 font-mono text-xs text-white focus:border-[#F59E0B] focus:outline-none"
+                          className="mt-1 h-9 w-full rounded-lg border border-white/[0.12] bg-[#050508] px-3 font-mono text-xs text-white focus:border-[#818CF8] focus:outline-none"
                         />
                       </div>
                     )}
@@ -1451,7 +1451,7 @@ ${tracks
                         value={coachingNotes}
                         onChange={(e) => setCoachingNotes(e.target.value)}
                         placeholder="Add advisor recommendations, batch dates, or bonus tips..."
-                        className="mt-1 h-9 w-full rounded-lg border border-white/[0.12] bg-[#050508] px-3 text-xs text-white focus:border-[#F59E0B] focus:outline-none"
+                        className="mt-1 h-9 w-full rounded-lg border border-white/[0.12] bg-[#050508] px-3 text-xs text-white focus:border-[#818CF8] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -1465,7 +1465,7 @@ ${tracks
                       value={reportDraft}
                       onChange={(e) => setReportDraft(e.target.value)}
                       placeholder="Click 'Generate Full Report with AI' above or write your personalized blueprint report here..."
-                      className="mt-1.5 w-full rounded-xl border border-white/[0.12] bg-[#050508] p-4 font-sans text-xs leading-relaxed text-white focus:border-[#F59E0B] focus:outline-none"
+                      className="mt-1.5 w-full rounded-xl border border-white/[0.12] bg-[#050508] p-4 font-sans text-xs leading-relaxed text-white focus:border-[#818CF8] focus:outline-none"
                     />
                   </div>
 
@@ -1486,9 +1486,9 @@ ${tracks
                         type="button"
                         disabled={!reportDraft.trim()}
                         onClick={() => void handleSaveDraftClick()}
-                        className="btn-prestige no-border-anim inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-[#FEF08A] disabled:opacity-50"
+                        className="btn-prestige no-border-anim inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-[#C7D2FE] disabled:opacity-50"
                       >
-                        <Save className="h-3.5 w-3.5 text-[#F59E0B]" />
+                        <Save className="h-3.5 w-3.5 text-[#818CF8]" />
                         <span>Save Draft</span>
                       </button>
                     </div>
@@ -1498,12 +1498,12 @@ ${tracks
                         type="button"
                         disabled={!reportDraft.trim()}
                         onClick={() => void handleCopyFullReport()}
-                        className="btn-prestige no-border-anim inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-[11px] font-semibold text-[#FEF08A] disabled:opacity-50"
+                        className="btn-prestige no-border-anim inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-[11px] font-semibold text-[#C7D2FE] disabled:opacity-50"
                       >
                         {copiedReport ? (
-                          <Check className="h-3.5 w-3.5 text-[#10B981]" />
+                          <Check className="h-3.5 w-3.5 text-[#818CF8]" />
                         ) : (
-                          <Copy className="h-3.5 w-3.5 text-[#F59E0B]" />
+                          <Copy className="h-3.5 w-3.5 text-[#818CF8]" />
                         )}
                         <span>{copiedReport ? 'Copied!' : 'Copy Full Report'}</span>
                       </button>
@@ -1511,9 +1511,9 @@ ${tracks
                       <button
                         type="button"
                         onClick={handleDownloadPdf}
-                        className="btn-prestige no-border-anim inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-[11px] font-semibold text-[#FEF08A]"
+                        className="btn-prestige no-border-anim inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-[11px] font-semibold text-[#C7D2FE]"
                       >
-                        <Printer className="h-3.5 w-3.5 text-[#F59E0B]" />
+                        <Printer className="h-3.5 w-3.5 text-[#818CF8]" />
                         <span>Download / Print PDF</span>
                       </button>
 
@@ -1537,7 +1537,7 @@ ${tracks
                   <div>
                     <p className="text-[11px] text-[#94A3B8]">
                       VIP Scholarship Voucher:{' '}
-                      <span className="font-mono font-bold text-[#FEF08A]">
+                      <span className="font-mono font-bold text-[#C7D2FE]">
                         {reportStudent.voucherCode}
                       </span>
                     </p>
@@ -1548,7 +1548,7 @@ ${tracks
                     className={`rounded-lg px-3 py-1.5 text-[11px] font-bold transition-colors ${
                       reportStudent.voucherRedeemed
                         ? 'btn-jade-dark no-border-anim'
-                        : 'btn-prestige no-border-anim text-[#FEF08A]'
+                        : 'btn-prestige no-border-anim text-[#C7D2FE]'
                     }`}
                   >
                     <ShieldCheck className="mr-1 inline h-3.5 w-3.5" />
@@ -1568,14 +1568,14 @@ ${tracks
                       value={noteInput}
                       onChange={(e) => setNoteInput(e.target.value)}
                       placeholder="Private staff notes about follow-up or enrollment..."
-                      className="h-9 flex-1 rounded-lg border border-white/[0.1] bg-[#0C0B14] px-3 text-xs text-white focus:border-[#F59E0B] focus:outline-none"
+                      className="h-9 flex-1 rounded-lg border border-white/[0.1] bg-[#0C0B14] px-3 text-xs text-white focus:border-[#818CF8] focus:outline-none"
                     />
                     <button
                       type="button"
                       onClick={handleSaveNote}
-                      className="btn-prestige no-border-anim inline-flex items-center gap-1 rounded-lg px-3 text-xs font-semibold text-[#FEF08A]"
+                      className="btn-prestige no-border-anim inline-flex items-center gap-1 rounded-lg px-3 text-xs font-semibold text-[#C7D2FE]"
                     >
-                      <Save className="h-3.5 w-3.5 text-[#F59E0B]" />
+                      <Save className="h-3.5 w-3.5 text-[#818CF8]" />
                       <span>{noteSaved ? 'Saved' : 'Save'}</span>
                     </button>
                   </div>
@@ -1599,7 +1599,7 @@ ${tracks
           <button
             type="button"
             onClick={onClose}
-            className="btn-prestige no-border-anim rounded-xl px-4 py-2 text-xs font-semibold text-[#FEF08A]"
+            className="btn-prestige no-border-anim rounded-xl px-4 py-2 text-xs font-semibold text-[#C7D2FE]"
           >
             <span>Close Dossier</span>
           </button>

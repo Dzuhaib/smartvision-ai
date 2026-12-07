@@ -127,8 +127,8 @@ export const CareerReportModules: React.FC<CareerReportModulesProps> = ({
       {/* MODULE 1: COGNITIVE & BEHAVIORAL X-RAY */}
       <section className="beam-gold-black beam-thick beam-slow sv-surface-card print-surface rounded-2xl p-5 sm:p-8">
         <div className="grid grid-cols-1 gap-7 lg:grid-cols-12 lg:items-center">
-          <div className="flex flex-col items-center justify-center rounded-2xl border border-[#F59E0B]/35 bg-[#050508]/95 p-5 text-center shadow-[0_0_28px_rgba(245,158,11,0.12)] lg:col-span-4">
-            <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#FDE047]">
+          <div className="flex flex-col items-center justify-center rounded-2xl border border-[#818CF8]/35 bg-[#050508]/95 p-5 text-center shadow-[0_0_28px_rgba(129,140,248,0.12)] lg:col-span-4">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#A5B4FC]">
               MODULE 01 · CLARITY X-RAY
             </span>
 
@@ -147,12 +147,12 @@ export const CareerReportModules: React.FC<CareerReportModulesProps> = ({
                   cy="60"
                   r={radius}
                   fill="none"
-                  stroke="#F59E0B"
+                  stroke="#818CF8"
                   strokeWidth="6"
                   strokeLinecap="round"
                   strokeDasharray={circumference}
                   strokeDashoffset={strokeDashoffset}
-                  style={{ filter: 'drop-shadow(0 0 8px rgba(245,158,11,0.6))' }}
+                  style={{ filter: 'drop-shadow(0 0 8px rgba(129,140,248,0.6))' }}
                 />
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center">
@@ -165,14 +165,14 @@ export const CareerReportModules: React.FC<CareerReportModulesProps> = ({
               </div>
             </div>
 
-            <p className="mt-3 text-xs text-[#6EE7B7]">
+            <p className="mt-3 text-xs text-[#A5B4FC]">
               {content.module1.deviceCalibrationNote}
             </p>
           </div>
 
           <div className="space-y-4 lg:col-span-8">
             <div>
-              <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#C4B5FD]">
+              <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#A5B4FC]">
                 BEHAVIORAL &amp; DECISION TELEMETRY (NON-CLINICAL)
               </p>
               <h2 className="mt-1 font-display text-xl sm:text-2xl font-extrabold text-white print-text-dark">
@@ -183,9 +183,9 @@ export const CareerReportModules: React.FC<CareerReportModulesProps> = ({
             </div>
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              <div className="rounded-xl border border-[#10B981]/30 bg-[#10B981]/8 p-4">
-                <p className="flex items-center gap-1.5 font-display text-xs font-bold text-[#6EE7B7]">
-                  <CheckCircle2 className="h-4 w-4 text-[#10B981]" />
+              <div className="rounded-xl border border-[#818CF8]/30 bg-[#818CF8]/8 p-4">
+                <p className="flex items-center gap-1.5 font-display text-xs font-bold text-[#A5B4FC]">
+                  <CheckCircle2 className="h-4 w-4 text-[#818CF8]" />
                   <span>{isRoman ? '3 Core Strengths' : '3 Core Strengths'}</span>
                 </p>
                 <ul className="mt-2.5 space-y-2">
@@ -197,9 +197,9 @@ export const CareerReportModules: React.FC<CareerReportModulesProps> = ({
                 </ul>
               </div>
 
-              <div className="rounded-xl border border-[#F59E0B]/35 bg-[#F59E0B]/8 p-4">
-                <p className="flex items-center gap-1.5 font-display text-xs font-bold text-[#FDE047]">
-                  <AlertTriangle className="h-4 w-4 text-[#F59E0B]" />
+              <div className="rounded-xl border border-[#818CF8]/35 bg-[#818CF8]/8 p-4">
+                <p className="flex items-center gap-1.5 font-display text-xs font-bold text-[#A5B4FC]">
+                  <AlertTriangle className="h-4 w-4 text-[#818CF8]" />
                   <span>{isRoman ? '2 Blind Spots' : '2 Blind Spots'}</span>
                 </p>
                 <ul className="mt-2.5 space-y-2">
@@ -212,12 +212,12 @@ export const CareerReportModules: React.FC<CareerReportModulesProps> = ({
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#F59E0B]/20 bg-[#050508]/90 px-4 py-3 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#818CF8]/20 bg-[#050508]/90 px-4 py-3 text-xs">
               <div className="flex items-center gap-2 text-[#CBD5E1]">
-                <Activity className="h-4 w-4 shrink-0 text-[#6EE7B7]" />
+                <Activity className="h-4 w-4 shrink-0 text-[#A5B4FC]" />
                 <span>{content.module1.temporalDecayCurveSummary}</span>
               </div>
-              <span className="font-mono text-[11px] font-bold text-[#FDE047]">
+              <span className="font-mono text-[11px] font-bold text-[#A5B4FC]">
                 {content.module1.baselineSpeedSeconds}s → {content.module1.hardQuestionSpeedSeconds}s
               </span>
             </div>
@@ -229,7 +229,7 @@ export const CareerReportModules: React.FC<CareerReportModulesProps> = ({
       <section className="beam-jade-gold beam-thick beam-slow sv-surface-card print-surface rounded-2xl p-5 sm:p-7 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
           <div>
-            <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#6EE7B7]">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#A5B4FC]">
               MODULE 02 · IDENTITY VS. EXECUTION GAP
             </p>
             <h2 className="mt-1 font-display text-lg sm:text-xl font-extrabold text-white print-text-dark">
@@ -238,37 +238,37 @@ export const CareerReportModules: React.FC<CareerReportModulesProps> = ({
                 : 'Self-Image vs. Observed Behavioral Insights'}
             </h2>
           </div>
-          <span className="rounded-lg border border-[#F59E0B]/45 bg-[#F59E0B]/15 px-3 py-1 font-mono text-xs font-bold text-[#FDE047]">
+          <span className="rounded-lg border border-[#818CF8]/45 bg-[#818CF8]/15 px-3 py-1 font-mono text-xs font-bold text-[#A5B4FC]">
             Gap Delta: {content.module2.gapPercent}%
           </span>
         </div>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <div className="rounded-xl border border-[#8B5CF6]/25 bg-[#050508]/90 p-4">
+          <div className="rounded-xl border border-[#6366F1]/25 bg-[#050508]/90 p-4">
             <div className="flex items-center justify-between text-xs">
               <span className="text-[#CBD5E1]">Self-Reported Confidence</span>
-              <span className="font-mono font-bold text-[#C4B5FD]">
+              <span className="font-mono font-bold text-[#A5B4FC]">
                 {content.module2.selfImageScore}%
               </span>
             </div>
             <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-white/[0.08]">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#3B82F6]"
+                className="h-full rounded-full bg-gradient-to-r from-[#6366F1] to-[#6366F1]"
                 style={{ width: `${content.module2.selfImageScore}%` }}
               />
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#F59E0B]/25 bg-[#050508]/90 p-4">
+          <div className="rounded-xl border border-[#818CF8]/25 bg-[#050508]/90 p-4">
             <div className="flex items-center justify-between text-xs">
               <span className="text-[#CBD5E1]">Observed Behavioral Consistency</span>
-              <span className="font-mono font-bold text-[#FDE047]">
+              <span className="font-mono font-bold text-[#A5B4FC]">
                 {content.module2.observedBehavioralScore}%
               </span>
             </div>
             <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-white/[0.08]">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-[#F59E0B] to-[#10B981]"
+                className="h-full rounded-full bg-gradient-to-r from-[#818CF8] to-[#818CF8]"
                 style={{ width: `${content.module2.observedBehavioralScore}%` }}
               />
             </div>
@@ -297,10 +297,10 @@ export const CareerReportModules: React.FC<CareerReportModulesProps> = ({
                     <span
                       className={`rounded-md border px-2 py-0.5 font-mono text-[10px] font-bold ${
                         row.alignment === 'Aligned'
-                          ? 'border-[#10B981]/45 bg-[#10B981]/15 text-[#6EE7B7]'
+                          ? 'border-[#818CF8]/45 bg-[#818CF8]/15 text-[#A5B4FC]'
                           : row.alignment === 'Divergent'
                           ? 'border-[#F43F5E]/45 bg-[#F43F5E]/15 text-[#FDA4AF]'
-                          : 'border-[#F59E0B]/45 bg-[#F59E0B]/15 text-[#FDE047]'
+                          : 'border-[#818CF8]/45 bg-[#818CF8]/15 text-[#A5B4FC]'
                       }`}
                     >
                       {row.alignment}
@@ -315,13 +315,13 @@ export const CareerReportModules: React.FC<CareerReportModulesProps> = ({
 
       {/* MODULE 3: #1 PRIMARY & #2 BACKUP CAREER TRACKS */}
       <section className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-        <div className="beam-gold-black beam-thick beam-slow sv-surface-card print-surface rounded-2xl bg-gradient-to-br from-[#F59E0B]/10 via-[#0C0B14] to-[#050508] p-5 sm:p-6 space-y-3">
+        <div className="beam-gold-black beam-thick beam-slow sv-surface-card print-surface rounded-2xl bg-gradient-to-br from-[#818CF8]/10 via-[#0C0B14] to-[#050508] p-5 sm:p-6 space-y-3">
           <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold text-[#FDE047]">
-              <Compass className="h-4 w-4 text-[#F59E0B]" />
+            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold text-[#A5B4FC]">
+              <Compass className="h-4 w-4 text-[#818CF8]" />
               <span>MODULE 03 · #1 PRIMARY TRACK</span>
             </span>
-            <span className="rounded-lg border border-[#10B981]/45 bg-[#10B981]/15 px-2.5 py-1 font-mono text-xs font-extrabold text-[#6EE7B7]">
+            <span className="rounded-lg border border-[#818CF8]/45 bg-[#818CF8]/15 px-2.5 py-1 font-mono text-xs font-extrabold text-[#A5B4FC]">
               {content.module3.primaryMatchPercent}% Match
             </span>
           </div>
@@ -331,7 +331,7 @@ export const CareerReportModules: React.FC<CareerReportModulesProps> = ({
           <p className="text-xs sm:text-sm leading-relaxed text-[#E2E8F0]">
             {content.module3.primaryCognitiveReasoning}
           </p>
-          <div className="rounded-xl border border-[#F59E0B]/25 bg-[#050508]/90 p-3 text-xs text-[#6EE7B7]">
+          <div className="rounded-xl border border-[#818CF8]/25 bg-[#050508]/90 p-3 text-xs text-[#A5B4FC]">
             <strong className="font-mono text-white">2026–2027 Trajectory: </strong>
             {content.module3.primaryTrajectory2026_2027}
           </div>
@@ -339,11 +339,11 @@ export const CareerReportModules: React.FC<CareerReportModulesProps> = ({
 
         <div className="beam-violet-gold beam-thick beam-med beam-rev sv-surface-card print-surface rounded-2xl p-5 sm:p-6 space-y-3">
           <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold text-[#C4B5FD]">
-              <Briefcase className="h-4 w-4 text-[#8B5CF6]" />
+            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold text-[#A5B4FC]">
+              <Briefcase className="h-4 w-4 text-[#6366F1]" />
               <span>#2 ALIGNED BACKUP TRACK</span>
             </span>
-            <span className="rounded-lg border border-[#8B5CF6]/45 bg-[#8B5CF6]/15 px-2.5 py-1 font-mono text-xs font-extrabold text-[#C4B5FD]">
+            <span className="rounded-lg border border-[#6366F1]/45 bg-[#6366F1]/15 px-2.5 py-1 font-mono text-xs font-extrabold text-[#A5B4FC]">
               {content.module3.backupMatchPercent}% Match
             </span>
           </div>
@@ -363,7 +363,7 @@ export const CareerReportModules: React.FC<CareerReportModulesProps> = ({
       {/* MODULE 4: 5-YEAR PATHWAY SIMULATOR TABLE */}
       <section className="beam-jade-gold beam-thick beam-xslow sv-surface-card print-surface rounded-2xl p-5 sm:p-7 space-y-4">
         <div className="border-b border-white/[0.08] pb-3">
-          <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#FDE047]">
+          <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#A5B4FC]">
             MODULE 04 · 5-YEAR PATHWAY SIMULATOR (2026–2031)
           </p>
           <h2 className="mt-1 font-display text-lg sm:text-xl font-extrabold text-white print-text-dark">
@@ -391,9 +391,9 @@ export const CareerReportModules: React.FC<CareerReportModulesProps> = ({
                   <td className="px-4 py-3 font-bold text-white">{r.pathway}</td>
                   <td className="px-4 py-3 text-[#CBD5E1]">{r.fiveYearTimeline}</td>
                   <td className="px-4 py-3 text-[#CBD5E1]">{r.skillGap}</td>
-                  <td className="px-4 py-3 font-mono text-[#FDE047]">{r.estimatedCost}</td>
-                  <td className="px-4 py-3 text-[#6EE7B7]">{r.incomeGrowthTrajectory}</td>
-                  <td className="px-4 py-3 font-semibold text-[#C4B5FD]">{r.fitVerdict}</td>
+                  <td className="px-4 py-3 font-mono text-[#A5B4FC]">{r.estimatedCost}</td>
+                  <td className="px-4 py-3 text-[#A5B4FC]">{r.incomeGrowthTrajectory}</td>
+                  <td className="px-4 py-3 font-semibold text-[#A5B4FC]">{r.fitVerdict}</td>
                 </tr>
               ))}
             </tbody>
@@ -441,9 +441,9 @@ export const CareerReportModules: React.FC<CareerReportModulesProps> = ({
       <section className="beam-violet-gold beam-thick beam-slow sv-surface-card print-surface rounded-2xl p-5 sm:p-7 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
           <div className="flex items-center gap-2.5">
-            <CalendarCheck className="h-5 w-5 text-[#C4B5FD]" />
+            <CalendarCheck className="h-5 w-5 text-[#A5B4FC]" />
             <div>
-              <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#C4B5FD]">
+              <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#A5B4FC]">
                 MODULE 06 · 30-60-90 DAY EXECUTION PLAN
               </p>
               <h2 className="font-display text-lg sm:text-xl font-extrabold text-white">
@@ -453,7 +453,7 @@ export const CareerReportModules: React.FC<CareerReportModulesProps> = ({
               </h2>
             </div>
           </div>
-          <span className="font-mono text-xs text-[#FDE047]">
+          <span className="font-mono text-xs text-[#A5B4FC]">
             {content.module6.dailyHoursLabel} · {content.module6.deviceCalibration}
           </span>
         </div>
@@ -462,9 +462,9 @@ export const CareerReportModules: React.FC<CareerReportModulesProps> = ({
           {content.module6.months.map((m) => (
             <div
               key={m.horizon}
-              className="rounded-xl border border-[#8B5CF6]/20 bg-[#050508]/90 p-4"
+              className="rounded-xl border border-[#6366F1]/20 bg-[#050508]/90 p-4"
             >
-              <span className="inline-block rounded-md border border-[#8B5CF6]/40 bg-[#8B5CF6]/14 px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#C4B5FD]">
+              <span className="inline-block rounded-md border border-[#6366F1]/40 bg-[#6366F1]/14 px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#A5B4FC]">
                 {m.horizon}
               </span>
               <h3 className="mt-2 font-display text-sm font-bold text-white">
@@ -488,8 +488,8 @@ export const CareerReportModules: React.FC<CareerReportModulesProps> = ({
               className="rounded-xl border border-white/[0.08] bg-[#050508]/80 p-3.5"
             >
               <div className="flex items-center justify-between text-xs">
-                <span className="font-bold text-[#FDE047]">{slot.timeBlock}</span>
-                <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[#6EE7B7]">
+                <span className="font-bold text-[#A5B4FC]">{slot.timeBlock}</span>
+                <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[#A5B4FC]">
                   <Clock className="h-3 w-3" />
                   {slot.duration}
                 </span>
@@ -506,9 +506,9 @@ export const CareerReportModules: React.FC<CareerReportModulesProps> = ({
       <section className="beam-jade-gold beam-thick beam-slow sv-surface-card print-surface rounded-2xl p-5 sm:p-7 space-y-4">
         <div className="flex flex-col justify-between gap-3 border-b border-white/[0.08] pb-4 sm:flex-row sm:items-center">
           <div className="flex items-center gap-2.5">
-            <Shield className="h-5 w-5 text-[#10B981]" />
+            <Shield className="h-5 w-5 text-[#818CF8]" />
             <div>
-              <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#6EE7B7]">
+              <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#A5B4FC]">
                 MODULE 07 · PARENT &amp; FAMILY ALIGNMENT BRIEF
               </p>
               <h2 className="font-display text-lg font-extrabold text-white">
@@ -538,12 +538,12 @@ export const CareerReportModules: React.FC<CareerReportModulesProps> = ({
             >
               {copiedBrief ? (
                 <>
-                  <Check className="h-3.5 w-3.5 text-[#6EE7B7]" />
+                  <Check className="h-3.5 w-3.5 text-[#A5B4FC]" />
                   <span>Copied!</span>
                 </>
               ) : (
                 <>
-                  <Copy className="h-3.5 w-3.5 text-[#FDE047]" />
+                  <Copy className="h-3.5 w-3.5 text-[#A5B4FC]" />
                   <span>Copy Parents Brief</span>
                 </>
               )}
@@ -553,7 +553,7 @@ export const CareerReportModules: React.FC<CareerReportModulesProps> = ({
               onClick={onPrint}
               className="btn-prestige no-border-anim inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold"
             >
-              <Printer className="h-3.5 w-3.5 text-[#F59E0B]" />
+              <Printer className="h-3.5 w-3.5 text-[#818CF8]" />
               <span>Print Brief</span>
             </button>
           </div>
@@ -563,9 +563,9 @@ export const CareerReportModules: React.FC<CareerReportModulesProps> = ({
           {module7Bullets.map((bullet, idx) => (
             <li
               key={bullet}
-              className="flex items-start gap-2.5 rounded-xl border border-[#10B981]/18 bg-[#050508]/85 px-4 py-3 text-xs sm:text-sm leading-relaxed text-[#E2E8F0]"
+              className="flex items-start gap-2.5 rounded-xl border border-[#818CF8]/18 bg-[#050508]/85 px-4 py-3 text-xs sm:text-sm leading-relaxed text-[#E2E8F0]"
             >
-              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#10B981]/20 font-mono text-[10px] font-bold text-[#6EE7B7]">
+              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#818CF8]/20 font-mono text-[10px] font-bold text-[#A5B4FC]">
                 {idx + 1}
               </span>
               <span>{bullet}</span>
@@ -573,18 +573,18 @@ export const CareerReportModules: React.FC<CareerReportModulesProps> = ({
           ))}
         </ul>
 
-        <p className="text-xs sm:text-sm font-medium text-[#6EE7B7]">
+        <p className="text-xs sm:text-sm font-medium text-[#A5B4FC]">
           {content.module7.closingAssurance}
         </p>
       </section>
 
       {/* MODULE 8: SMART LEARNING VERIFIED SKILL DEALS (3 TAILORED DEALS - ZERO PRICES) */}
-      <section className="beam-gold-black beam-thick beam-xslow sv-surface-card print-surface rounded-2xl bg-gradient-to-br from-[#F59E0B]/10 via-[#0C0B14] to-[#10B981]/8 p-5 sm:p-7 space-y-5">
+      <section className="beam-gold-black beam-thick beam-xslow sv-surface-card print-surface rounded-2xl bg-gradient-to-br from-[#818CF8]/10 via-[#0C0B14] to-[#818CF8]/8 p-5 sm:p-7 space-y-5">
         <div className="flex flex-col justify-between gap-3 border-b border-white/[0.08] pb-4 sm:flex-row sm:items-center">
           <div className="flex items-start gap-3">
-            <Award className="mt-0.5 h-5 w-5 shrink-0 text-[#FDE047]" />
+            <Award className="mt-0.5 h-5 w-5 shrink-0 text-[#A5B4FC]" />
             <div>
-              <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#FDE047]">
+              <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#A5B4FC]">
                 MODULE 08 · SMART LEARNING VERIFIED SKILL DEALS
               </p>
               <h2 className="mt-1 font-display text-lg sm:text-xl font-extrabold text-white">
@@ -596,7 +596,7 @@ export const CareerReportModules: React.FC<CareerReportModulesProps> = ({
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <div className="rounded-xl border border-[#F59E0B]/50 bg-[#050508] px-3.5 py-2 font-mono text-xs font-extrabold text-[#FEF08A]">
+            <div className="rounded-xl border border-[#818CF8]/50 bg-[#050508] px-3.5 py-2 font-mono text-xs font-extrabold text-[#C7D2FE]">
               SV-VIP · {voucherCode}
             </div>
             <button
@@ -609,8 +609,8 @@ export const CareerReportModules: React.FC<CareerReportModulesProps> = ({
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#8B5CF6]/30 bg-[#050508]/90 px-4 py-3.5 text-xs sm:text-sm leading-relaxed text-[#E2E8F0]">
-          <p className="font-semibold text-[#C4B5FD]">
+        <div className="rounded-xl border border-[#6366F1]/30 bg-[#050508]/90 px-4 py-3.5 text-xs sm:text-sm leading-relaxed text-[#E2E8F0]">
+          <p className="font-semibold text-[#A5B4FC]">
             {isRoman ? 'Smart Learning Action Directive:' : 'Smart Learning Action Directive:'}
           </p>
           <p className="mt-1">{solutionDirectiveText}</p>
@@ -635,7 +635,7 @@ export const CareerReportModules: React.FC<CareerReportModulesProps> = ({
                 key={deal.dealId}
                 className={`${beamClass} flex flex-col justify-between rounded-2xl p-4 sm:p-5 transition-all ${
                   isPrimary
-                    ? 'bg-gradient-to-b from-[#F59E0B]/14 via-[#0C0B14] to-[#050508] shadow-[0_0_28px_rgba(245,158,11,0.16)]'
+                    ? 'bg-gradient-to-b from-[#818CF8]/14 via-[#0C0B14] to-[#050508] shadow-[0_0_28px_rgba(129,140,248,0.16)]'
                     : 'bg-[#050508]/95'
                 }`}
               >
@@ -644,10 +644,10 @@ export const CareerReportModules: React.FC<CareerReportModulesProps> = ({
                     <span
                       className={`rounded-md border px-2.5 py-1 font-mono text-[10px] font-extrabold uppercase tracking-wider ${
                         isPrimary
-                          ? 'border-[#F59E0B]/60 bg-[#F59E0B]/20 text-[#FEF08A]'
+                          ? 'border-[#818CF8]/60 bg-[#818CF8]/20 text-[#C7D2FE]'
                           : idx === 1
-                          ? 'border-[#10B981]/45 bg-[#10B981]/12 text-[#6EE7B7]'
-                          : 'border-[#8B5CF6]/45 bg-[#8B5CF6]/15 text-[#C4B5FD]'
+                          ? 'border-[#818CF8]/45 bg-[#818CF8]/12 text-[#A5B4FC]'
+                          : 'border-[#6366F1]/45 bg-[#6366F1]/15 text-[#A5B4FC]'
                       }`}
                     >
                       {isPrimary
@@ -658,7 +658,7 @@ export const CareerReportModules: React.FC<CareerReportModulesProps> = ({
                         ? `${idx + 1} · Complementary Deal`
                         : `${idx + 1} · Complementary Deal`}
                     </span>
-                    <span className="inline-flex items-center gap-1 rounded-md border border-[#10B981]/45 bg-[#10B981]/15 px-2 py-0.5 font-mono text-[10px] font-bold text-[#6EE7B7]">
+                    <span className="inline-flex items-center gap-1 rounded-md border border-[#818CF8]/45 bg-[#818CF8]/15 px-2 py-0.5 font-mono text-[10px] font-bold text-[#A5B4FC]">
                       <ShieldCheck className="h-3 w-3" />
                       <span>{deal.verifiedBadge}</span>
                     </span>
@@ -670,10 +670,10 @@ export const CareerReportModules: React.FC<CareerReportModulesProps> = ({
 
                   <div className="flex flex-wrap gap-1.5">
                     <span className="inline-flex items-center gap-1 rounded-md border border-white/[0.12] bg-white/[0.04] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#E2E8F0]">
-                      <Clock className="h-3 w-3 text-[#C4B5FD]" />
+                      <Clock className="h-3 w-3 text-[#A5B4FC]" />
                       <span>{deal.durationBadge}</span>
                     </span>
-                    <span className="inline-flex items-center gap-1 rounded-md border border-[#F59E0B]/35 bg-[#F59E0B]/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#FEF08A]">
+                    <span className="inline-flex items-center gap-1 rounded-md border border-[#818CF8]/35 bg-[#818CF8]/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#C7D2FE]">
                       <Award className="h-3 w-3" />
                       <span>{deal.certificateBadge}</span>
                     </span>
@@ -685,7 +685,7 @@ export const CareerReportModules: React.FC<CareerReportModulesProps> = ({
                         key={reason}
                         className="flex items-start gap-2 text-xs leading-relaxed text-[#CBD5E1]"
                       >
-                        <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#10B981]" />
+                        <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#818CF8]" />
                         <span>{reason}</span>
                       </li>
                     ))}
@@ -693,8 +693,8 @@ export const CareerReportModules: React.FC<CareerReportModulesProps> = ({
                 </div>
 
                 <div className="mt-4 space-y-2.5 border-t border-white/[0.08] pt-3">
-                  <p className="flex items-center gap-1.5 font-mono text-[11px] font-bold text-[#FEF08A]">
-                    <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#F59E0B]" />
+                  <p className="flex items-center gap-1.5 font-mono text-[11px] font-bold text-[#C7D2FE]">
+                    <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#818CF8]" />
                     <span>{deal.svVipNotice}</span>
                   </p>
 

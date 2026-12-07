@@ -28,34 +28,34 @@ type LogFilterCategory =
 const EVENT_COLORS: Record<TelemetryEventType, string> = {
   SESSION_STARTED: 'text-[#94A3B8]',
   PAGE_VISITED: 'text-[#94A3B8]',
-  ACCOUNT_SIGNED_UP: 'text-[#6EE7B7]',
-  ACCOUNT_LOGGED_IN: 'text-[#6EE7B7]',
-  REVIEW_SUBMITTED: 'text-[#C4B5FD]',
-  MODE_SELECTED: 'text-[#C4B5FD]',
-  LANGUAGE_TOGGLED: 'text-[#C4B5FD]',
-  CHAT_STARTED: 'text-[#6EE7B7]',
+  ACCOUNT_SIGNED_UP: 'text-[#A5B4FC]',
+  ACCOUNT_LOGGED_IN: 'text-[#A5B4FC]',
+  REVIEW_SUBMITTED: 'text-[#A5B4FC]',
+  MODE_SELECTED: 'text-[#A5B4FC]',
+  LANGUAGE_TOGGLED: 'text-[#A5B4FC]',
+  CHAT_STARTED: 'text-[#A5B4FC]',
   QUESTION_ANSWERED: 'text-[#E2E8F0]',
-  VOICE_MIC_USED: 'text-[#C4B5FD]',
-  PAYWALL_REACHED: 'text-[#FEF08A]',
-  PAYMENT_METHOD_SELECTED: 'text-[#F59E0B]',
-  PAYMENT_SUBMITTED: 'text-[#FEF08A]',
-  PAYMENT_VERIFIED: 'text-[#10B981]',
+  VOICE_MIC_USED: 'text-[#A5B4FC]',
+  PAYWALL_REACHED: 'text-[#C7D2FE]',
+  PAYMENT_METHOD_SELECTED: 'text-[#818CF8]',
+  PAYMENT_SUBMITTED: 'text-[#C7D2FE]',
+  PAYMENT_VERIFIED: 'text-[#818CF8]',
   PAYMENT_REJECTED: 'text-rose-400',
-  ROADMAP_GENERATED: 'text-[#10B981]',
-  RESEARCH_STARTED: 'text-[#FEF08A]',
-  VAULT_OPENED: 'text-[#6EE7B7]',
-  PDF_DOWNLOADED: 'text-[#6EE7B7]',
-  IDEA_SUBMITTED: 'text-[#6EE7B7]',
-  ROADMAP_TASK_CHECKED: 'text-[#10B981]',
-  VOUCHER_COPIED: 'text-[#FEF08A]',
-  COURSE_FUNNEL_CLICKED: 'text-[#F59E0B]',
-  REPORT_EXPORTED: 'text-[#6EE7B7]',
-  MEETING_BOOKED: 'text-[#C4B5FD]',
-  POLL_CREATED: 'text-[#C4B5FD]',
-  DNA_CARD_SHARED: 'text-[#FEF08A]',
-  DAILY_CHECKIN_COMPLETED: 'text-[#10B981]',
-  REFERRAL_LINK_COPIED: 'text-[#10B981]',
-  ACTION_KIT_COPIED: 'text-[#F59E0B]',
+  ROADMAP_GENERATED: 'text-[#818CF8]',
+  RESEARCH_STARTED: 'text-[#C7D2FE]',
+  VAULT_OPENED: 'text-[#A5B4FC]',
+  PDF_DOWNLOADED: 'text-[#A5B4FC]',
+  IDEA_SUBMITTED: 'text-[#A5B4FC]',
+  ROADMAP_TASK_CHECKED: 'text-[#818CF8]',
+  VOUCHER_COPIED: 'text-[#C7D2FE]',
+  COURSE_FUNNEL_CLICKED: 'text-[#818CF8]',
+  REPORT_EXPORTED: 'text-[#A5B4FC]',
+  MEETING_BOOKED: 'text-[#A5B4FC]',
+  POLL_CREATED: 'text-[#A5B4FC]',
+  DNA_CARD_SHARED: 'text-[#C7D2FE]',
+  DAILY_CHECKIN_COMPLETED: 'text-[#818CF8]',
+  REFERRAL_LINK_COPIED: 'text-[#818CF8]',
+  ACTION_KIT_COPIED: 'text-[#818CF8]',
 };
 
 export const AdminActivityLogs: React.FC<AdminActivityLogsProps> = ({
@@ -175,9 +175,9 @@ export const AdminActivityLogs: React.FC<AdminActivityLogsProps> = ({
           <button
             type="button"
             onClick={handleExportLogsCsv}
-            className="btn-prestige no-border-anim inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold text-[#FEF08A]"
+            className="btn-prestige no-border-anim inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold text-[#C7D2FE]"
           >
-            <Download className="h-3.5 w-3.5 text-[#F59E0B]" />
+            <Download className="h-3.5 w-3.5 text-[#818CF8]" />
             <span>Export Logs CSV</span>
           </button>
 
@@ -197,7 +197,7 @@ export const AdminActivityLogs: React.FC<AdminActivityLogsProps> = ({
           <h2 className="font-display text-base font-bold text-white">
             Live A-to-Z Website Activity Stream
           </h2>
-          <span className="font-mono text-xs text-[#FEF08A]">
+          <span className="font-mono text-xs text-[#C7D2FE]">
             {filteredLogs.length} events
           </span>
         </div>
@@ -240,7 +240,7 @@ export const AdminActivityLogs: React.FC<AdminActivityLogsProps> = ({
                         <button
                           type="button"
                           onClick={() => matchedStudent && onInspectStudent(matchedStudent)}
-                          className="text-left font-semibold text-white hover:text-[#FEF08A]"
+                          className="text-left font-semibold text-white hover:text-[#C7D2FE]"
                         >
                           {log.studentName}
                         </button>

@@ -273,7 +273,37 @@ optional for a first deployment.
 
 ---
 
-## 9. Troubleshooting
+## 9. Question banks & dynamic AI validation
+
+The career and idea questionnaires are **data, not code**. They live in [`questions/`](questions) as
+JSON and are mirrored into the `public.question_banks` table so a backend agent can load them at
+runtime instead of shipping fixed prompts and canned answers.
+
+| File | DB track | Contents |
+| --- | --- | --- |
+| `questions/career.27.submits.json` | `career_ui` | 7 submits / 26 questions (`Q02`–`Q27`) used by the in-app counselor |
+| `questions/career.agent.27.json` | `career_agent` | Verbatim 27-question agent bank (`Q01`–`Q27`) with Roman prompts |
+| `questions/idea.25.questions.json` | `idea` | 25 open idea-validation questions + 5 submit openings |
+
+Rebuild everything after editing the TypeScript sources:
+
+```bash
+npm run questions:build    # export TS -> JSON, then JSON -> SQL migration
+# or separately:
+npm run questions:export   # scripts/export-questions.mjs
+npm run questions:sql      # scripts/build-questions-sql.mjs
+```
+
+Then run the generated `supabase/migrations/20261207_questions_bank.sql` on your project. See
+[`questions/README.md`](questions/README.md) for the schema and a Python loader example.
+
+> The idea validator must reason from each user's **actual answers** (customer validation, paying
+> demand, competition, capital, runway, stop-loss, team, pre-mortem) and ground its verdict in
+> reality. The bank supplies the questions; the agent owns the analysis — no fixed responses.
+
+---
+
+## 10. Troubleshooting
 
 | Symptom | Fix |
 | --- | --- |
@@ -287,7 +317,7 @@ optional for a first deployment.
 
 ---
 
-## 10. Security checklist
+## 11. Security checklist
 
 - [ ] New Supabase project created; original testing keys are **not** used.
 - [ ] `.env` is **not** committed.
@@ -303,6 +333,8 @@ optional for a first deployment.
 
 ```
 ├─ server.ts                 # Express + Vite middleware + AI proxy + admin passcode route
+├─ questions/                # Data-driven question banks (JSON) + README
+├─ scripts/                  # export-questions.mjs, build-questions-sql.mjs
 ├─ src/
 │  ├─ App.tsx                # App shell, routing/state, admin gate
 │  ├─ components/            # Landing, counselor, dashboard, admin modules

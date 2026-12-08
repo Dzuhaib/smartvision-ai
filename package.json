@@ -9,7 +9,10 @@
     "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "questions:export": "node scripts/export-questions.mjs",
+    "questions:sql": "node scripts/build-questions-sql.mjs",
+    "questions:build": "npm run questions:export && npm run questions:sql"
   },
   "dependencies": {
     "@google/genai": "^3.6.1",

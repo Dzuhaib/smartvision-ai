@@ -1,0 +1,174 @@
+{
+  "edition": "2026.12",
+  "compiled": "2026-12-09",
+  "currency": "PKR",
+  "description": "Evidence base for the Smart Vision AI Master Diagnostic System (2026 edition). Claims are kept short and each is traceable to a source. The engine must never invent numbers beyond this file.",
+  "sources": [
+    {
+      "id": "wef_future_of_jobs_2025",
+      "title": "The Future of Jobs Report 2025",
+      "publisher": "World Economic Forum",
+      "url": "https://www.weforum.org/publications/the-future-of-jobs-report-2025/",
+      "used_for": "skills_2026"
+    },
+    {
+      "id": "pakistan_economic_survey_fy2026",
+      "title": "Pakistan Economic Survey 2025-26 — Information Technology chapter",
+      "publisher": "Ministry of Finance, Pakistan",
+      "url": "https://www.finance.gov.pk/survey/chapter_26/15_Information_Technology.pdf",
+      "used_for": "pakistan_market"
+    },
+    {
+      "id": "wgu_workforce_decoded_2026",
+      "title": "Workforce Decoded 2026",
+      "publisher": "Western Governors University",
+      "url": "https://www.wgu.edu/",
+      "used_for": "degree_roi"
+    },
+    {
+      "id": "germany_opportunity_card_2026",
+      "title": "Germany Opportunity Card (Chancenkarte)",
+      "publisher": "German Missions in the United Kingdom",
+      "url": "https://uk.diplo.de/",
+      "used_for": "abroad_pathways"
+    }
+  ],
+  "skills_2026": {
+    "top_core_skills": [
+      "Analytical thinking",
+      "Resilience, flexibility and agility",
+      "Leadership and social influence",
+      "Creative thinking",
+      "Motivation and self-awareness",
+      "Technological literacy",
+      "Empathy and active listening",
+      "Curiosity and lifelong learning",
+      "Talent management",
+      "Service orientation"
+    ],
+    "implication": "Technical skill alone is no longer enough. Pair one hard digital skill with analytical thinking, communication and resilience so the user can adapt as tools change.",
+    "source_ref": "wef_future_of_jobs_2025"
+  },
+  "pakistan_market": {
+    "ict_export_remittances_usd_billion": 3.388,
+    "ict_export_growth_percent": 19.7,
+    "period": "July-March FY2026",
+    "freelancer_remittances_usd_million": 856.3,
+    "registered_it_companies": 34420,
+    "registered_it_companies_as_of": "March 2026",
+    "broadband_subscriptions_million": 161,
+    "telecom_subscribers_million": 207.2,
+    "implication": "Demand for digital delivery is real and growing, especially freelancing, e-commerce, ads and automation. Competition is also rising, so positioning and proof of work matter more than certificates alone.",
+    "source_ref": "pakistan_economic_survey_fy2026"
+  },
+  "degree_roi": {
+    "employers_say_degree_important_percent": 73,
+    "degree_importance_previous_percent": 68,
+    "employers_value_non_degree_certificates_percent": 91,
+    "employers_say_experience_equal_or_more_valuable_percent": 76,
+    "implication": "Degrees still matter, but they are no longer the only signal. A degree plus a portfolio, a certificate and real client work is the strongest combination.",
+    "source_ref": "wgu_workforce_decoded_2026"
+  },
+  "abroad_pathways": {
+    "germany_opportunity_card": {
+      "name": "Opportunity Card (Chancenkarte)",
+      "summary": "Allows qualified non-EU candidates to stay in Germany for up to 12 months to look for employment.",
+      "change_2026": "From 1 October 2026 applications are processed through the online Consular Services Portal via TLScontact.",
+      "practical_bridge": "Build a remote-income skill and a portfolio now so the move is funded and the candidate is employable on arrival.",
+      "source_ref": "germany_opportunity_card_2026"
+    },
+    "rule": "Always validate country-specific requirements against the official government or embassy source. Never promise a visa, a job or a timeline."
+  },
+  "deals": {
+    "DIGITAL_GROWTH": {
+      "name": "Digital Business Growth Deal",
+      "demand_2026": "Businesses keep shifting budget to measurable digital acquisition; ad and funnel skills remain in demand.",
+      "entry_roles": ["Meta ads assistant", "social media executive", "junior growth marketer"],
+      "first_income": "Local service work or ad management can start in weeks once one case study exists.",
+      "risks": "Results depend on offer and tracking quality; scope creep is common.",
+      "mobile_friendly": true
+    },
+    "CREATIVE_MEDIA": {
+      "name": "Creative Media & Visual Production Deal",
+      "demand_2026": "Short-form video, design and AI-assisted content keep expanding across local and international clients.",
+      "entry_roles": ["graphic designer", "video editor", "content producer"],
+      "first_income": "Small design or edit jobs can be sold before a full portfolio exists.",
+      "risks": "Price pressure from AI tools; differentiation needs a clear niche and speed.",
+      "mobile_friendly": true
+    },
+    "AI_AUTOMATION": {
+      "name": "AI Automation & Smart Systems Deal",
+      "demand_2026": "Small businesses want cheap automation for leads, support and reporting.",
+      "entry_roles": ["automation assistant", "AI tools operator", "workflow builder"],
+      "first_income": "Audit-and-automate offers can be sold to local businesses quickly.",
+      "risks": "Tools change fast; sell outcomes, not tool names.",
+      "mobile_friendly": true
+    },
+    "WEB_ECOMMERCE": {
+      "name": "Web & E-Commerce Business Launch Deal",
+      "demand_2026": "Stores, landing pages and dropshipping still create income, but trust and operations decide survival.",
+      "entry_roles": ["store setup assistant", "WordPress designer", "e-commerce operations support"],
+      "first_income": "Store setup projects can pay before a personal store succeeds.",
+      "risks": "Mobile-only setup is painful; inventory and ad spend can burn cash.",
+      "mobile_friendly": false
+    },
+    "SALES_NLP": {
+      "name": "Sales Psychology & Business Communication Deal",
+      "demand_2026": "Closing, negotiation and client communication remain bottlenecks for almost every digital service.",
+      "entry_roles": ["sales representative", "client success associate", "appointment setter"],
+      "first_income": "Commission or appointment-setting roles can start within weeks.",
+      "risks": "Rejection-heavy; needs emotional stability and practice.",
+      "mobile_friendly": true
+    },
+    "PERSONAL_BRAND": {
+      "name": "Personal Brand & Digital Influence Deal",
+      "demand_2026": "Trust is increasingly built through visible content and a clear personal point of view.",
+      "entry_roles": ["content creator", "social media manager", "community manager"],
+      "first_income": "Paid content or management work follows a small, consistent proof-of-work trail.",
+      "risks": "Slow compounding; vanity metrics can distract from revenue.",
+      "mobile_friendly": true
+    },
+    "DIGITAL_INCOME": {
+      "name": "Digital Income & Online Marketing Deal",
+      "demand_2026": "SEO, affiliate and content monetisation still work, but require patience and measurement.",
+      "entry_roles": ["SEO assistant", "content marketer", "affiliate publisher"],
+      "first_income": "Client SEO or content work pays faster than passive assets.",
+      "risks": "Algorithm changes; passive-income claims are often exaggerated.",
+      "mobile_friendly": true
+    },
+    "FREELANCING_LAUNCH": {
+      "name": "Freelancing & Professional Career Launch Deal",
+      "demand_2026": "Freelancing demand is strong, but clients reward niche proof and communication over generic profiles.",
+      "entry_roles": ["freelance specialist", "remote contractor", "service provider"],
+      "first_income": "A focused service plus three sample proofs can land a first client in weeks.",
+      "risks": "Platform competition and inconsistent follow-through.",
+      "mobile_friendly": true
+    }
+  },
+  "category_guidance": {
+    "CATEGORY_1_BEGINNER": {
+      "diagnosis": "You need a foundation and a clear first route to earning, not a complex scaling system yet.",
+      "avoid": "Do not buy advanced agency or executive programmes before you have one sellable skill and one real client conversation.",
+      "first_move": "Pick one practical skill, build one small proof of work, and talk to five potential buyers this week."
+    },
+    "CATEGORY_2_STUCK_HUSTLER": {
+      "diagnosis": "Your bottleneck is not effort; it is positioning, offer clarity, marketing and closing.",
+      "avoid": "Do not keep learning new skills as a way to avoid selling the one you already have.",
+      "first_move": "Rewrite your offer around one customer and one outcome, then run five direct conversations."
+    },
+    "CATEGORY_3_BUSINESS_OWNER_PIVOT": {
+      "diagnosis": "Do not abandon the business out of frustration before auditing whether the operating model is outdated.",
+      "avoid": "Do not start a brand-new venture until the current model has been diagnosed honestly.",
+      "first_move": "Audit the last 90 days of revenue, delivery and lead flow, then choose one leverage upgrade."
+    }
+  },
+  "guardrail_numbers": {
+    "minimum_first_income_window_weeks": 4,
+    "realistic_skill_to_income_months": "2 to 6",
+    "recommended_daily_hours_by_bandwidth": {
+      "A": "1-2 hours: one skill block plus one outreach action daily",
+      "B": "3-5 hours: one skill block, one portfolio block, one outreach block",
+      "C": "6+ hours: skill, portfolio, outreach and delivery blocks"
+    }
+  }
+}

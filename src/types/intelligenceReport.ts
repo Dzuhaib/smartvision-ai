@@ -206,12 +206,26 @@ export interface CareerEightModuleLangContent {
   };
 }
 
+export interface IdeaVerdictDimension {
+  score: number;
+  label: { en: string; roman: string };
+  note: { en: string; roman: string };
+}
+
+export interface IdeaVerdictSnapshot {
+  score?: number;
+  status?: string;
+  dimensions: Record<string, IdeaVerdictDimension>;
+  generatedAt?: string;
+}
+
 export interface DualLanguageIntelligenceReport {
   mode: 'idea' | 'career';
   generatedAt: string;
   model: string;
   aiGenerated: boolean;
   aiError?: string;
+  ideaVerdict?: IdeaVerdictSnapshot;
   ideaReport?: {
     english: IdeaEightModuleLangContent;
     romanUrdu: IdeaEightModuleLangContent;

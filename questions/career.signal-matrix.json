@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "track": "career",
+  "source": "Smart Vision AI Master Diagnostic System — 2026 Edition",
+  "edition": "2026.12",
+  "description": "Machine-readable signal matrix for the 27-question career diagnostic. Drives deterministic scoring, category routing, hard locks and degree/abroad validation.",
+  "languages": ["roman_urdu", "urdu_script", "english"],
+  "categories": {
+    "CATEGORY_1_BEGINNER": {
+      "label": "New Student / Zero-to-One",
+      "summary": "Little or no practical skill, no active client or income stream, exploring where to start.",
+      "path": "Foundational skill, clear direction, structured route to a first rupee/dollar.",
+      "cta": "1-on-1 Basic Skill & Starter Session"
+    },
+    "CATEGORY_2_STUCK_HUSTLER": {
+      "label": "Has Skill, Low Income or Stuck Execution",
+      "summary": "Some skill or prior attempts, but clients, consistency or income are stuck.",
+      "path": "Marketing, branding, positioning, modern sales and client acquisition systems.",
+      "cta": "Online Business & Sales Session, then the 12-Session Training Track"
+    },
+    "CATEGORY_3_BUSINESS_OWNER_PIVOT": {
+      "label": "Running Business or Team, Wants Change or Better Results",
+      "summary": "Runs a business, agency or team but profits or results are not satisfactory, or wants to pivot.",
+      "path": "Audit the operating model, then modern systems, positioning or higher-leverage offers.",
+      "cta": "Business Counseling Session (clarity/decision audit)"
+    }
+  },
+  "questions": {
+    "Q01": {"tag": "Identity & Core Fulfillment", "type": "voice_text", "open_ended": true, "focus": "age, education, current work, one moment of genuine pride", "signals": ["identity", "pride_evidence", "education_level"]},
+    "Q02": {"tag": "Flow State Test", "type": "mcq_with_other", "open_ended": false, "focus": "natural flow activity", "signals": ["riasec", "intrinsic_motivation"]},
+    "Q03": {"tag": "5-Year Unconstrained Vision", "type": "voice_text", "open_ended": true, "focus": "unconstrained five-year vision", "signals": ["vision", "ambition", "degree_abroad_intent"]},
+    "Q04": {"tag": "NLP Locus of Control", "type": "mcq_with_other", "open_ended": false, "focus": "internal vs external decision frame", "signals": ["meta_program_reference", "family_pressure", "fear_of_failure"]},
+    "Q05": {"tag": "NLP VAK & Processing", "type": "mcq_with_other", "open_ended": false, "focus": "sensory processing and learning style", "signals": ["vak", "chunk_size"]},
+    "Q06": {"tag": "Root Aptitude", "type": "mcq_with_other", "open_ended": false, "focus": "instinctive response to a large problem", "signals": ["riasec", "root_aptitude"]},
+    "Q07": {"tag": "NLP Options vs. Procedures", "type": "mcq_with_other", "open_ended": false, "focus": "structure vs freedom vs people", "signals": ["meta_program_decision", "discipline_context"]},
+    "Q08": {"tag": "Self-Taught & Resourcefulness Proof", "type": "voice_text", "open_ended": true, "focus": "self-taught skill or self-solved problem", "signals": ["resourcefulness", "discipline_evidence"]},
+    "Q09": {"tag": "Core Expression Medium", "type": "mcq_with_other", "open_ended": false, "focus": "natural expression channel", "signals": ["riasec", "vak", "expression"]},
+    "Q10": {"tag": "People vs. Systems vs. Ideas", "type": "mcq_with_other", "open_ended": false, "focus": "environment where real ability is used", "signals": ["riasec", "work_environment"]},
+    "Q11": {"tag": "Archetype Identification", "type": "mcq_with_other", "open_ended": false, "focus": "fantasy archetype under full freedom", "signals": ["riasec", "vak", "archetype"]},
+    "Q12": {"tag": "Intrinsic Joy & Energy Audit", "type": "voice_text", "open_ended": true, "focus": "unpaid daily work that energises", "signals": ["energy_audit", "intrinsic_motivation"]},
+    "Q13": {"tag": "Self-Discipline & Routine", "type": "mcq_with_other", "open_ended": false, "focus": "habit two weeks after starting", "signals": ["conscientiousness", "hard_lock_A"]},
+    "Q14": {"tag": "Crisis & Failure Response", "type": "mcq_with_other", "open_ended": false, "focus": "first reaction when plans break", "signals": ["emotional_stability", "grit"]},
+    "Q15": {"tag": "Rejection & Criticism Resilience", "type": "mcq_with_other", "open_ended": false, "focus": "response to criticism or rejection", "signals": ["emotional_stability", "grit", "meta_program_reference"]},
+    "Q16": {"tag": "Grit Evidence", "type": "voice_text", "open_ended": true, "focus": "real instance of persisting under pressure", "signals": ["grit", "consistency_evidence"]},
+    "Q17": {"tag": "Execution & Resourcefulness", "type": "mcq_with_other", "open_ended": false, "focus": "first step on an unfamiliar task", "signals": ["conscientiousness", "chunk_size", "execution_style"]},
+    "Q18": {"tag": "Conflict & Human Handling", "type": "mcq_with_other", "open_ended": false, "focus": "response to an unhappy client", "signals": ["riasec", "extraversion", "conflict_style"]},
+    "Q19": {"tag": "Practical Core Strength", "type": "mcq_with_other", "open_ended": false, "focus": "easiest practical skill versus peers", "signals": ["vak", "practical_strength"]},
+    "Q20": {"tag": "Real-World Execution Evidence", "type": "voice_text", "open_ended": true, "focus": "actual practical work and lesson learned", "signals": ["execution_evidence", "category_routing", "experience_level"]},
+    "Q21": {"tag": "Financial Urgency & Timeline", "type": "mcq_with_other", "open_ended": false, "focus": "urgency to start earning", "signals": ["urgency", "hard_lock_B", "timeline"]},
+    "Q22": {"tag": "Risk vs. Stability", "type": "mcq_with_other", "open_ended": false, "focus": "instinct with PKR 300k and six months", "signals": ["risk_appetite", "path_preference"]},
+    "Q23": {"tag": "Daily Time Bandwidth", "type": "mcq_with_other", "open_ended": false, "focus": "daily focused hours available", "signals": ["time_bandwidth", "plan_depth"]},
+    "Q24": {"tag": "Device & Environment Readiness", "type": "mcq_with_other", "open_ended": false, "focus": "laptop/mobile/internet access", "signals": ["device", "hard_lock_C", "mobility"]},
+    "Q25": {"tag": "NLP Limiting Belief Detector", "type": "mcq_with_other", "open_ended": false, "focus": "inner voice that blocks action", "signals": ["core_fear", "hard_lock_D", "meta_program_motivation"]},
+    "Q26": {"tag": "Non-Negotiable Boundary", "type": "mcq_with_other", "open_ended": false, "focus": "value that cannot be compromised", "signals": ["values", "deal_breaker"]},
+    "Q27": {"tag": "The Final Unspoken Truth", "type": "voice_text", "open_ended": true, "focus": "unspoken life, health, family or past reality", "signals": ["hidden_constraint", "category_routing", "core_fear", "degree_abroad_intent"]}
+  },
+  "riasec_weights": {
+    "Q02": {"A": {"Investigative": 20}, "B": {"Artistic": 20}, "C": {"Enterprising": 20}, "D": {"Social": 20}, "E": {"Investigative": 10, "Artistic": 10}, "OTHER": {"Investigative": 10, "Artistic": 10}},
+    "Q04": {"A": {"Enterprising": 15, "Investigative": 10}, "B": {"Social": 15, "Conventional": 10}, "C": {"Artistic": 10, "Social": 5}, "OTHER": {"Investigative": 10, "Social": 5}},
+    "Q06": {"A": {"Investigative": 15}, "B": {"Enterprising": 15}, "C": {"Enterprising": 10, "Social": 5}, "D": {"Conventional": 15}, "E": {"Investigative": 10, "Social": 5}, "OTHER": {"Investigative": 10, "Social": 5}},
+    "Q07": {"A": {"Conventional": 15}, "B": {"Investigative": 10, "Enterprising": 5}, "C": {"Enterprising": 15, "Social": 5}, "OTHER": {"Enterprising": 10, "Artistic": 5}},
+    "Q09": {"A": {"Artistic": 15}, "B": {"Social": 15, "Enterprising": 10}, "C": {"Investigative": 15}, "D": {"Conventional": 15}, "E": {"Artistic": 10, "Investigative": 10}, "OTHER": {"Artistic": 10, "Investigative": 10}},
+    "Q10": {"A": {"Social": 20}, "B": {"Investigative": 15, "Artistic": 5}, "C": {"Enterprising": 20}, "OTHER": {"Enterprising": 10, "Social": 10}},
+    "Q11": {"A": {"Artistic": 25}, "B": {"Artistic": 25}, "C": {"Conventional": 15}, "OTHER": {"Artistic": 15, "Enterprising": 10}},
+    "Q13": {"A": {"Conventional": 20}, "B": {"Enterprising": 10}, "C": {"Artistic": 10}, "OTHER": {"Social": 10, "Investigative": 5}},
+    "Q15": {"A": {"Enterprising": 15, "Social": 10}, "B": {"Investigative": 15, "Conventional": 10}, "C": {"Artistic": 10, "Social": 5}, "OTHER": {"Social": 10, "Investigative": 5}},
+    "Q18": {"A": {"Social": 15}, "B": {"Investigative": 15}, "C": {"Enterprising": 20}, "OTHER": {"Enterprising": 10, "Social": 10}}
+  },
+  "vak_weights": {
+    "Q05": {"A": {"visual": 20}, "B": {"auditoryVerbal": 20}, "C": {"kinestheticPractical": 20}, "D": {"visual": 10, "auditoryVerbal": 10}, "OTHER": {"visual": 10, "kinestheticPractical": 10}},
+    "Q09": {"A": {"visual": 15}, "B": {"auditoryVerbal": 15}, "C": {"visual": 10, "kinestheticPractical": 10}, "D": {"auditoryVerbal": 10, "kinestheticPractical": 10}, "E": {"visual": 10, "auditoryVerbal": 10}, "OTHER": {"visual": 10, "auditoryVerbal": 10}},
+    "Q11": {"A": {"visual": 20}, "B": {"auditoryVerbal": 20}, "C": {"kinestheticPractical": 20}, "OTHER": {"visual": 10, "kinestheticPractical": 10}},
+    "Q19": {"A": {"visual": 20}, "B": {"auditoryVerbal": 20}, "C": {"kinestheticPractical": 20}, "OTHER": {"visual": 10, "kinestheticPractical": 10}}
+  },
+  "big_five_rules": {
+    "openness": [
+      {"question": "Q02", "option": "B", "points": 50},
+      {"question": "Q07", "option": "B", "points": 30},
+      {"question": "Q09", "option": "A", "points": 20}
+    ],
+    "conscientiousness": [
+      {"question": "Q13", "option": "A", "points": 60},
+      {"question": "Q17", "option": "A", "points": 20},
+      {"question": "Q07", "option": "A", "points": 20}
+    ],
+    "extraversion": [
+      {"question": "Q07", "option": "C", "points": 50},
+      {"question": "Q09", "option": "B", "points": 30},
+      {"question": "Q18", "option": "C", "points": 20}
+    ],
+    "emotional_stability": [
+      {"question": "Q14", "option": "A", "points": 40},
+      {"question": "Q14", "option": "B", "points": 20},
+      {"question": "Q15", "option": "A", "points": 30},
+      {"question": "Q15", "option": "B", "points": 15}
+    ],
+    "grit_and_recovery": [
+      {"question": "Q14", "option": "A", "points": 40},
+      {"question": "Q15", "option": "A", "points": 30}
+    ],
+    "text_rules": {
+      "emotional_stability": {"questions": ["Q16"], "min_length": 51, "exclude_keywords": ["panic", "freeze"], "points": 30},
+      "grit_and_recovery": {"questions": ["Q16"], "min_length": 31, "include_any": ["learn", "improve", "try again", "seek help"], "points": 30}
+    },
+    "levels": {"High": 70, "Moderate": 40}
+  },
+  "archetype_map": {
+    "EI": ["Strategic Entrepreneur", "Tech Founder", "Growth Hacker"],
+    "ES": ["People-First Leader", "Sales Director", "Community Builder"],
+    "EC": ["Operations Leader", "Project Manager", "Business Analyst"],
+    "EA": ["Creative Entrepreneur", "Brand Builder", "Content Creator"],
+    "IE": ["Technical Founder", "R&D Lead", "Product Manager"],
+    "IS": ["Research Scientist", "UX Researcher", "Data Analyst"],
+    "IC": ["Systems Architect", "QA Lead", "DevOps Engineer"],
+    "IA": ["Creative Technologist", "Game Designer", "AR/VR Developer"],
+    "SE": ["Social Entrepreneur", "Sales Trainer", "Customer Success Lead"],
+    "SI": ["Counselor", "Teacher", "Therapist"],
+    "SC": ["HR Manager", "Admin Lead", "Compliance Officer"],
+    "SA": ["Art Therapist", "Creative Coach", "Community Arts Director"],
+    "CE": ["Business Analyst", "Project Coordinator", "Operations Manager"],
+    "CI": ["Data Scientist", "Research Analyst", "Lab Manager"],
+    "CS": ["HR Specialist", "Training Coordinator", "Admin Manager"],
+    "CA": ["UX Writer", "Technical Writer", "Content Strategist"],
+    "AE": ["Creative Director", "Brand Strategist", "Marketing Creative"],
+    "AI": ["Design Researcher", "Creative Technologist", "Innovation Designer"],
+    "AS": ["Art Teacher", "Community Artist", "Creative Facilitator"],
+    "AC": ["Production Designer", "Creative Operations", "Design Systems Manager"]
+  },
+  "hard_locks": {
+    "ruleA_low_discipline": {"question": "Q13", "options": ["B", "C"], "meaning": "Structured mentorship only; avoid solo unstructured paths."},
+    "ruleB_urgent_cash": {"question": "Q21", "options": ["A"], "meaning": "Two-phase roadmap: fast monetisation first, then scale."},
+    "ruleC_mobile_only": {"question": "Q24", "options": ["B", "C"], "meaning": "Mobile-friendly skills only."},
+    "ruleD_core_block": {"questions": ["Q25", "Q27"], "meaning": "Avoid paths that trigger the identified core fear."}
+  },
+  "category_rules": {
+    "business_owner_markers": ["business", "karobar", "agency", "team", "employee", "staff", "dukan", "shop", "company", "clients", "customers", "revenue", "profit", "scale", "partner", "operations", "already running"],
+    "stuck_hustler_markers": ["freelanc", "client", "skill", "course", "experience", "project", "tried", "worked", "kamaya", "kaam kiya", "fiverr", "upwork", "order", "sales", "gig", "portfolio"],
+    "beginner_markers": ["student", "no experience", "beginner", "fresh", "zero", "start", "seekhna", "abhi tak nahi", "kuch nahi", "matric", "inter", "fsc", "university", "college"],
+    "active_business_questions": ["Q20", "Q27"],
+    "tie_breaker": "Active business/team with revenue friction = CATEGORY_3. Prior skill/attempts without income = CATEGORY_2. No skill/fresh start = CATEGORY_1."
+  },
+  "degree_abroad": {
+    "degree_keywords": ["degree", "university", "college", "mbbs", "medical", "doctor", "engineer", "engineering", "ca ", "acca", "css", "pms", "bba", "mba", "bachelor", "master", "phd", "admission", "matric", "inter", "fsc", "lawyer", "llb", "pharm", "nursing"],
+    "abroad_keywords": ["abroad", "visa", "germany", "canada", "uk", "usa", "australia", "europe", "scholarship", "ielts", "toefl", "opportunity card", "immigration", "foreign", "bahar", "overseas"],
+    "upgrade_rules": {
+      "degree": "Validate the degree goal, then upgrade it with a practical digital skill layer that earns while the degree continues. Never oppose the degree.",
+      "abroad": "Validate the abroad goal, then upgrade it with a remote-income or portfolio bridge so the user is not financially dependent on the visa outcome. Never oppose the move.",
+      "both": "Honour both goals and build one 6-month bridge that protects the degree/visa timeline while creating an early income and portfolio proof."
+    }
+  },
+  "scoring_notes": {
+    "riasec_normalisation": "Divide each RIASEC score by the maximum score, then round to 0-100.",
+    "top_two_code": "Concatenate the first letters of the two highest RIASEC dimensions.",
+    "hesitation_threshold": "max(20, average_response_seconds * 1.75)",
+    "hesitation_critical_questions": ["Q04", "Q21", "Q25", "Q27"],
+    "open_ended_questions": ["Q08", "Q16", "Q20", "Q25", "Q26", "Q27"]
+  }
+}

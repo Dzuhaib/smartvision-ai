@@ -32,6 +32,8 @@ import {
   SmartLearningRecommendedDeal,
 } from '../types/intelligenceReport';
 import { getDynamicSupabaseClient } from './adminActionsClient';
+import { applyCareerReportToReport, fetchCareerReport } from './careerAgentClient';
+import { applyIdeaVerdictToReport, fetchIdeaAgentPayload } from './ideaAgentClient';
 
 export const GEMINI_LAST_STATUS_STORAGE_KEY = 'sv_gemini_last_status';
 export const GEMINI_MODEL = 'gemini-4-hydrogen';
@@ -1420,6 +1422,98 @@ export async function generateDualLanguageReport(params: {
     aiGenerated: true,
   });
 
+  const careerAnswersForAgent = params.answers.career_answers_27 || {};
+  const careerNeedsLiveAgent =
+    params.mode === 'career' && Object.keys(careerAnswersForAgent).length > 0;
+  const fallbackReport = (reason: string) => {
+    if (careerNeedsLiveAgent) {
+      throw new Error(
+        `Career report requires the live LLM agent. ${reason}`
+      );
+    }
+    return buildBaselineDualReport({
+      mode: params.mode,
+      answers: params.answers,
+      ideaAnswers: params.ideaAnswers,
+      language: params.language,
+      aiGenerated: false,
+      aiError: reason,
+    });
+  };
+
+  // Idea validation agent (Python backend). Returns an answer-grounded verdict with a
+  // heuristic fallback; when unavailable we continue with the existing report pipeline.
+  if (params.mode === 'idea') {
+    const agentPayload = await fetchIdeaAgentPayload(params.ideaAnswers);
+    if (agentPayload) {
+      const agentVerdict = agentPayload.verdict;
+      const providerLabel = agentVerdict.provider ? `:${agentVerdict.provider}` : '';
+      const model = `python:${agentVerdict.engine}${providerLabel}`;
+
+      if (agentPayload.ideaReport) {
+        recordGeminiDiagnostic(
+          'connected',
+          `Python idea agent built the 8-module report (${agentVerdict.engine}${providerLabel}).`
+        );
+        const pyEn = agentPayload.ideaReport.english;
+        const pyRo = agentPayload.ideaReport.romanUrdu;
+        const enDeals = normalizeGeminiDeals({
+          rawDeals: pyEn.module8?.deals,
+          fallbackDeals: baseline.ideaReport?.english.module8.deals || [],
+          voucherCode: resolvedVoucher,
+          lang: 'en',
+        });
+        const roDeals = normalizeGeminiDeals({
+          rawDeals: pyRo.module8?.deals,
+          fallbackDeals: baseline.ideaReport?.romanUrdu.module8.deals || [],
+          voucherCode: resolvedVoucher,
+          lang: 'roman',
+        });
+        return {
+          mode: 'idea',
+          generatedAt: agentVerdict.generated_at || new Date().toISOString(),
+          model,
+          aiGenerated: true,
+          ideaReport: {
+            english: { ...pyEn, module8: { ...pyEn.module8, deals: enDeals } },
+            romanUrdu: { ...pyRo, module8: { ...pyRo.module8, deals: roDeals } },
+          },
+          ideaVerdict: {
+            score: agentVerdict.score,
+            status: agentVerdict.status,
+            dimensions: agentVerdict.dimensions,
+            generatedAt: agentVerdict.generated_at,
+          },
+        };
+      }
+
+      recordGeminiDiagnostic(
+        'connected',
+        `Python idea agent validated this venture (${agentVerdict.engine}${providerLabel}).`
+      );
+      return applyIdeaVerdictToReport(baseline, agentVerdict, { model });
+    }
+  }
+
+  if (params.mode === 'career') {
+    const careerAnswers = params.answers.career_answers_27;
+    if (careerAnswers && Object.keys(careerAnswers).length > 0) {
+      const agentReport = await fetchCareerReport(careerAnswers, {
+        userName: params.userName || firstName,
+        city,
+        preferredLanguage: params.language === 'en' ? 'english' : 'roman_urdu',
+      });
+      if (agentReport) {
+        const providerLabel = agentReport.provider ? `:${agentReport.provider}` : '';
+        recordGeminiDiagnostic(
+          'connected',
+          `Python career agent built the 8-module report (${agentReport.engine}${providerLabel}).`
+        );
+        return applyCareerReportToReport(baseline, agentReport);
+      }
+    }
+  }
+
   const timingDigest =
     params.mode === 'idea'
       ? buildIdeaTimingDigest(params.ideaAnswers)
@@ -1459,13 +1553,9 @@ export async function generateDualLanguageReport(params: {
         'fallback',
         'Pre-built structured diagnostic engine generated the complete 8-module report.'
       );
-      return buildBaselineDualReport({
-        mode: params.mode,
-        answers: params.answers,
-        ideaAnswers: params.ideaAnswers,
-        language: params.language,
-        aiGenerated: false,
-      });
+      return fallbackReport(
+        'Supabase edge AI is not configured for live career synthesis.'
+      );
     }
 
     const transcriptPayload = JSON.stringify({
@@ -1511,14 +1601,7 @@ export async function generateDualLanguageReport(params: {
         'Edge Function AI fallback engaged — structured diagnostic engine returned full report.';
       console.warn('[SmartVision AI] Using built-in structured engine:', errMsg);
       recordGeminiDiagnostic('fallback', errMsg);
-      return buildBaselineDualReport({
-        mode: params.mode,
-        answers: params.answers,
-        ideaAnswers: params.ideaAnswers,
-        language: params.language,
-        aiGenerated: false,
-        aiError: errMsg,
-      });
+      return fallbackReport(errMsg);
     }
 
     if (params.mode === 'idea') {
@@ -1527,14 +1610,7 @@ export async function generateDualLanguageReport(params: {
           'Gemini Idea report missing required bilingual 8-module keys.';
         console.warn('[SmartVision Gemini] Validation failed:', errMsg);
         recordGeminiDiagnostic('fallback', errMsg);
-        return buildBaselineDualReport({
-          mode: params.mode,
-          answers: params.answers,
-          ideaAnswers: params.ideaAnswers,
-          language: params.language,
-          aiGenerated: false,
-          aiError: errMsg,
-        });
+        return fallbackReport(errMsg);
       }
 
       const baseEn = baseline.ideaReport!.english;
@@ -1658,14 +1734,7 @@ export async function generateDualLanguageReport(params: {
         'Gemini Career report missing required bilingual 8-module keys.';
       console.warn('[SmartVision Gemini] Validation failed:', errMsg);
       recordGeminiDiagnostic('fallback', errMsg);
-      return buildBaselineDualReport({
-        mode: params.mode,
-        answers: params.answers,
-        ideaAnswers: params.ideaAnswers,
-        language: params.language,
-        aiGenerated: false,
-        aiError: errMsg,
-      });
+      return fallbackReport(errMsg);
     }
 
     const cEn = parsed.english;
@@ -1811,6 +1880,9 @@ export async function generateDualLanguageReport(params: {
         : 'Network or JSON error during Gemini Flash synthesis.';
     console.error('[SmartVision Gemini] Falling back to baseline report:', errMsg);
     recordGeminiDiagnostic('fallback', errMsg);
+    if (careerNeedsLiveAgent) {
+      throw err instanceof Error ? err : new Error(errMsg);
+    }
     return buildBaselineDualReport({
       mode: params.mode,
       answers: params.answers,

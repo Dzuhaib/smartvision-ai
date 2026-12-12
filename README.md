@@ -301,6 +301,31 @@ Then run the generated `supabase/migrations/20261207_questions_bank.sql` on your
 > demand, competition, capital, runway, stop-loss, team, pre-mortem) and ground its verdict in
 > reality. The bank supplies the questions; the agent owns the analysis — no fixed responses.
 
+### Python agent backend
+
+The dynamic agents live in [`backend/`](backend) — a FastAPI service with **no JS/TS**. The idea
+agent loads the `question_banks` `idea` track, scores the founder's actual answers across five
+dimensions, and returns a bilingual, evidence-grounded verdict. The career agent loads the
+`career_agent` track, builds a deterministic RIASEC/VAK/Big Five dossier, and returns a bilingual
+eight-module report with 2026 market context and degree/abroad guardrails. Idea validation keeps a
+heuristic fallback; the career report is always written by the live LLM agent (Groq → Gemini →
+OpenRouter), validated and repaired once if needed. If no valid LLM report can be produced the API
+returns `502`/`503` instead of a template.
+
+```bash
+npm run backend:setup      # python -m venv backend/.venv
+npm run backend:install    # pip install -r backend/requirements.txt
+npm run backend:dev        # uvicorn on http://localhost:8000
+# npm run build && npm run backend:serve   # serve the built SPA + API from Python only
+```
+
+Set `VITE_IDEA_API_URL=http://localhost:8000` in `.env` (included in `.env.example`) and run
+`supabase/migrations/20261208_idea_agent_sessions.sql` plus
+`supabase/migrations/20261209_career_agent_sessions.sql` to persist sessions. The React app calls the
+Python idea agent first and only falls back to the built-in report pipeline if it is unreachable.
+Career reports use `VITE_CAREER_API_URL` (falls back to `VITE_IDEA_API_URL`) under `/api/career/*`.
+See [`backend/README.md`](backend/README.md).
+
 ---
 
 ## 10. Troubleshooting
@@ -323,7 +348,8 @@ Then run the generated `supabase/migrations/20261207_questions_bank.sql` on your
 - [ ] `.env` is **not** committed.
 - [ ] `ADMIN_PASSCODE` is strong and identical in `.env` and Edge Function secrets.
 - [ ] `ADMIN_ALLOWED_ORIGINS` lists only your real domains.
-- [ ] `service_role` key exists **only** inside Edge Function secrets.
+- [ ] `service_role` key exists **only** inside Edge Function secrets and the Python backend env.
+- [ ] The Python backend never exposes `service_role` to the browser; only `VITE_IDEA_API_URL` is public.
 - [ ] Rotate any key that was ever shared in chat, screenshots, or old commits.
 - [ ] Replace seeded dummy payment accounts.
 
@@ -333,6 +359,9 @@ Then run the generated `supabase/migrations/20261207_questions_bank.sql` on your
 
 ```
 ├─ server.ts                 # Express + Vite middleware + AI proxy + admin passcode route
+├─ backend/                  # Python FastAPI idea-validation agent (no JS/TS)
+│  ├─ app/                   # main, config, banks, llm, heuristics, engine, store
+│  └─ tests/                 # pytest suite
 ├─ questions/                # Data-driven question banks (JSON) + README
 ├─ scripts/                  # export-questions.mjs, build-questions-sql.mjs
 ├─ src/

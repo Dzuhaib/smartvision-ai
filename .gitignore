@@ -8,3 +8,16 @@ dist/
 .DS_Store
 
 supabase/.temp/
+
+# Python (idea agent backend)
+backend/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+!backend/.env.example
+# generated backtest/report artifacts
+/reports/
+/career_reports_pdf/
+/*.pdf
+backend/.pytest_cache/
+backend/.venv/

@@ -13,7 +13,6 @@ import {
   Loader2,
   Lock,
   Plus,
-  Printer,
   RefreshCw,
   RotateCcw,
   Share2,
@@ -60,10 +59,12 @@ import {
 import { UserReportSession } from '../services/userVaultStore';
 import { TESTING_BYPASS_PAYMENT } from '../config';
 import { buildDeterministicCareerDiagnosticSync } from '../career-agent';
+import { extractCleanShortName } from '../services/directPdfDownloader';
 import {
-  downloadCareerBlueprintPdf,
-  extractCleanShortName,
-} from '../services/directPdfDownloader';
+  downloadCareerDossierPdf,
+  downloadIdeaDossierPdf,
+} from '../services/dossierPdfDownloader';
+import type { DossierDimensions } from '../services/dossierHtmlRenderer';
 import { sanitizeCareerReportForDisplay } from '../services/reportDisplaySanitizer';
 
 interface CareerDashboardProps {
@@ -550,23 +551,70 @@ export const CareerDashboard: React.FC<CareerDashboardProps> = ({
   };
 
   const handleDownloadCareerPdf = async () => {
-    if (!activeCareerFullReport) {
+    const modules = dualReport.careerReport
+      ? reportLangTab === 'roman'
+        ? dualReport.careerReport.romanUrdu
+        : dualReport.careerReport.english
+      : null;
+    if (!activeCareerFullReport || !modules) {
       handlePrint();
       return;
     }
     if (isGeneratingPdf) return;
     setIsGeneratingPdf(true);
-    void telemetryStore.recordReportExported('4-Page Career Blueprint PDF', language);
+    void telemetryStore.recordReportExported('Career Dossier PDF', language);
     try {
-      await downloadCareerBlueprintPdf(activeCareerFullReport, {
-        userName: (typeof rawSessionMeta?.userName === 'string' ? rawSessionMeta.userName : '') || resolvedAnswers.nameAndAge || firstName,
+      await downloadCareerDossierPdf(activeCareerFullReport, modules, {
+        userName:
+          (typeof rawSessionMeta?.userName === 'string'
+            ? rawSessionMeta.userName
+            : '') ||
+          resolvedAnswers.nameAndAge ||
+          firstName,
         city: displayCity,
         sessionId: activeSession?.id || 'sv-career-session',
         generatedAt: careerDiagnosticBundle?.generatedAt,
-        dossier: careerDiagnosticBundle?.dossier,
+        edition: reportLangTab === 'en' ? 'ENGLISH EDITION' : 'ROMAN URDU EDITION',
       });
     } catch (err) {
-      console.error('[CareerDashboard] Direct PDF generation failed:', err);
+      console.error('[CareerDashboard] Career dossier PDF generation failed:', err);
+      handlePrint();
+    } finally {
+      setIsGeneratingPdf(false);
+    }
+  };
+
+  const handleDownloadIdeaPdf = async () => {
+    const modules = dualReport.ideaReport
+      ? reportLangTab === 'roman'
+        ? dualReport.ideaReport.romanUrdu
+        : dualReport.ideaReport.english
+      : null;
+    if (!modules) {
+      handlePrint();
+      return;
+    }
+    if (isGeneratingPdf) return;
+    setIsGeneratingPdf(true);
+    void telemetryStore.recordReportExported('Idea Validation Dossier PDF', language);
+    try {
+      await downloadIdeaDossierPdf(modules, {
+        userName:
+          (typeof rawSessionMeta?.userName === 'string'
+            ? rawSessionMeta.userName
+            : '') ||
+          effectiveIdeaAnswers.founderIdentity ||
+          firstName,
+        city: displayCity,
+        sessionId: activeSession?.id || 'sv-idea-session',
+        generatedAt: dualReport.generatedAt,
+        edition: reportLangTab === 'en' ? 'ENGLISH EDITION' : 'ROMAN URDU EDITION',
+        dimensions: dualReport.ideaVerdict?.dimensions as
+          | DossierDimensions
+          | undefined,
+      });
+    } catch (err) {
+      console.error('[CareerDashboard] Idea dossier PDF generation failed:', err);
       handlePrint();
     } finally {
       setIsGeneratingPdf(false);

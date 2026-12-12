@@ -12,7 +12,12 @@
     "lint": "tsc --noEmit",
     "questions:export": "node scripts/export-questions.mjs",
     "questions:sql": "node scripts/build-questions-sql.mjs",
-    "questions:build": "npm run questions:export && npm run questions:sql"
+    "questions:build": "npm run questions:export && npm run questions:sql",
+    "backend:setup": "python -m venv backend/.venv",
+    "backend:install": "python -m pip install -r backend/requirements.txt",
+    "backend:dev": "python -m uvicorn app.main:app --reload --port 8000 --app-dir backend",
+    "backend:serve": "python -m uvicorn app.main:app --port 8000 --app-dir backend",
+    "backend:test": "python -m pytest backend/tests -q"
   },
   "dependencies": {
     "@google/genai": "^3.6.1",

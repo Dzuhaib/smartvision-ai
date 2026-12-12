@@ -1,0 +1,498 @@
+{
+  "motivational_banner_roman": "Har insaan ka dimagh alag tarah kaam karta hai — jab aap apni asal shakhsiyat ko samajh lete hain to woh kamyabiyan hasil kar sakte hain jo doosron ke liye namumkin lagti hain.",
+  "seven_earning_channels": [
+    "1. International Freelancing (Fiverr / Upwork)",
+    "2. LinkedIn Direct High-Ticket Clients",
+    "3. Running Meta (Facebook/Instagram) Ads for daily local/global leads",
+    "4. Starting your own Micro-Agency / Service Company",
+    "5. Remote or Local Corporate Job",
+    "6. Consulting & Project-Based Contracts",
+    "7. Digital Assets / E-Commerce / Content Monetization"
+  ],
+  "deal_careers": {
+    "default": {
+      "DIGITAL_GROWTH": [
+        {
+          "title": "Performance Marketing & Paid Ads Strategist",
+          "match": "94%",
+          "whyFitsEn": "Matches your Enterprising drive and strategic persuasion instincts without forcing passive desk work.",
+          "whyFitsRoman": "Aapki enterprising soch aur logon ko qail karne ki qudrat se bilkul match karta hai.",
+          "priceTagEn": "Requires daily campaign metric tracking and testing budgets calmly when ads fluctuate.",
+          "priceTagRoman": "Rozana ad metrics dekhna aur campaign test karne ka sabr mangta hai.",
+          "outperformEn": "You combine business psychology with clear conversion targets rather than guessing blindly.",
+          "outperformRoman": "Aap sirf design nahi balke business psychology aur sales results par focus karte hain.",
+          "timelineEn": "2-3.5 months to initial client retainers",
+          "timelineRoman": "2 se 3.5 maah mein pehla paid client retainer",
+          "scopeEn": "High demand across Pakistani SMEs, clinics, real estate & international DTC brands.",
+          "scopeRoman": "Pakistan ke local businesses, clinics, brands aur international clients mein zabardast demand."
+        },
+        {
+          "title": "Brand Positioning & Funnel Growth Consultant",
+          "match": "89%",
+          "whyFitsEn": "Lets you architect complete customer journeys and lead systems using big-picture thinking.",
+          "whyFitsRoman": "Big-picture soch aur complete marketing funnel banane ki salahiyat ko ujaagar karta hai.",
+          "priceTagEn": "Demands clear client communication and weekly accountability on lead quality.",
+          "priceTagRoman": "Client ko clear strategy samjhana aur weekly results dikhana zaroori hota hai.",
+          "outperformEn": "Most freelancers sell isolated posts; you solve full revenue bottlenecks.",
+          "outperformRoman": "Aam freelancers sirf posts banate hain; aap poora revenue system solve karenge.",
+          "timelineEn": "3-4 months to steady monthly retainers",
+          "timelineRoman": "3 se 4 maah mein steady monthly retainers",
+          "scopeEn": "Strong fit for LinkedIn outreach, local agencies, and service-based micro-agencies.",
+          "scopeRoman": "LinkedIn high-ticket clients aur apni micro-agency launch karne ke liye behtareen."
+        }
+      ],
+      "CREATIVE_MEDIA": [
+        {
+          "title": "Short-Form Video Production & Creative Brand Strategist",
+          "match": "93%",
+          "whyFitsEn": "Channels your expressive creativity and visual instinct into high-retention digital storytelling.",
+          "whyFitsRoman": "Aapki qudrati creativity aur visual expression ko high-demand market skill mein badalta hai.",
+          "priceTagEn": "Requires shipping creative work consistently even when perfectionism tempts you to delay.",
+          "priceTagRoman": "Perfectionism chhor kar waqt par regular reels aur designs deliver karna zaroori hai.",
+          "outperformEn": "You bring emotional resonance and authentic hooks rather than generic templates.",
+          "outperformRoman": "Aapke kaam mein asli kahani aur audience hook hota hai, sirf copy-paste templates nahi.",
+          "timelineEn": "6-12 weeks to first creator/brand retainers",
+          "timelineRoman": "6 se 12 hafton mein pehle creators ya brands ke saath paid kaam",
+          "scopeEn": "Every Pakistani brand, coach, and e-commerce store needs Reels, Shorts & visual storytelling.",
+          "scopeRoman": "Har Pakistani brand, YouTuber aur business ko aaj short-form video aur creative direction chahiye."
+        },
+        {
+          "title": "AI-Assisted Visual Brand Identity & Social Media Designer",
+          "match": "87%",
+          "whyFitsEn": "Blends visual aesthetics with AI speed so you produce agency-grade output efficiently.",
+          "whyFitsRoman": "Visual design aur AI tools ke mel se aap kam waqt mein agency-level kaam kar sakte hain.",
+          "priceTagEn": "Involves handling client revisions gracefully without taking feedback personally.",
+          "priceTagRoman": "Client ke feedback ya changes ko dil par liye baghair professional tareeqay se handle karna.",
+          "outperformEn": "Your eye for visual hierarchy and mood pairs naturally with modern AI workflows.",
+          "outperformRoman": "Aapka visual taste aur AI workflows ka combination aapko baqi designers se tez banata hai.",
+          "timelineEn": "2.5-3.5 months to consistent freelance income",
+          "timelineRoman": "2.5 se 3.5 maah mein regular freelance earning",
+          "scopeEn": "Strong demand on Fiverr, Upwork, and local digital agencies.",
+          "scopeRoman": "Fiverr, Upwork aur local digital agencies mein musalsal kaam."
+        }
+      ],
+      "AI_AUTOMATION": [
+        {
+          "title": "AI Productivity & Business Workflow Automation Specialist",
+          "match": "94%",
+          "whyFitsEn": "Fits your investigative problem-solving mind that loves building smart systems over repetitive labor.",
+          "whyFitsRoman": "Aapke tehqeeqi aur analytical dimagh ke mutabiq hai jo smart systems banana pasand karta hai.",
+          "priceTagEn": "Requires patience to debug workflows and translate technical tools into simple business value.",
+          "priceTagRoman": "Workflows test karne aur client ko asaan alfaaz mein ROI samjhanay ka sabr chahiye.",
+          "outperformEn": "Businesses are desperate for someone who connects AI tools directly to time and cost savings.",
+          "outperformRoman": "Aaj har business ko aisa expert chahiye jo AI tools se unka waqt aur paisa bachaye.",
+          "timelineEn": "2-3.5 months to first automation setup contracts",
+          "timelineRoman": "2 se 3.5 maah mein pehle automation projects",
+          "scopeEn": "Fastest-growing remote & global freelance category with low competition in Pakistan.",
+          "scopeRoman": "Pakistan aur global market mein sab se tezi se barhne wali high-ticket skill."
+        },
+        {
+          "title": "AI Marketing & Lead-System Implementer",
+          "match": "88%",
+          "whyFitsEn": "Combines logical systems with automated client outreach and chatbot lead capture.",
+          "whyFitsRoman": "Logical systems aur automated lead generation ka behtareen sangam hai.",
+          "priceTagEn": "Needs clean documentation and reliable follow-through across multi-step setups.",
+          "priceTagRoman": "Har step ko saaf tareeqay se document aur test karne ki aadat zaroori hai.",
+          "outperformEn": "You bridge technical curiosity with real-world revenue workflows.",
+          "outperformRoman": "Aap sirf AI chat nahi chalate balke business ke liye lead systems build karte hain.",
+          "timelineEn": "2.5-4 months to recurring retainers",
+          "timelineRoman": "2.5 se 4 maah mein monthly retainers",
+          "scopeEn": "High ROI for real estate, clinics, coaching institutes, and global agencies.",
+          "scopeRoman": "Clinics, institutes, real estate aur international agencies mein zabardast scope."
+        }
+      ],
+      "WEB_ECOMMERCE": [
+        {
+          "title": "E-Commerce Store Architect & Conversion Builder",
+          "match": "92%",
+          "whyFitsEn": "Aligns with structured system-building and commercial product execution.",
+          "whyFitsRoman": "Structured nizam banane aur online store ko profit mein laane ki soch se match karta hai.",
+          "priceTagEn": "Requires methodical testing of store speed, product listings, and COD order confirmation.",
+          "priceTagRoman": "Store setup, product research aur COD order confirmation ko bariki se manage karna hota hai.",
+          "outperformEn": "You focus on store conversion and clean UX rather than just installing themes.",
+          "outperformRoman": "Aap sirf theme install nahi karte balke store ki sales conversion par kaam karte hain.",
+          "timelineEn": "2.5-4 months to client store builds or your own lean store",
+          "timelineRoman": "2.5 se 4 maah mein client stores ya apna lean e-commerce launch",
+          "scopeEn": "Booming demand across Pakistani COD brands and international Shopify clients.",
+          "scopeRoman": "Pakistan ke COD brands aur international Shopify clients mein bari demand."
+        },
+        {
+          "title": "WordPress & Digital Product Systems Specialist",
+          "match": "86%",
+          "whyFitsEn": "Gives you repeatable procedures and tangible deliverables every week.",
+          "whyFitsRoman": "Clear step-by-step tareeqay aur har haftay nazar aanay wala practical kaam deta hai.",
+          "priceTagEn": "Demands attention to client revisions, backups, and clear milestone tracking.",
+          "priceTagRoman": "Client ke revisions aur backups ko disciplined tareeqay se handle karna zaroori hai.",
+          "outperformEn": "Your methodical approach prevents broken layouts and scope creep.",
+          "outperformRoman": "Aapka structured andaaz projects ko waqt par aur saaf mukammal karta hai.",
+          "timelineEn": "2-3.5 months to initial freelance orders",
+          "timelineRoman": "2 se 3.5 maah mein pehle freelance projects",
+          "scopeEn": "Steady global and local demand for business websites and landing pages.",
+          "scopeRoman": "Business websites aur landing pages ki har shehar aur global market mein demand."
+        }
+      ],
+      "SALES_NLP": [
+        {
+          "title": "High-Ticket Client Closing & Business Communication Specialist",
+          "match": "95%",
+          "whyFitsEn": "Direct match for your persuasive voice, human empathy, and ability to build trust fast.",
+          "whyFitsRoman": "Aapki guftagu, insani samajh aur logon ka aetamad jeetne ki qudrat se 100% match karta hai.",
+          "priceTagEn": "Requires handling rejection calmly without tying self-worth to every \"no\".",
+          "priceTagRoman": "Client ki \"na\" ya tanqeed ko dil par liye baghair aglay prospect par focus rakhna.",
+          "outperformEn": "Technical people struggle to sell; your NLP & communication edge makes you indispensable.",
+          "outperformRoman": "Technical log bechna nahi jaante; aapki communication aur sales psychology aapko sab se aagay rakhti hai.",
+          "timelineEn": "4-8 weeks to commission/retainer opportunities (works seamlessly even on mobile)",
+          "timelineRoman": "4 se 8 hafton mein commission ya retainer income (mobile se bhi mumkin)",
+          "scopeEn": "Every software house, agency, and digital business in Pakistan needs skilled closers & client managers.",
+          "scopeRoman": "Har Pakistani software house, agency aur online brand ko expert client closers chahiye."
+        },
+        {
+          "title": "Consultative Account Manager & Negotiation Strategist",
+          "match": "89%",
+          "whyFitsEn": "Turns your conflict-resolution and verbal persuasion strengths into steady retainers.",
+          "whyFitsRoman": "Masail sun kar hal pesh karne aur negotiation karne ki taqat ko steady kamai mein badalta hai.",
+          "priceTagEn": "Needs consistent CRM follow-ups and structured daily outreach habits.",
+          "priceTagRoman": "Rozana follow-ups aur structured client tracking ki aadat zaroori hai.",
+          "outperformEn": "Clients stay long-term because they feel genuinely heard and guided.",
+          "outperformRoman": "Clients aapke saath lambe arsay rehte hain kyunke aap unhein sahi mashwara dete hain.",
+          "timelineEn": "2-3 months to stable remote role or agency partnership",
+          "timelineRoman": "2 se 3 maah mein stable remote role ya agency partnership",
+          "scopeEn": "High demand in remote customer success, B2B outreach, and local consultancies.",
+          "scopeRoman": "Remote customer success aur B2B outreach mein zabardast growth."
+        }
+      ],
+      "PERSONAL_BRAND": [
+        {
+          "title": "Personal Branding & Video Authority Strategist",
+          "match": "92%",
+          "whyFitsEn": "Harnesses your voice, influence, and storytelling to build digital trust at scale.",
+          "whyFitsRoman": "Aapki awaaz, storytelling aur influence ko digital authority mein badalta hai.",
+          "priceTagEn": "Requires showing up consistently on camera or behind scripts without fear of judgment.",
+          "priceTagRoman": "Logon ki baaton ka dar chhor kar musalsal content publish karne ki himmat mangta hai.",
+          "outperformEn": "You communicate with warmth and conviction that audiences naturally trust.",
+          "outperformRoman": "Aapki baat mein asli asar hai jis par log qudrati taur par bharosa karte hain.",
+          "timelineEn": "2-3.5 months to creator management / brand retainers",
+          "timelineRoman": "2 se 3.5 maah mein creators ya founders ke saath retainers",
+          "scopeEn": "Doctors, founders, educators, and creators across Pakistan hire brand managers.",
+          "scopeRoman": "Doctors, coaches, founders aur brands apni personal branding manage karwane ke liye hire karte hain."
+        },
+        {
+          "title": "YouTube Automation & Faceless Channel Producer",
+          "match": "86%",
+          "whyFitsEn": "Lets you build scalable media assets from home with clear weekly production cycles.",
+          "whyFitsRoman": "Ghar baithay scalable media assets aur content channels build karne ka mauqa deta hai.",
+          "priceTagEn": "Needs patience during the first 60-90 days before compounding views and revenue kick in.",
+          "priceTagRoman": "Shuru ke 60-90 din lagatar mehnat aur sabr mangta hai.",
+          "outperformEn": "You combine hook psychology with structured audience research.",
+          "outperformRoman": "Aap audience ki psychology aur hook writing ko behtar samajhte hain.",
+          "timelineEn": "2.5-4 months via client channel services + asset growth",
+          "timelineRoman": "2.5 se 4 maah mein client channel services aur apna asset",
+          "scopeEn": "Strong global freelance demand for script, hook, and channel management.",
+          "scopeRoman": "Script writing, hook strategy aur channel management ki global demand."
+        }
+      ],
+      "DIGITAL_INCOME": [
+        {
+          "title": "SEO, Content Growth & Affiliate Asset Strategist",
+          "match": "92%",
+          "whyFitsEn": "Rewards deep research, structured thinking, and compounding traffic assets.",
+          "whyFitsRoman": "Aapki research aur analytical soch ko compounding digital assets mein badalta hai.",
+          "priceTagEn": "Requires steady consistency over 8-12 weeks before search/content momentum compounds.",
+          "priceTagRoman": "8 se 12 haftay musalsal kaam aur analysis ki aadat zaroori hai.",
+          "outperformEn": "You investigate what actually converts rather than chasing random viral trends.",
+          "outperformRoman": "Aap sirf trends ke peechay bhagne ke bajaye asal search intent aur conversion samajhte hain.",
+          "timelineEn": "2-3.5 months via client SEO/content + asset monetization",
+          "timelineRoman": "2 se 3.5 maah mein SEO/content client work aur digital income",
+          "scopeEn": "Evergreen global demand across SaaS, blogs, e-commerce, and affiliate networks.",
+          "scopeRoman": "Global websites, e-commerce aur affiliate networks mein hamesha rehne wali demand."
+        },
+        {
+          "title": "Digital Marketing & Audience Monetization Specialist",
+          "match": "87%",
+          "whyFitsEn": "Turns research and written/digital expression into measurable traffic and sales.",
+          "whyFitsRoman": "Research aur content strategy ko measurable traffic aur leads mein badalta hai.",
+          "priceTagEn": "Demands disciplined tracking of CTR, conversions, and weekly publishing.",
+          "priceTagRoman": "Weekly publishing aur data metrics check karne ki discipline chahiye.",
+          "outperformEn": "You pair analytical clarity with persuasive messaging.",
+          "outperformRoman": "Aap data clarity aur behtareen messaging dono ko saath le kar chalte hain.",
+          "timelineEn": "2.5-4 months to steady remote income",
+          "timelineRoman": "2.5 se 4 maah mein steady remote kamai",
+          "scopeEn": "High versatility across agencies, remote teams, and independent projects.",
+          "scopeRoman": "Agencies, remote teams aur independent projects mein wasee gunjaish."
+        }
+      ],
+      "FREELANCING_LAUNCH": [
+        {
+          "title": "Structured Freelance Service Specialist (Fiverr / Upwork)",
+          "match": "94%",
+          "whyFitsEn": "Provides clear milestones, mentorship accountability, and direct international earning.",
+          "whyFitsRoman": "Wazeh milestones, mentor ki nigrani aur direct international clients se kamai ka saaf raasta.",
+          "priceTagEn": "Requires daily proposal/outreach discipline even before the first 5-star review lands.",
+          "priceTagRoman": "Pehla review milne tak rozana outreach aur proposals bhejne ka hosla chahiye.",
+          "outperformEn": "You package one clear problem-solving skill instead of competing as a generic generalist.",
+          "outperformRoman": "Aap ek focused skill ko sahi package karke pitch karenge jabke zyada log random gigs banate hain.",
+          "timelineEn": "6-10 weeks to first paid international or local freelance order",
+          "timelineRoman": "6 se 10 hafton mein pehla paid freelance order",
+          "scopeEn": "Direct USD/PKR earning potential from home across Pakistan.",
+          "scopeRoman": "Ghar baithay USD aur PKR mein independent kamai ka sab se practical rasta."
+        },
+        {
+          "title": "Client Acquisition & Boutique Outreach Coordinator",
+          "match": "88%",
+          "whyFitsEn": "Turns structured communication and follow-up systems into reliable client pipelines.",
+          "whyFitsRoman": "Structured follow-ups aur saaf communication se regular client pipeline banata hai.",
+          "priceTagEn": "Needs steady daily outreach blocks and calm handling of silent prospects.",
+          "priceTagRoman": "Rozana outreach time block aur silent clients se ghabraye baghair follow-up.",
+          "outperformEn": "Your step-by-step reliability makes international clients trust you quickly.",
+          "outperformRoman": "Aapki reliability aur waqt ki pabandi international clients ka bharosa jeet leti hai.",
+          "timelineEn": "2-3 months to steady monthly income",
+          "timelineRoman": "2 se 3 maah mein steady monthly income",
+          "scopeEn": "Needed by every digital freelancer, agency, and remote founder.",
+          "scopeRoman": "Har digital agency aur remote founder ko client coordinators ki zaroorat hoti hai."
+        }
+      ]
+    },
+    "mobile_only": {
+      "DIGITAL_GROWTH": [
+        {
+          "title": "Performance Marketing & Paid Ads Strategist",
+          "match": "94%",
+          "whyFitsEn": "Matches your Enterprising drive and strategic persuasion instincts without forcing passive desk work.",
+          "whyFitsRoman": "Aapki enterprising soch aur logon ko qail karne ki qudrat se bilkul match karta hai.",
+          "priceTagEn": "Requires daily campaign metric tracking and testing budgets calmly when ads fluctuate.",
+          "priceTagRoman": "Rozana ad metrics dekhna aur campaign test karne ka sabr mangta hai.",
+          "outperformEn": "You combine business psychology with clear conversion targets rather than guessing blindly.",
+          "outperformRoman": "Aap sirf design nahi balke business psychology aur sales results par focus karte hain.",
+          "timelineEn": "2-3.5 months to initial client retainers",
+          "timelineRoman": "2 se 3.5 maah mein pehla paid client retainer",
+          "scopeEn": "High demand across Pakistani SMEs, clinics, real estate & international DTC brands.",
+          "scopeRoman": "Pakistan ke local businesses, clinics, brands aur international clients mein zabardast demand."
+        },
+        {
+          "title": "Brand Positioning & Funnel Growth Consultant",
+          "match": "89%",
+          "whyFitsEn": "Lets you architect complete customer journeys and lead systems using big-picture thinking.",
+          "whyFitsRoman": "Big-picture soch aur complete marketing funnel banane ki salahiyat ko ujaagar karta hai.",
+          "priceTagEn": "Demands clear client communication and weekly accountability on lead quality.",
+          "priceTagRoman": "Client ko clear strategy samjhana aur weekly results dikhana zaroori hota hai.",
+          "outperformEn": "Most freelancers sell isolated posts; you solve full revenue bottlenecks.",
+          "outperformRoman": "Aam freelancers sirf posts banate hain; aap poora revenue system solve karenge.",
+          "timelineEn": "3-4 months to steady monthly retainers",
+          "timelineRoman": "3 se 4 maah mein steady monthly retainers",
+          "scopeEn": "Strong fit for LinkedIn outreach, local agencies, and service-based micro-agencies.",
+          "scopeRoman": "LinkedIn high-ticket clients aur apni micro-agency launch karne ke liye behtareen."
+        }
+      ],
+      "CREATIVE_MEDIA": [
+        {
+          "title": "Short-Form Viral Content & Mobile Reels Strategist",
+          "match": "93%",
+          "whyFitsEn": "Channels your expressive creativity and visual instinct into high-retention digital storytelling.",
+          "whyFitsRoman": "Aapki qudrati creativity aur visual expression ko high-demand market skill mein badalta hai.",
+          "priceTagEn": "Requires shipping creative work consistently even when perfectionism tempts you to delay.",
+          "priceTagRoman": "Perfectionism chhor kar waqt par regular reels aur designs deliver karna zaroori hai.",
+          "outperformEn": "You bring emotional resonance and authentic hooks rather than generic templates.",
+          "outperformRoman": "Aapke kaam mein asli kahani aur audience hook hota hai, sirf copy-paste templates nahi.",
+          "timelineEn": "6-12 weeks to first creator/brand retainers",
+          "timelineRoman": "6 se 12 hafton mein pehle creators ya brands ke saath paid kaam",
+          "scopeEn": "Every Pakistani brand, coach, and e-commerce store needs Reels, Shorts & visual storytelling.",
+          "scopeRoman": "Har Pakistani brand, YouTuber aur business ko aaj short-form video aur creative direction chahiye."
+        },
+        {
+          "title": "AI-Assisted Visual Brand Identity & Social Media Designer",
+          "match": "87%",
+          "whyFitsEn": "Blends visual aesthetics with AI speed so you produce agency-grade output efficiently.",
+          "whyFitsRoman": "Visual design aur AI tools ke mel se aap kam waqt mein agency-level kaam kar sakte hain.",
+          "priceTagEn": "Involves handling client revisions gracefully without taking feedback personally.",
+          "priceTagRoman": "Client ke feedback ya changes ko dil par liye baghair professional tareeqay se handle karna.",
+          "outperformEn": "Your eye for visual hierarchy and mood pairs naturally with modern AI workflows.",
+          "outperformRoman": "Aapka visual taste aur AI workflows ka combination aapko baqi designers se tez banata hai.",
+          "timelineEn": "2.5-3.5 months to consistent freelance income",
+          "timelineRoman": "2.5 se 3.5 maah mein regular freelance earning",
+          "scopeEn": "Strong demand on Fiverr, Upwork, and local digital agencies.",
+          "scopeRoman": "Fiverr, Upwork aur local digital agencies mein musalsal kaam."
+        }
+      ],
+      "AI_AUTOMATION": [
+        {
+          "title": "AI Productivity & Business Workflow Automation Specialist",
+          "match": "94%",
+          "whyFitsEn": "Fits your investigative problem-solving mind that loves building smart systems over repetitive labor.",
+          "whyFitsRoman": "Aapke tehqeeqi aur analytical dimagh ke mutabiq hai jo smart systems banana pasand karta hai.",
+          "priceTagEn": "Requires patience to debug workflows and translate technical tools into simple business value.",
+          "priceTagRoman": "Workflows test karne aur client ko asaan alfaaz mein ROI samjhanay ka sabr chahiye.",
+          "outperformEn": "Businesses are desperate for someone who connects AI tools directly to time and cost savings.",
+          "outperformRoman": "Aaj har business ko aisa expert chahiye jo AI tools se unka waqt aur paisa bachaye.",
+          "timelineEn": "2-3.5 months to first automation setup contracts",
+          "timelineRoman": "2 se 3.5 maah mein pehle automation projects",
+          "scopeEn": "Fastest-growing remote & global freelance category with low competition in Pakistan.",
+          "scopeRoman": "Pakistan aur global market mein sab se tezi se barhne wali high-ticket skill."
+        },
+        {
+          "title": "AI Marketing & Lead-System Implementer",
+          "match": "88%",
+          "whyFitsEn": "Combines logical systems with automated client outreach and chatbot lead capture.",
+          "whyFitsRoman": "Logical systems aur automated lead generation ka behtareen sangam hai.",
+          "priceTagEn": "Needs clean documentation and reliable follow-through across multi-step setups.",
+          "priceTagRoman": "Har step ko saaf tareeqay se document aur test karne ki aadat zaroori hai.",
+          "outperformEn": "You bridge technical curiosity with real-world revenue workflows.",
+          "outperformRoman": "Aap sirf AI chat nahi chalate balke business ke liye lead systems build karte hain.",
+          "timelineEn": "2.5-4 months to recurring retainers",
+          "timelineRoman": "2.5 se 4 maah mein monthly retainers",
+          "scopeEn": "High ROI for real estate, clinics, coaching institutes, and global agencies.",
+          "scopeRoman": "Clinics, institutes, real estate aur international agencies mein zabardast scope."
+        }
+      ],
+      "WEB_ECOMMERCE": [
+        {
+          "title": "E-Commerce Store Architect & Conversion Builder",
+          "match": "92%",
+          "whyFitsEn": "Aligns with structured system-building and commercial product execution.",
+          "whyFitsRoman": "Structured nizam banane aur online store ko profit mein laane ki soch se match karta hai.",
+          "priceTagEn": "Requires methodical testing of store speed, product listings, and COD order confirmation.",
+          "priceTagRoman": "Store setup, product research aur COD order confirmation ko bariki se manage karna hota hai.",
+          "outperformEn": "You focus on store conversion and clean UX rather than just installing themes.",
+          "outperformRoman": "Aap sirf theme install nahi karte balke store ki sales conversion par kaam karte hain.",
+          "timelineEn": "2.5-4 months to client store builds or your own lean store",
+          "timelineRoman": "2.5 se 4 maah mein client stores ya apna lean e-commerce launch",
+          "scopeEn": "Booming demand across Pakistani COD brands and international Shopify clients.",
+          "scopeRoman": "Pakistan ke COD brands aur international Shopify clients mein bari demand."
+        },
+        {
+          "title": "WordPress & Digital Product Systems Specialist",
+          "match": "86%",
+          "whyFitsEn": "Gives you repeatable procedures and tangible deliverables every week.",
+          "whyFitsRoman": "Clear step-by-step tareeqay aur har haftay nazar aanay wala practical kaam deta hai.",
+          "priceTagEn": "Demands attention to client revisions, backups, and clear milestone tracking.",
+          "priceTagRoman": "Client ke revisions aur backups ko disciplined tareeqay se handle karna zaroori hai.",
+          "outperformEn": "Your methodical approach prevents broken layouts and scope creep.",
+          "outperformRoman": "Aapka structured andaaz projects ko waqt par aur saaf mukammal karta hai.",
+          "timelineEn": "2-3.5 months to initial freelance orders",
+          "timelineRoman": "2 se 3.5 maah mein pehle freelance projects",
+          "scopeEn": "Steady global and local demand for business websites and landing pages.",
+          "scopeRoman": "Business websites aur landing pages ki har shehar aur global market mein demand."
+        }
+      ],
+      "SALES_NLP": [
+        {
+          "title": "High-Ticket Client Closing & Business Communication Specialist",
+          "match": "95%",
+          "whyFitsEn": "Direct match for your persuasive voice, human empathy, and ability to build trust fast.",
+          "whyFitsRoman": "Aapki guftagu, insani samajh aur logon ka aetamad jeetne ki qudrat se 100% match karta hai.",
+          "priceTagEn": "Requires handling rejection calmly without tying self-worth to every \"no\".",
+          "priceTagRoman": "Client ki \"na\" ya tanqeed ko dil par liye baghair aglay prospect par focus rakhna.",
+          "outperformEn": "Technical people struggle to sell; your NLP & communication edge makes you indispensable.",
+          "outperformRoman": "Technical log bechna nahi jaante; aapki communication aur sales psychology aapko sab se aagay rakhti hai.",
+          "timelineEn": "4-8 weeks to commission/retainer opportunities (works seamlessly even on mobile)",
+          "timelineRoman": "4 se 8 hafton mein commission ya retainer income (mobile se bhi mumkin)",
+          "scopeEn": "Every software house, agency, and digital business in Pakistan needs skilled closers & client managers.",
+          "scopeRoman": "Har Pakistani software house, agency aur online brand ko expert client closers chahiye."
+        },
+        {
+          "title": "Consultative Account Manager & Negotiation Strategist",
+          "match": "89%",
+          "whyFitsEn": "Turns your conflict-resolution and verbal persuasion strengths into steady retainers.",
+          "whyFitsRoman": "Masail sun kar hal pesh karne aur negotiation karne ki taqat ko steady kamai mein badalta hai.",
+          "priceTagEn": "Needs consistent CRM follow-ups and structured daily outreach habits.",
+          "priceTagRoman": "Rozana follow-ups aur structured client tracking ki aadat zaroori hai.",
+          "outperformEn": "Clients stay long-term because they feel genuinely heard and guided.",
+          "outperformRoman": "Clients aapke saath lambe arsay rehte hain kyunke aap unhein sahi mashwara dete hain.",
+          "timelineEn": "2-3 months to stable remote role or agency partnership",
+          "timelineRoman": "2 se 3 maah mein stable remote role ya agency partnership",
+          "scopeEn": "High demand in remote customer success, B2B outreach, and local consultancies.",
+          "scopeRoman": "Remote customer success aur B2B outreach mein zabardast growth."
+        }
+      ],
+      "PERSONAL_BRAND": [
+        {
+          "title": "Personal Branding & Video Authority Strategist",
+          "match": "92%",
+          "whyFitsEn": "Harnesses your voice, influence, and storytelling to build digital trust at scale.",
+          "whyFitsRoman": "Aapki awaaz, storytelling aur influence ko digital authority mein badalta hai.",
+          "priceTagEn": "Requires showing up consistently on camera or behind scripts without fear of judgment.",
+          "priceTagRoman": "Logon ki baaton ka dar chhor kar musalsal content publish karne ki himmat mangta hai.",
+          "outperformEn": "You communicate with warmth and conviction that audiences naturally trust.",
+          "outperformRoman": "Aapki baat mein asli asar hai jis par log qudrati taur par bharosa karte hain.",
+          "timelineEn": "2-3.5 months to creator management / brand retainers",
+          "timelineRoman": "2 se 3.5 maah mein creators ya founders ke saath retainers",
+          "scopeEn": "Doctors, founders, educators, and creators across Pakistan hire brand managers.",
+          "scopeRoman": "Doctors, coaches, founders aur brands apni personal branding manage karwane ke liye hire karte hain."
+        },
+        {
+          "title": "YouTube Automation & Faceless Channel Producer",
+          "match": "86%",
+          "whyFitsEn": "Lets you build scalable media assets from home with clear weekly production cycles.",
+          "whyFitsRoman": "Ghar baithay scalable media assets aur content channels build karne ka mauqa deta hai.",
+          "priceTagEn": "Needs patience during the first 60-90 days before compounding views and revenue kick in.",
+          "priceTagRoman": "Shuru ke 60-90 din lagatar mehnat aur sabr mangta hai.",
+          "outperformEn": "You combine hook psychology with structured audience research.",
+          "outperformRoman": "Aap audience ki psychology aur hook writing ko behtar samajhte hain.",
+          "timelineEn": "2.5-4 months via client channel services + asset growth",
+          "timelineRoman": "2.5 se 4 maah mein client channel services aur apna asset",
+          "scopeEn": "Strong global freelance demand for script, hook, and channel management.",
+          "scopeRoman": "Script writing, hook strategy aur channel management ki global demand."
+        }
+      ],
+      "DIGITAL_INCOME": [
+        {
+          "title": "SEO, Content Growth & Affiliate Asset Strategist",
+          "match": "92%",
+          "whyFitsEn": "Rewards deep research, structured thinking, and compounding traffic assets.",
+          "whyFitsRoman": "Aapki research aur analytical soch ko compounding digital assets mein badalta hai.",
+          "priceTagEn": "Requires steady consistency over 8-12 weeks before search/content momentum compounds.",
+          "priceTagRoman": "8 se 12 haftay musalsal kaam aur analysis ki aadat zaroori hai.",
+          "outperformEn": "You investigate what actually converts rather than chasing random viral trends.",
+          "outperformRoman": "Aap sirf trends ke peechay bhagne ke bajaye asal search intent aur conversion samajhte hain.",
+          "timelineEn": "2-3.5 months via client SEO/content + asset monetization",
+          "timelineRoman": "2 se 3.5 maah mein SEO/content client work aur digital income",
+          "scopeEn": "Evergreen global demand across SaaS, blogs, e-commerce, and affiliate networks.",
+          "scopeRoman": "Global websites, e-commerce aur affiliate networks mein hamesha rehne wali demand."
+        },
+        {
+          "title": "Digital Marketing & Audience Monetization Specialist",
+          "match": "87%",
+          "whyFitsEn": "Turns research and written/digital expression into measurable traffic and sales.",
+          "whyFitsRoman": "Research aur content strategy ko measurable traffic aur leads mein badalta hai.",
+          "priceTagEn": "Demands disciplined tracking of CTR, conversions, and weekly publishing.",
+          "priceTagRoman": "Weekly publishing aur data metrics check karne ki discipline chahiye.",
+          "outperformEn": "You pair analytical clarity with persuasive messaging.",
+          "outperformRoman": "Aap data clarity aur behtareen messaging dono ko saath le kar chalte hain.",
+          "timelineEn": "2.5-4 months to steady remote income",
+          "timelineRoman": "2.5 se 4 maah mein steady remote kamai",
+          "scopeEn": "High versatility across agencies, remote teams, and independent projects.",
+          "scopeRoman": "Agencies, remote teams aur independent projects mein wasee gunjaish."
+        }
+      ],
+      "FREELANCING_LAUNCH": [
+        {
+          "title": "Structured Freelance Service Specialist (Fiverr / Upwork)",
+          "match": "94%",
+          "whyFitsEn": "Provides clear milestones, mentorship accountability, and direct international earning.",
+          "whyFitsRoman": "Wazeh milestones, mentor ki nigrani aur direct international clients se kamai ka saaf raasta.",
+          "priceTagEn": "Requires daily proposal/outreach discipline even before the first 5-star review lands.",
+          "priceTagRoman": "Pehla review milne tak rozana outreach aur proposals bhejne ka hosla chahiye.",
+          "outperformEn": "You package one clear problem-solving skill instead of competing as a generic generalist.",
+          "outperformRoman": "Aap ek focused skill ko sahi package karke pitch karenge jabke zyada log random gigs banate hain.",
+          "timelineEn": "6-10 weeks to first paid international or local freelance order",
+          "timelineRoman": "6 se 10 hafton mein pehla paid freelance order",
+          "scopeEn": "Direct USD/PKR earning potential from home across Pakistan.",
+          "scopeRoman": "Ghar baithay USD aur PKR mein independent kamai ka sab se practical rasta."
+        },
+        {
+          "title": "Client Acquisition & Boutique Outreach Coordinator",
+          "match": "88%",
+          "whyFitsEn": "Turns structured communication and follow-up systems into reliable client pipelines.",
+          "whyFitsRoman": "Structured follow-ups aur saaf communication se regular client pipeline banata hai.",
+          "priceTagEn": "Needs steady daily outreach blocks and calm handling of silent prospects.",
+          "priceTagRoman": "Rozana outreach time block aur silent clients se ghabraye baghair follow-up.",
+          "outperformEn": "Your step-by-step reliability makes international clients trust you quickly.",
+          "outperformRoman": "Aapki reliability aur waqt ki pabandi international clients ka bharosa jeet leti hai.",
+          "timelineEn": "2-3 months to steady monthly income",
+          "timelineRoman": "2 se 3 maah mein steady monthly income",
+          "scopeEn": "Needed by every digital freelancer, agency, and remote founder.",
+          "scopeRoman": "Har digital agency aur remote founder ko client coordinators ki zaroorat hoti hai."
+        }
+      ]
+    }
+  }
+}

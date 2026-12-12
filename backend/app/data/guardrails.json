@@ -1,0 +1,116 @@
+{
+  "categories": {
+    "CATEGORY_1_BEGINNER": {
+      "label": "New Student / Zero-to-One",
+      "cta": "Book the 1-on-1 Basic Skill & Starter Session so your device, time and first path can be mapped clearly.",
+      "pathway_fit_en": "Use only after one practical skill and one buyer conversation exist.",
+      "pathway_fit_roman": "Pehle ek amli skill aur ek buyer conversation ke baad hi sochein.",
+      "feasibility_extra": "foundation before scale",
+      "anti_fit": [
+        "Advanced agency or executive programmes before one sellable skill exists",
+        "Buying more courses instead of talking to real buyers",
+        "Multi-year degrees with no practical earning layer"
+      ]
+    },
+    "CATEGORY_2_STUCK_HUSTLER": {
+      "label": "Has Skill, Low Income or Stuck Execution",
+      "cta": "Book the Online Business & Sales Session so your current offer, positioning and closing can be diagnosed before the 12-Session Training Track.",
+      "pathway_fit_en": "Use your existing skill first; a new academic path is not the bottleneck.",
+      "pathway_fit_roman": "Pehle maujooda skill bechein; naya academic raasta bottleneck nahi.",
+      "feasibility_extra": "positioning and closing before new skills",
+      "anti_fit": [
+        "Learning another skill as a way to avoid selling the current one",
+        "Random new business ideas before the current offer is positioned",
+        "Unpaid internships when income is already urgent"
+      ]
+    },
+    "CATEGORY_3_BUSINESS_OWNER_PIVOT": {
+      "label": "Running Business or Team, Wants Change or Better Results",
+      "cta": "Book a Business Counseling Session as a high-impact decision audit before you change the business model.",
+      "pathway_fit_en": "Use only if it directly upgrades the current business model.",
+      "pathway_fit_roman": "Sirf tab jab yeh maujooda business model ko upgrade kare.",
+      "feasibility_extra": "model audit before a pivot",
+      "anti_fit": [
+        "Abandoning the current business before auditing the operating model",
+        "Starting from zero and ignoring existing customers or team",
+        "Competing on price alone and eroding margin"
+      ]
+    }
+  },
+  "banned_phrases": [
+    "guaranteed income",
+    "guaranteed job",
+    "100% guaranteed",
+    "risk-free",
+    "get rich quick",
+    "overnight success"
+  ],
+  "safe_replacements": {
+    "guaranteed income": "a realistic income path",
+    "guaranteed job": "job-readiness support",
+    "100% guaranteed": "outcome-focused",
+    "risk-free": "low-risk",
+    "get rich quick": "steady long-term growth",
+    "overnight success": "gradual progress"
+  },
+  "guarantee_patterns": [
+    "\\bguaranteed\\s+(?:income|job|success|results?|returns?)\\b",
+    "100\\s*%\\s*(?:guarantee|guaranteed|success|income)",
+    "risk[- ]free\\s+(?:income|returns?|profit)",
+    "get\\s+rich\\s+quick"
+  ],
+  "limits": {
+    "max_deals": 3,
+    "max_test_budget_ratio": 0.1,
+    "min_test_budget_pkr": 1500,
+    "max_burn_ratio": 0.35
+  },
+  "dedicated_professions": [
+    "mbbs",
+    "medical",
+    "doctor",
+    "engineering",
+    "engineer",
+    "lawyer",
+    "llb",
+    "pharm",
+    "nursing",
+    "ca",
+    "acca",
+    "css",
+    "pms"
+  ],
+  "pc_only_markers": [
+    "3d animation",
+    "unity",
+    "game development",
+    "blender",
+    "unreal"
+  ],
+  "idea_defaults": {
+    "unit_economics": {
+      "sellingPricePkr": "PKR 3,500",
+      "unitCostPkr": "PKR 1,750",
+      "grossMarginPercent": "50%",
+      "targetCacPkr": "PKR 450",
+      "preOrderStructure": "50% Advance / WhatsApp Confirmed Deposit before fulfillment"
+    },
+    "unit_economics_roman": {
+      "sellingPricePkr": "PKR 3,500",
+      "unitCostPkr": "PKR 1,750",
+      "grossMarginPercent": "50%",
+      "targetCacPkr": "PKR 450",
+      "preOrderStructure": "50% Advance ya WhatsApp Confirmed Order ke baad tayari"
+    },
+    "verified_badge": "Verified by Smart Learning",
+    "duration_badge_en": "1-4 Months Practical Track",
+    "duration_badge_roman": "1-4 Mahinay Practical Track",
+    "certificate_badge_en": "Verified Smart Learning Certificate",
+    "certificate_badge_roman": "Smart Learning Verified Certificate",
+    "certificate_note": "Verified Certificate by Smart Learning · SV-VIP Scholarship Eligible",
+    "experiment_title_en": "14-Day Zero-Inventory Pre-Order Smoke Test",
+    "experiment_title_roman": "14-Day Zero-Inventory Pre-Order Validation Test",
+    "simulator_note_en": "Keeping fixed overheads lean and validating via <=10% test capital more than doubles your capital survival half-life.",
+    "simulator_note_roman": "Fixed kharchay band rakhne aur <=10% test capital se shuru karne par aapke sarmaye ki survival umar dugni se zyada ho jati hai."
+  }
+}

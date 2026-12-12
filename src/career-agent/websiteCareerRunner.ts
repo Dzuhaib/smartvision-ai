@@ -32,6 +32,10 @@ import {
   type WebsiteModuleSummary,
 } from './smartVisionWebsiteAdapter';
 import { renderCareerReportHtml } from './careerReportHtmlRenderer';
+import {
+  extractCareerFullReportBundle,
+  fetchCareerReport,
+} from '../services/careerAgentClient';
 import { getSupabaseConfigSync } from '../services/telemetryStore';
 import {
   DEFAULT_SUPABASE_URL,
@@ -874,6 +878,47 @@ export async function generateWebsiteCareerDiagnostic(
   });
 
   const isEn = isEnglishLang(params.preferredLanguage);
+
+  // Tier 0: Python career backend (authoritative FullCareerDiagnosticReport).
+  try {
+    const pythonPayload = await fetchCareerReport(rawAnswers, {
+      userName,
+      city,
+      sessionId,
+      preferredLanguage: isEn ? 'english' : 'roman_urdu',
+      useLlm: false,
+      timeoutMs: 20000,
+    });
+    const bundle = extractCareerFullReportBundle(pythonPayload, isEn);
+    if (bundle) {
+      const generatedAt = new Date().toISOString();
+      params.onProgress?.({
+        stage: 3,
+        message: 'Phase 3/3: Compiling Your Career Blueprint...',
+      });
+      return {
+        dossier: deterministic.dossier,
+        fullReport: bundle.fullReport,
+        fullReportRomanUrdu: bundle.fullReportRomanUrdu,
+        fullReportEnglish: bundle.fullReportEnglish,
+        printableHtml: renderCareerReportHtml(bundle.fullReport, {
+          userName,
+          city,
+          sessionId,
+          generatedAt,
+        }),
+        websiteModules: mapReportToWebsiteModules(
+          bundle.fullReport,
+          deterministic.dossier
+        ),
+        usedLiveApi: true,
+        generationSource: 'live_3_agent_ai',
+        generatedAt,
+      };
+    }
+  } catch {
+    // Fall through to Supabase edge / deterministic engine.
+  }
 
   try {
     // Tier 1: Supabase Edge Function (career-diagnostic-agent) with Groq -> Gemini -> OpenRouter

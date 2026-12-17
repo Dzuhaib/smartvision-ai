@@ -2666,7 +2666,9 @@ export const telemetryStore = {
       | 'Parents Brief Copied'
       | 'WhatsApp Summary Shared'
       | '4-Page Career Blueprint PDF'
-      | 'Offline Career HTML Report',
+      | 'Offline Career HTML Report'
+      | 'Career Dossier PDF'
+      | 'Idea Validation Dossier PDF',
     language: Language
   ): Promise<void> {
     const student = getOrCreateActiveStudentSync(language);

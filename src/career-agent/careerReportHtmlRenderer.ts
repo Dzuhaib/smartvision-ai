@@ -1137,7 +1137,7 @@ function renderPage4(
   // Earning Milestone & AI Reality (Track-Aware Milestone Header)
   const milestoneHeading = isFounder
     ? '🎯 90-Day Revenue & Scaling Milestone'
-    : '🎯 First $100/Month Milestone';
+    : '🎯 First Stable Earning Milestone';
 
   const milestoneHtml = `
     <div class="section-card" style="background: #C7D2FE; border-color: #FCD34D;">

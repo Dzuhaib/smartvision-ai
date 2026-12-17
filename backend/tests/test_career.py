@@ -203,10 +203,17 @@ def test_career_analyze_endpoint_returns_full_report_shapes():
     assert expected_pages <= set(body["fullReportRomanUrdu"])
     assert body["fullReport"]["language"] == "roman_urdu"
     assert body["fullReportEnglish"]["language"] == "roman_urdu"
-    assert (
-        len(body["fullReportEnglish"]["page_3_career_fit_vs_mismatch"]["top_3_careers"])
-        == 3
-    )
+    fit = body["fullReportEnglish"]["page_3_career_fit_vs_mismatch"]["top_3_careers"]
+    assert len(fit) >= 3
+    reconsider = body["fullReportEnglish"]["page_3_career_fit_vs_mismatch"].get("careers_to_reconsider") or []
+    assert len(reconsider) >= 3
+    scores = [int(str(c["match_percentage"]).rstrip("%")) for c in fit]
+    assert scores == sorted(scores, reverse=True)
+    assert [c["rank"] for c in fit] == list(range(1, len(fit) + 1))
+    assert len({tuple(c["evidence_supporting"]) for c in fit}) >= 2
+    resource = body["fullReportEnglish"]["resource_profile"]
+    assert resource["primary_device"] in {"smartphone", "laptop_or_pc", "mixed", "unknown"}
+    assert "Unknown fields are not treated as proof of limited access." in resource["notes"]
     revelation = body["fullReportEnglish"]["master_revelation_five_parts"]
     assert set(revelation) == {
         "part_1_deep_psychological_mirror",
@@ -412,7 +419,8 @@ def test_idea_guardrails_cap_budget_and_limit_deals():
     apply_idea_guardrails(result)
 
     module = result["ideaReport"]["english"]
-    assert module["module6"]["maxTestBudgetPkr"] == "PKR 10,000 (<=10% of capital)"
+    assert "PKR" not in module["module6"]["maxTestBudgetPkr"]
+    assert "10,000 (<=10% of capital)" in module["module6"]["maxTestBudgetPkr"]
     assert len(module["module8"]["deals"]) == 3
     assert "budget_cap" in result["guardrails"]["applied"]
     assert "deal_limit" in result["guardrails"]["applied"]

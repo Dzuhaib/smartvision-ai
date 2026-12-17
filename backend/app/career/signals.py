@@ -347,14 +347,69 @@ def _reframe(raw: str) -> str:
     return "Name the fear. Shrink it to a 48-hour micro-step. Action dissolves anxiety."
 
 
+def _answer_status(answer: dict[str, Any] | None) -> str:
+    if not isinstance(answer, dict):
+        return "missing"
+    has = bool(str(answer.get("selectedOption") or "").strip() or str(answer.get("answerText") or "").strip() or str(answer.get("textResponse") or "").strip())
+    return "answered" if has else "missing"
+
+def compute_resource_profile(assessment: dict[str, Any]) -> dict[str, Any]:
+    answers = assessment.get("answers") or {}
+    q24 = _selected(answers, "Q24")
+    q24_text = _text(answers, "Q24").lower()
+    q23 = _selected(answers, "Q23")
+    q8 = _text(answers, "Q08").lower()
+    q16 = _text(answers, "Q16").lower()
+    combined = f"{q24_text} {q8} {q16}"
+    has_mobile = any(w in combined for w in ["mobile", "phone", "smartphone", "android", "iphone"])
+    has_laptop = any(w in combined for w in ["laptop", "pc", "computer", "desktop"])
+    shared = any(w in combined for w in ["shared", "family laptop", "borrow", "brother", "sister", "kabhi", "share"])
+    own = any(w in combined for w in ["own", "mera laptop", "meri laptop", "my laptop", "my pc", "personal laptop"])
+    internet = True if any(w in combined for w in ["internet", "wifi", "wi-fi", "data", "4g", "5g"]) else None
+    primary = "unknown"
+    laptop_access = None
+    device_ownership = "unknown"
+    laptop_access_type = "unknown"
+    if q24 in {"B","C"}:
+        primary = "smartphone"
+        laptop_access = True if has_laptop else False
+        device_ownership = "shared" if shared else "unknown"
+        laptop_access_type = "shared" if shared and has_laptop else ("none" if not has_laptop else "unknown")
+    elif q24 == "A":
+        primary = "laptop_or_pc" if (has_laptop or not has_mobile) else "mixed"
+        laptop_access = True
+        device_ownership = "personal" if own else ("shared" if shared else "unknown")
+        laptop_access_type = "personal" if own else ("shared" if shared else "unknown")
+    elif q24 == "D":
+        primary = "mixed" if (has_mobile and has_laptop) else ("smartphone" if has_mobile else ("laptop_or_pc" if has_laptop else "unknown"))
+        laptop_access = True if has_laptop else (None if not has_laptop else None)
+    if has_mobile and primary == "unknown":
+        primary = "smartphone"
+    return {
+        "device_ownership": device_ownership,
+        "primary_device": primary,
+        "laptop_access": laptop_access,
+        "laptop_access_type": laptop_access_type,
+        "daily_laptop_access_hours": None,
+        "internet_available": internet,
+        "daily_available_hours": {"A": 1.5, "B": 4.0, "C": 6.0}.get(q23),
+        "budget": None,
+        "evidence_questions": [q for q in ["Q24","Q08","Q16"] if _answer_status(answers.get(q))=="answered"],
+        "missing_questions": [q for q in ["Q24"] if _answer_status(answers.get(q))!="answered"],
+        "confidence": "medium" if q24 else "low",
+        "notes": ["Fields are unknown when not explicitly evidenced; no device facts were invented."],
+    }
+
 def compute_hard_constraints(
     assessment: dict[str, Any], bank: dict[str, Any]
 ) -> dict[str, Any]:
     answers = assessment.get("answers", {})
     index = question_index(bank)
+    rp = compute_resource_profile(assessment)
     rule_a = _selected(answers, "Q13") in {"B", "C"}
     rule_b = _selected(answers, "Q21") == "A"
-    rule_c = _selected(answers, "Q24") in {"B", "C"}
+    # Mobile-only only when primary is smartphone AND laptop access is explicitly false.
+    rule_c = rp.get("primary_device") == "smartphone" and rp.get("laptop_access") is False
 
     sources: list[str] = []
     raw_parts: list[str] = []
@@ -412,33 +467,49 @@ def compute_hard_constraints(
             "requiredReframeAngle": _reframe(raw_fear),
         },
         "blockedCareerCategories": blocked,
+        "resourceProfile": rp,
     }
 
-
-def compute_persona(assessment: dict[str, Any], dossier: dict[str, Any]) -> dict[str, str]:
+def compute_persona(assessment: dict[str, Any], dossier: dict[str, Any]) -> dict[str, Any]:
     answers = assessment.get("answers", {})
     q21 = _selected(answers, "Q21")
     q24 = _selected(answers, "Q24")
+    q26 = _text(answers, "Q26").strip()
     q27 = _text(answers, "Q27").lower()
     q20 = _text(answers, "Q20").lower()
     body = f"{q27} {q20}"
 
     persona = "Unemployed_Confused_Youth"
+    evidence = [q for q in ["Q21", "Q24", "Q27", "Q20"] if _answer_status(answers.get(q)) == "answered"]
+    confidence = "medium"
+    limitations: list[str] = []
     if q21 == "A" or any(word in body for word in ("earn", "kamai", "paisa", "support", "expense")):
         persona = "Financially_Pressured_Breadwinner"
-    elif q24 in {"B", "C"} or any(word in body for word in ("home", "ghar", "family", "mobility")):
-        persona = "Homemaker_Mobility_Restricted"
+    elif q24 in {"B", "C"}:
+        # Q24 is environment/device context in this instrument; do NOT infer mobility/family restriction.
+        persona = "Home_Based_Learner"
+        limitations.append("Home/mobile context observed from Q24; mobility/family restriction was NOT inferred.")
+    elif q26 and any(word in q26.lower() for word in ("mobility restricted", "can't travel", "cannot travel", "wheelchair", "ghar se bahar nahi")):
+        persona = "Mobility_Restricted_Home_Based"
+        evidence = ["Q26"]
     elif any(word in body for word in ("build", "scale", "business", "karobar", "entrepreneur", "agency")):
         persona = "Ambitious_Builder"
+    else:
+        confidence = "low"
+    if not q26:
+        limitations.append("Q26 missing/unanswered: no mobility or family restriction inferred.")
 
-    mapping = PERSONA_TONE_MAPPINGS.get(persona, PERSONA_TONE_MAPPINGS["Unemployed_Confused_Youth"])
-    conversion = "Loss_Aversion_Urgency" if q21 == "A" or "fear" in body or "dar" in body else "Aspiration_Freedom"
+    mapping = PERSONA_TONE_MAPPINGS.get(persona) or PERSONA_TONE_MAPPINGS.get("Home_Based_Learner") or PERSONA_TONE_MAPPINGS["Unemployed_Confused_Youth"]
     return {
+        "category": "Structural" if persona in {"Home_Based_Learner","Mobility_Restricted_Home_Based"} else ("Urgent" if persona=="Financially_Pressured_Breadwinner" else "Exploratory"),
         "personaSegment": persona,
-        "toneDirective": mapping["toneDirective"],
-        "conversionTrigger": conversion,
+        "tone": mapping.get("toneDirective", ""),
+        "welcomeLine": "",
+        "conversionTrigger": mapping.get("conversionTrigger", ""),
+        "evidenceQuestions": evidence,
+        "confidence": confidence,
+        "limitations": limitations,
     }
-
 
 def compute_prematch(assessment: dict[str, Any], dossier: dict[str, Any]) -> dict[str, Any]:
     q23 = _selected(assessment.get("answers", {}), "Q23")
@@ -492,9 +563,24 @@ def analyze_assessment(assessment: dict[str, Any], bank: dict[str, Any]) -> dict
         "behavioralTelemetry": telemetry,
         "consistencyAudit": consistency,
         "hardConflictConstraints": constraints,
+        "resourceProfile": constraints.get("resourceProfile"),
         "pakistaniToneAndConversion": tone,
         "smartLearningPreMatch": {},
+        "answerStatus": {
+            str(qid): {
+                "answer_status": _answer_status(ans),
+                "usable_for_analysis": _answer_status(ans) == "answered",
+                "inference_allowed": _answer_status(ans) == "answered",
+            }
+            for qid, ans in answers.items()
+        },
     }
+    if "Q26" not in dossier["answerStatus"]:
+        dossier["answerStatus"]["Q26"] = {
+            "answer_status": "missing",
+            "usable_for_analysis": False,
+            "inference_allowed": False,
+        }
     dossier["smartLearningPreMatch"] = compute_prematch(assessment, dossier)
     dossier["detectedLanguage"] = detect_language(assessment)
 

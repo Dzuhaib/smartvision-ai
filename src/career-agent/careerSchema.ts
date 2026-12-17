@@ -205,6 +205,21 @@ export interface TopCareer {
   why_it_fits_your_soul: string;
   earning_timeline: string;
   pakistani_market_scope: string;
+  score_breakdown?: Record<string, number>;
+  confidence?: string;
+  market_note?: string;
+  service_focus?: string;
+  service_selected?: string;
+  service_selection_basis?: string;
+  platform_note?: string;
+  earning_milestones?: string[];
+  device_feasibility?: string;
+  device_feasibility_note?: string;
+  alignment_score_label?: string;
+  evidence_supporting?: string[];
+  evidence_contradictory?: string[];
+  evidence_missing?: string[];
+  evidence_ids?: string[];
 }
 
 export interface WhatNotToDo {
@@ -213,14 +228,24 @@ export interface WhatNotToDo {
   why_they_drain_you: string;
 }
 
+export interface CareerToReconsider {
+  career_title?: string;
+  why_not_now?: string;
+  when_viable?: string;
+  [key: string]: unknown;
+}
+
 export interface Page3CareerFitVsMismatch {
   top_3_careers: TopCareer[];
   what_not_to_do: WhatNotToDo;
+  careers_to_reconsider?: CareerToReconsider[];
+  answer_audit?: Record<string, unknown>;
 }
 
 export interface IKIGAIAndLearningStrategy {
   missing_ikigai_piece: string;
   drop_off_risk_and_fix: string;
+  skill_gap?: Record<string, unknown>;
 }
 
 export interface MentalBlockBreaker {
@@ -256,6 +281,8 @@ export interface SmartLearningRecommendation {
   why_this_matches_you: string;
   potential_challenges_and_fix: string;
   recommended_next_step: string;
+  course_status?: string;
+  provisional_label?: string;
 }
 
 export interface SixMonthActionPlan {

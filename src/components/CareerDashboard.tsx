@@ -13,6 +13,7 @@ import {
   Loader2,
   Lock,
   Plus,
+  Printer,
   RefreshCw,
   RotateCcw,
   Share2,
@@ -521,7 +522,7 @@ export const CareerDashboard: React.FC<CareerDashboardProps> = ({
         reportLangTab === 'roman'
           ? dualReport.ideaReport?.romanUrdu
           : dualReport.ideaReport?.english;
-      const summary = `Assalam-o-Alaikum! Mera Smart Vision Venture Decision Intelligence Report ready hai:\n• Business Idea: ${ideaBlueprint.ideaTitle}\n• Viability Score: ${ideaModules?.module1.scorePercent ?? ideaBlueprint.viabilityScore}% (${ideaModules?.module1.statusBadge ?? 'AUDITED'})\n• City: ${displayCity}\n• Business Survival IT Arsenal Voucher: ${voucherCode} (PKR ${config.vipDiscountPkr.toLocaleString()} Off)`;
+      const summary = `Assalam-o-Alaikum! Mera Smart Vision Venture Decision Intelligence Report ready hai:\n• Business Idea: ${ideaBlueprint.ideaTitle}\n• Viability Score: ${ideaModules?.module1.scorePercent ?? ideaBlueprint.viabilityScore}% (${ideaModules?.module1.statusBadge ?? 'AUDITED'})\n• City: ${displayCity}\n• Next Step: Smart Learning counseling session se 14-day validation plan.`;
       window.open(
         `https://wa.me/?text=${encodeURIComponent(summary)}`,
         '_blank',
@@ -534,10 +535,7 @@ export const CareerDashboard: React.FC<CareerDashboardProps> = ({
       reportLangTab === 'roman'
         ? dualReport.careerReport?.romanUrdu
         : dualReport.careerReport?.english;
-    const voucherNote = nonItCheck.hide
-      ? ''
-      : `\n• SV-VIP Scholarship Code: ${voucherCode} (PKR ${config.vipDiscountPkr.toLocaleString()} Off)`;
-    const summary = `Assalam-o-Alaikum! Mera Smart Vision Career Decision Intelligence Report ready hai:\n• #1 Primary Track: ${careerModules?.module3.primaryTrackTitle || activeTrack.title} (${careerModules?.module3.primaryMatchPercent || activeTrack.matchPercent}% Fit)\n• City & Device: ${displayCity} · ${resolvedAnswers.device || 'Calibrated'}\n• 2026–2027 Outlook: ${careerModules?.module3.primaryTrajectory2026_2027 || activeTrack.salaryProjection[2]?.localPkr}${voucherNote}`;
+    const summary = `Assalam-o-Alaikum! Mera Smart Vision Career Decision Intelligence Report ready hai:\n• #1 Primary Track: ${careerModules?.module3.primaryTrackTitle || activeTrack.title} (${careerModules?.module3.primaryMatchPercent || activeTrack.matchPercent}% Fit)\n• City & Device: ${displayCity} · ${resolvedAnswers.device || 'Calibrated'}\n• 2026–2027 Outlook: ${careerModules?.module3.primaryTrajectory2026_2027 || activeTrack.salaryProjection[2]?.localPkr}`;
     window.open(
       `https://wa.me/?text=${encodeURIComponent(summary)}`,
       '_blank',
@@ -551,11 +549,17 @@ export const CareerDashboard: React.FC<CareerDashboardProps> = ({
   };
 
   const handleDownloadCareerPdf = async () => {
-    const modules = dualReport.careerReport
-      ? reportLangTab === 'roman'
-        ? dualReport.careerReport.romanUrdu
-        : dualReport.careerReport.english
-      : null;
+    const bundleModules =
+      reportLangTab === 'roman'
+        ? careerDiagnosticBundle?.reportRomanUrdu
+        : careerDiagnosticBundle?.reportEnglish;
+    const modules =
+      bundleModules ||
+      (dualReport.careerReport
+        ? reportLangTab === 'roman'
+          ? dualReport.careerReport.romanUrdu
+          : dualReport.careerReport.english
+        : null);
     if (!activeCareerFullReport || !modules) {
       handlePrint();
       return;
@@ -649,7 +653,7 @@ export const CareerDashboard: React.FC<CareerDashboardProps> = ({
       highlights: [
         'Live practical projects & commercial assignments',
         'Verified Smart Learning Completion Certificate',
-        `SV-VIP Scholarship Voucher (${voucherCode}) applied`,
+        `Smart Learning support voucher (${voucherCode}) applied`,
       ],
       syllabusModules: [],
     });
@@ -748,7 +752,7 @@ export const CareerDashboard: React.FC<CareerDashboardProps> = ({
             {!nonItCheck.hide && (
               <div className="text-right">
                 <p className="text-xs font-semibold text-slate-500">
-                  SV-VIP Scholarship Voucher
+                  Smart Learning Scholarship Voucher
                 </p>
                 <p className="font-mono text-lg font-bold text-slate-900">
                   {voucherCode}
@@ -798,13 +802,12 @@ export const CareerDashboard: React.FC<CareerDashboardProps> = ({
           </div>
         )}
 
-       {/* CLEAN RETRY SYNTHESIS BANNER HIDDEN FOR CLEAN USER EXPERIENCE */}
+        {/* Retry synthesis banner only appears when live AI synthesis actually failed. */}
         {Boolean(
-          false &&
-            ((dualReport.aiGenerated === false && dualReport.aiError) ||
-              (!isIdeaMode &&
-                careerDiagnosticBundle?.generationSource === 'deterministic_fallback' &&
-                careerDiagnosticBundle?.generationError))
+          ((dualReport.aiGenerated === false && dualReport.aiError) ||
+            (!isIdeaMode &&
+              careerDiagnosticBundle?.generationSource === 'deterministic_fallback' &&
+              careerDiagnosticBundle?.generationError))
         ) && (
           <div className="hidden no-print flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#818CF8]/45 bg-[#818CF8]/10 px-4 py-3 text-xs text-[#C7D2FE]">
             <div className="flex items-start gap-2.5">
@@ -1017,7 +1020,7 @@ export const CareerDashboard: React.FC<CareerDashboardProps> = ({
             <div className="relative z-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
               <div>
                 <p className="font-mono text-xs font-bold text-[#A5B4FC]">
-                  SV-VIP SCHOLARSHIP VOUCHER · PKR {config.vipDiscountPkr.toLocaleString()} OFF
+                  SMART LEARNING SCHOLARSHIP VOUCHER · PKR {config.vipDiscountPkr.toLocaleString()} OFF
                 </p>
                 <h2 className="mt-1 font-display text-lg sm:text-xl font-extrabold text-white print-text-dark">
                   {copy.voucherTitle.replace('1,000', config.vipDiscountPkr.toLocaleString())}

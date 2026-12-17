@@ -518,7 +518,7 @@ export function buildBaselineDualReport(params: {
           'Launch measurable customer-acquisition campaigns calibrated for Pakistani & global buyers.',
           'Earn Verified Smart Learning Certification backed by practical portfolio execution.',
         ],
-        certificateNote: 'Verified Certificate by Smart Learning · SV-VIP Scholarship Eligible',
+        certificateNote: 'Verified Certificate by Smart Learning · Smart Learning Scholarship Eligible',
         deals: ideaDeals.english,
       },
     };
@@ -672,7 +672,7 @@ export function buildBaselineDualReport(params: {
           'Pakistani aur international buyers ke liye measurable sales campaigns banayein.',
           'Verified Smart Learning Certificate aur practical portfolio hasil karein.',
         ],
-        certificateNote: 'Verified Certificate by Smart Learning · SV-VIP Scholarship Eligible',
+        certificateNote: 'Verified Certificate by Smart Learning · Smart Learning Scholarship Eligible',
         deals: ideaDeals.romanUrdu,
       },
     };
@@ -928,9 +928,9 @@ export function buildBaselineDualReport(params: {
       outcomes: [
         'Step-by-step Urdu + English guided classes with practical assignments.',
         'Real commercial portfolio deliverables ready for Pakistani & global opportunities.',
-        'Smart Learning Verified Certificate + SV-VIP Scholarship eligibility.',
+        'Smart Learning Verified Certificate + Smart Learning Scholarship eligibility.',
       ],
-      certificateNote: 'Verified Certificate by Smart Learning · SV-VIP Scholarship Eligible',
+      certificateNote: 'Verified Certificate by Smart Learning · Smart Learning Scholarship Eligible',
       deals: careerDeals.english,
     },
   };
@@ -1141,9 +1141,9 @@ export function buildBaselineDualReport(params: {
       outcomes: [
         'Urdu + English mein A-to-Z amli classes aur assignments.',
         'Pakistani aur international market ke mutabiq real portfolio projects.',
-        'Verified Certificate by Smart Learning + SV-VIP Scholarship eligibility.',
+        'Verified Certificate by Smart Learning + Smart Learning Scholarship eligibility.',
       ],
-      certificateNote: 'Verified Certificate by Smart Learning · SV-VIP Scholarship Eligible',
+      certificateNote: 'Verified Certificate by Smart Learning · Smart Learning Scholarship Eligible',
       deals: careerDeals.romanUrdu,
     },
   };
@@ -1311,7 +1311,7 @@ function normalizeGeminiDeals(params: {
           ? 'Smart Learning Verified Certificate'
           : 'Verified Smart Learning Certificate',
       essentialReasons: reasons,
-      svVipNotice: `SV-VIP Scholarship Eligible · Code: ${params.voucherCode}`,
+      svVipNotice: `Smart Learning Scholarship Eligible · Code: ${params.voucherCode}`,
     });
 
     if (sanitized.length === 3) break;
@@ -1538,12 +1538,12 @@ export async function generateDualLanguageReport(params: {
     ? {
         tier: 'TRACK_B_FOUNDER_BUILDER',
         instruction:
-          'CRITICAL ROUTING: User is an experienced Founder / Agency Builder / AI Automation practitioner. DO NOT recommend beginner courses, 2-month basic training, internships, or first $100/month targets. Rank AI Automation & Systems Architect at #1, polish any raw Roman Urdu grammar gracefully without verbatim typos, and provide B2B scaling, SOP delegation, and revenue leverage roadmaps.',
+          'CRITICAL ROUTING: User is an experienced Founder / Agency Builder / AI Automation practitioner. DO NOT recommend beginner courses, 2-month basic training, internships, or raw first-earning targets. Rank AI Automation & Systems Architect at #1, polish any raw Roman Urdu grammar gracefully without verbatim typos, and provide B2B scaling, SOP delegation, and revenue leverage roadmaps.',
       }
     : {
         tier: 'TRACK_A_BEGINNER_STUDENT',
         instruction:
-          'User is a Beginner / Student or early-stage freelancer. Provide structured skill-building, Smart Learning Institute practical training, internship, and clear $100-$300/month milestone roadmap. Polish any raw user text into dignified, clean phrasing.',
+          'User is a Beginner / Student or early-stage freelancer. Provide structured skill-building, Smart Learning Institute practical training, internship, and a clear first-stable-earning milestone roadmap. Polish any raw user text into dignified, clean phrasing.',
       };
 
   try {

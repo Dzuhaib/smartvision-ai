@@ -3,9 +3,13 @@ import dotenv from 'dotenv';
 import crypto from 'crypto';
 import path from 'path';
 import fs from 'fs';
+import os from 'os';
+import { spawn } from 'child_process';
 import { fileURLToPath } from 'url';
 import { runCareerDiagnosticPipeline } from './src/career-agent/careerMultiAgentPipeline';
 import type { CareerAssessmentInput } from './src/career-agent/careerSchema';
+import { buildCareerDossierHtml, buildIdeaDossierHtml } from './src/services/dossierHtmlRenderer';
+import { printHtmlToPdf } from './src/services/dossierPdfServer';
 
 dotenv.config();
 
@@ -734,6 +738,42 @@ async function startServer() {
 
   app.use(express.json({ limit: '4mb' }));
 
+  const applyPdfCors = (req: express.Request, res: express.Response) => {
+    const origin = String(req.headers.origin || '');
+    const configured = String(process.env.APP_URL || '').replace(/\/$/, '');
+    if (!configured || origin === configured) {
+      res.setHeader('Access-Control-Allow-Origin', origin || '*');
+    }
+    res.setHeader('Vary', 'Origin');
+  };
+
+  app.options('/api/render-dossier-pdf', (req, res) => {
+    applyPdfCors(req, res);
+    res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    res.status(204).end();
+  });
+
+  app.post('/api/render-dossier-pdf', async (req, res) => {
+    applyPdfCors(req, res);
+    try {
+      const body = (req.body || {}) as Record<string, any>;
+      const mode = body.mode === 'idea' ? 'idea' : 'career';
+      const html =
+        mode === 'idea'
+          ? buildIdeaDossierHtml(body.modules, body.meta)
+          : buildCareerDossierHtml(body.fullReport, body.modules, body.meta);
+      const pdf = await printHtmlToPdf(html);
+      res.setHeader('Content-Type', 'application/pdf');
+      res.setHeader('Content-Disposition', `attachment; filename="smart-vision-${mode}-dossier.pdf"`);
+      res.send(pdf);
+    } catch (error) {
+      res.status(500).json({
+        ok: false,
+        error: error instanceof Error ? error.message : 'PDF generation failed',
+      });
+    }
+  });
   const ADMIN_MAX_ATTEMPTS = 3;
   const ADMIN_LOCKOUT_MS = 30 * 60 * 1000;
   const adminAttemptBuckets = new Map<

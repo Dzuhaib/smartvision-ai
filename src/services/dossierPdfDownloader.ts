@@ -21,6 +21,37 @@ function safeFileSlug(value: string): string {
   );
 }
 
+function pdfApiBase(): string {
+  const raw = (import.meta as any)?.env?.VITE_PDF_API_URL as string | undefined;
+  return String(raw || '').replace(/\/$/, '');
+}
+
+async function tryServerPdf(payload: Record<string, unknown>): Promise<Blob | null> {
+  try {
+    const response = await fetch(`${pdfApiBase()}/api/render-dossier-pdf`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    if (!response.ok) return null;
+    const blob = await response.blob();
+    return blob.size > 0 && /pdf/i.test(blob.type) ? blob : null;
+  } catch {
+    return null;
+  }
+}
+
+function saveBlob(blob: Blob, filename: string): void {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
+
 async function saveDossierPdf(html: string, filename: string): Promise<void> {
   const parsed = new DOMParser().parseFromString(html, 'text/html');
   const inlineCss = parsed.querySelector('style')?.textContent || DOSSIER_CSS;
@@ -104,8 +135,13 @@ export async function downloadCareerDossierPdf(
   modules: CareerEightModuleLangContent,
   meta: DossierMeta
 ): Promise<void> {
-  const html = buildCareerDossierHtml(fullReport, modules, meta);
   const filename = `Smart-Vision-Career-Dossier-${safeFileSlug(meta.userName)}.pdf`;
+  const serverBlob = await tryServerPdf({ mode: 'career', fullReport, modules, meta });
+  if (serverBlob) {
+    saveBlob(serverBlob, filename);
+    return;
+  }
+  const html = buildCareerDossierHtml(fullReport, modules, meta);
   await saveDossierPdf(html, filename);
 }
 
@@ -113,7 +149,12 @@ export async function downloadIdeaDossierPdf(
   modules: IdeaEightModuleLangContent,
   meta: DossierMeta
 ): Promise<void> {
-  const html = buildIdeaDossierHtml(modules, meta);
   const filename = `Smart-Vision-Idea-Validation-${safeFileSlug(meta.userName)}.pdf`;
+  const serverBlob = await tryServerPdf({ mode: 'idea', modules, meta });
+  if (serverBlob) {
+    saveBlob(serverBlob, filename);
+    return;
+  }
+  const html = buildIdeaDossierHtml(modules, meta);
   await saveDossierPdf(html, filename);
 }

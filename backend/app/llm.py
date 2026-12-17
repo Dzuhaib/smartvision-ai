@@ -49,7 +49,12 @@ async def _post_json(url: str, headers: dict[str, str], body: dict[str, Any]) ->
 async def _call_groq(system: str, user: str, temperature: float) -> tuple[dict[str, Any], str]:
     settings = get_settings()
     last_error: Exception | None = None
-    for model in ("llama-3.3-70b-versatile", "openai/gpt-oss-120b"):
+    # keep total request small (Groq on_demand TPM 8k for small models). Career prompt is trimmed.
+    # Prefer the larger model for richer counselor prose; fall back to the 20b model on rate limits.
+    for model, max_tokens in (
+        ("openai/gpt-oss-120b", 4000),
+        ("openai/gpt-oss-20b", 3500),
+    ):
         try:
             payload = await _post_json(
                 "https://api.groq.com/openai/v1/chat/completions",
@@ -60,14 +65,19 @@ async def _call_groq(system: str, user: str, temperature: float) -> tuple[dict[s
                 {
                     "model": model,
                     "temperature": temperature,
+                    "max_tokens": max_tokens,
                     "response_format": {"type": "json_object"},
                     "messages": [
-                        {"role": "system", "content": system},
+                        {"role": "system", "content": system + "\n\nRespond strictly with valid JSON only."},
                         {"role": "user", "content": user},
                     ],
                 },
             )
-            raw = payload.get("choices", [{}])[0].get("message", {}).get("content", "")
+            msg = payload.get("choices", [{}])[0].get("message", {}) or {}
+            raw = msg.get("content", "") or ""
+            if not raw.strip() and msg.get("reasoning"):
+                # reasoning model returned no content; treat as failure to try next
+                raise RuntimeError("empty content (reasoning-only response)")
             return _parse_json(raw), f"groq:{model}"
         except Exception as exc:  # pragma: no cover - network vendor path
             last_error = exc
@@ -77,7 +87,7 @@ async def _call_groq(system: str, user: str, temperature: float) -> tuple[dict[s
 async def _call_gemini(system: str, user: str, temperature: float) -> tuple[dict[str, Any], str]:
     settings = get_settings()
     last_error: Exception | None = None
-    for model in ("gemini-2.5-flash", "gemini-2.0-flash"):
+    for model in ("gemini-2.5-flash", "gemini-2.0-flash-lite"):
         try:
             payload = await _post_json(
                 f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
@@ -110,9 +120,9 @@ async def _call_openrouter(
 ) -> tuple[dict[str, Any], str]:
     settings = get_settings()
     last_error: Exception | None = None
-    for model in (
-        "google/gemma-3-27b-it:free",
-        "meta-llama/llama-3.3-70b-instruct:free",
+    for model, max_tokens in (
+        ("meta-llama/llama-3.3-70b-instruct", 4500),
+        ("qwen/qwen-2.5-72b-instruct", 4500),
     ):
         try:
             payload = await _post_json(
@@ -125,6 +135,7 @@ async def _call_openrouter(
                 {
                     "model": model,
                     "temperature": temperature,
+                    "max_tokens": max_tokens,
                     "messages": [
                         {
                             "role": "system",

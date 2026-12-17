@@ -43,7 +43,19 @@
     "100% guaranteed",
     "risk-free",
     "get rich quick",
-    "overnight success"
+    "overnight success",
+    "$100-$300",
+    "$100",
+    "$300",
+    "SV-VIP",
+    "VIP",
+    "PKR",
+    "discounting",
+    "discount",
+    "limited offer",
+    "limited-offer",
+    "scholarship value",
+    "buy now"
   ],
   "safe_replacements": {
     "guaranteed income": "a realistic income path",
@@ -51,7 +63,19 @@
     "100% guaranteed": "outcome-focused",
     "risk-free": "low-risk",
     "get rich quick": "steady long-term growth",
-    "overnight success": "gradual progress"
+    "overnight success": "gradual progress",
+    "$100-$300": "",
+    "$100": "",
+    "$300": "",
+    "SV-VIP": "Smart Learning",
+    "VIP": "Smart Learning",
+    "PKR": "",
+    "discounting": "",
+    "discount": "",
+    "limited offer": "",
+    "limited-offer": "",
+    "scholarship value": "",
+    "buy now": ""
   },
   "guarantee_patterns": [
     "\\bguaranteed\\s+(?:income|job|success|results?|returns?)\\b",

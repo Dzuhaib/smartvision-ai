@@ -17,6 +17,7 @@ import type {
   MasterRevelationPart3Item,
   MasterRevelationPart4Item,
 } from './careerAgentTypes';
+import type { CareerEightModuleLangContent } from '../types/intelligenceReport';
 import {
   INSTITUTE_METADATA,
   MOTIVATIONAL_BANNER,
@@ -72,6 +73,12 @@ export interface WebsiteCareerDiagnosticResult {
   fullReportEnglish: FullCareerDiagnosticReport;
   printableHtml: string;
   websiteModules: WebsiteModuleSummary;
+  modulesEnglish?: CareerEightModuleLangContent;
+  modulesRomanUrdu?: CareerEightModuleLangContent;
+  reportEnglish?: CareerEightModuleLangContent;
+  reportRomanUrdu?: CareerEightModuleLangContent;
+  engine?: string;
+  provider?: string;
   usedLiveApi: boolean;
   generationSource: CareerGenerationSource;
   generationError?: string;
@@ -439,8 +446,8 @@ function getTopCareersForDossier(
         outperformRoman: 'Aap ek focused skill ko sahi package karke pitch karenge jabke zyada log random gigs banate hain.',
         timelineEn: '6–10 weeks to first paid international or local freelance order',
         timelineRoman: '6 se 10 hafton mein pehla paid freelance order',
-        scopeEn: 'Direct USD/PKR earning potential from home across Pakistan.',
-        scopeRoman: 'Ghar baithay USD aur PKR mein independent kamai ka sab se practical rasta.',
+        scopeEn: 'Direct earning potential from home across Pakistan.',
+        scopeRoman: 'Ghar baithay home par independent kamai ka sab se practical rasta.',
       },
       {
         title: 'Client Acquisition & Boutique Outreach Coordinator',
@@ -616,11 +623,11 @@ function buildDiagnosticReportVariant(params: {
 
   const sixMonthTimelineMilestone = hardConflictConstraints.ruleB_urgentCashTwoPhaseRequired
     ? english
-      ? 'Realistic Minimum Timeline to First $100/Month: 2.5 to 3.5 Months (Month 1–2 focused fast-monetization training + Month 3 live Smart Learning internship & local/freelance client outreach). Zero false overnight promises — consistent daily execution drives results.'
-      : 'Pehla $100/Month ($100 mahana) hasil karne ki haqeeqi muddat: 2.5 se 3.5 Maah (Maah 1–2 tez-tar practical skill training + Maah 3 Smart Learning ki live internship aur local/freelance clients). Koi jhoota raaton-raat wada nahi — rozana pabandi se kaam hi nateeja deta hai.'
+      ? 'Realistic Minimum Timeline to First Stable Earning Milestone: 2.5 to 3.5 Months (Month 1–2 focused fast-monetization training + Month 3 live Smart Learning internship & local/freelance client outreach). Zero false overnight promises — consistent daily execution drives results.'
+      : 'Pehli stable earning milestone tak haqeeqi muddat: 2.5 se 3.5 Maah (Maah 1–2 tez-tar practical skill training + Maah 3 Smart Learning ki live internship aur local/freelance clients). Koi jhoota raaton-raat wada nahi — rozana pabandi se kaam hi nateeja deta hai.'
     : english
-    ? 'Realistic Minimum Timeline to First $100/Month: 3 to 4 Months (Months 1–2 Skill Foundation + Month 3 Hands-On Smart Learning Internship + Month 4 Paid Portfolio Client). Built for durable, compounding income.'
-    : 'Pehla $100/Month ($100 mahana) hasil karne ki haqeeqi muddat: 3 se 4 Maah (Maah 1–2 Buniyadi Practical Skill + Maah 3 Smart Learning Internship + Maah 4 Paid Client Launch). Mustahkam aur barhne wali kamai ke liye.';
+    ? 'Realistic Minimum Timeline to First Stable Earning Milestone: 3 to 4 Months (Months 1–2 Skill Foundation + Month 3 Hands-On Smart Learning Internship + Month 4 Paid Portfolio Client). Built for durable, compounding income.'
+    : 'Pehli stable earning milestone tak haqeeqi muddat: 3 se 4 Maah (Maah 1–2 Buniyadi Practical Skill + Maah 3 Smart Learning Internship + Maah 4 Paid Client Launch). Mustahkam aur barhne wali kamai ke liye.';
 
   const avoidJobsList = hardConflictConstraints.blockedCareerCategories.length > 0
     ? [...hardConflictConstraints.blockedCareerCategories]
@@ -636,8 +643,8 @@ function buildDiagnosticReportVariant(params: {
         : MOTIVATIONAL_BANNER,
       nlp_personality_type: `${primaryArchetype} (${riasecProfile.topTwoCode}) · ${vakSensoryChannel.primary.replace('_', ' ')}`,
       archetype_three_line_summary: english
-        ? `${firstName} (${input.city}), your psychometric fingerprint combines ${primaryArchetype} and ${secondaryArchetype} (${riasecProfile.topTwoCode}). Your Meta-Programs show ${metaPrograms.motivationDirection.replace(/_/g, ' ')} energy with a ${metaPrograms.referenceFrame.replace(/_/g, ' ')} decision compass. Aligned with your ${deviceLabel}, you thrive when practical execution meets meaningful results.`
-        : `${firstName} (${input.city}), aapka psychometric naqsha ${primaryArchetype} aur ${secondaryArchetype} (${riasecProfile.topTwoCode}) ki qudrati taqat dikhata hai. Aapke dimagh ka pattern ${metaPrograms.motivationDirection.replace(/_/g, ' ')} aur ${metaPrograms.referenceFrame.replace(/_/g, ' ')} hai. Apne ${deviceLabel} aur rozana ${dailyHours} ke saath aap amli kaam mein sab se behtar perform karte hain.`,
+        ? `${firstName}, your psychometric fingerprint combines ${primaryArchetype} and ${secondaryArchetype} (${riasecProfile.topTwoCode}). Your Meta-Programs show ${metaPrograms.motivationDirection.replace(/_/g, ' ')} energy with a ${metaPrograms.referenceFrame.replace(/_/g, ' ')} decision compass. Aligned with your ${deviceLabel}, you thrive when practical execution meets meaningful results.`
+        : `${firstName}, aapka psychometric naqsha ${primaryArchetype} aur ${secondaryArchetype} (${riasecProfile.topTwoCode}) ki qudrati taqat dikhata hai. Aapke dimagh ka pattern ${metaPrograms.motivationDirection.replace(/_/g, ' ')} aur ${metaPrograms.referenceFrame.replace(/_/g, ' ')} hai. Apne ${deviceLabel} aur rozana ${dailyHours} ke saath aap amli kaam mein sab se behtar perform karte hain.`,
       deep_temperament_analysis: english
         ? `${industriousnessVsOrderliness} Your emotional resilience is ${bigFiveAndGrit.emotionalStability} and grit is ${bigFiveAndGrit.gritAndRecovery}. In Q01 you shared pride in "${q01Excerpt}", and in Q03 your unconstrained vision pointed toward "${q03Excerpt}". This proves your nervous system comes alive through purposeful creation rather than blind conformity.`
         : `${industriousnessVsOrderliness} Aapka emotional balance ${bigFiveAndGrit.emotionalStability} aur mushkilat mein datay rehne ka hosla (Grit) ${bigFiveAndGrit.gritAndRecovery} hai. Q01 mein aapne "${q01Excerpt}" par fakhr zahir kiya aur Q03 mein "${q03Excerpt}" ka khwab bayan kiya — jo sabit karta hai ke aap maqsad aur amli takhleeq se zinda rehte hain, be-maqsad bandishon se nahi.`,
@@ -879,25 +886,28 @@ export async function generateWebsiteCareerDiagnostic(
 
   const isEn = isEnglishLang(params.preferredLanguage);
 
-  // Tier 0: Python career backend (authoritative FullCareerDiagnosticReport).
+  // Tier 0: Python career backend (authoritative, AI-written FullCareerDiagnosticReport).
   try {
     const pythonPayload = await fetchCareerReport(rawAnswers, {
       userName,
       city,
       sessionId,
       preferredLanguage: isEn ? 'english' : 'roman_urdu',
-      useLlm: false,
-      timeoutMs: 20000,
+      useLlm: true,
+      timeoutMs: 180000,
     });
     const bundle = extractCareerFullReportBundle(pythonPayload, isEn);
     if (bundle) {
       const generatedAt = new Date().toISOString();
+      const engine = String(pythonPayload?.engine || '').toLowerCase();
+      const isLiveAi = engine.includes('llm') || engine.includes('agent');
       params.onProgress?.({
         stage: 3,
         message: 'Phase 3/3: Compiling Your Career Blueprint...',
       });
       return {
-        dossier: deterministic.dossier,
+        dossier: (pythonPayload?.dossier as typeof deterministic.dossier) ||
+          deterministic.dossier,
         fullReport: bundle.fullReport,
         fullReportRomanUrdu: bundle.fullReportRomanUrdu,
         fullReportEnglish: bundle.fullReportEnglish,
@@ -909,11 +919,19 @@ export async function generateWebsiteCareerDiagnostic(
         }),
         websiteModules: mapReportToWebsiteModules(
           bundle.fullReport,
-          deterministic.dossier
+          (pythonPayload?.dossier as typeof deterministic.dossier) ||
+            deterministic.dossier
         ),
-        usedLiveApi: true,
-        generationSource: 'live_3_agent_ai',
-        generatedAt,
+        modulesEnglish: bundle.modulesEnglish,
+        modulesRomanUrdu: bundle.modulesRomanUrdu,
+        engine: bundle.engine || pythonPayload?.engine,
+        provider: bundle.provider || pythonPayload?.provider,
+        usedLiveApi: isLiveAi,
+        generationSource: isLiveAi ? 'live_3_agent_ai' : 'deterministic_fallback',
+        generationError: isLiveAi
+          ? undefined
+          : 'Live AI synthesis was unavailable; showing the structured baseline.',
+        generatedAt: bundle.generatedAt || generatedAt,
       };
     }
   } catch {

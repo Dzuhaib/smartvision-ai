@@ -740,63 +740,22 @@ export default function App() {
       langSnapshot: Language;
     }) => {
       try {
-        const supabase = getDynamicSupabaseClient();
-        let report: DualLanguageIntelligenceReport | null = null;
-        let reportJsonReady = false;
-        if (supabase) {
-          const autoReportPayload = {
-            mode: 'auto_report',
-            sessionId: params.sessionId,
-            userId: params.userId,
-            assessmentSubmittedAt: params.assessmentSubmittedAt,
-            checkupType: params.mode,
-            userName: params.userName,
-            age:
-              params.mode === 'idea'
-                ? params.ideaAnswersSnapshot.nameAndAge || ''
-                : params.answersSnapshot.nameAndAge || '',
-            city: params.answersSnapshot.city || 'Pakistan',
-            education: params.answersSnapshot.education || '',
-            device: params.answersSnapshot.device || '',
-            answers: params.answersSnapshot,
-            ideaAnswers: params.ideaAnswersSnapshot,
-          };
-          for (let attempt = 0; attempt < 3; attempt += 1) {
-            const { data, error } = await supabase.functions.invoke<{
-              dualIntelligenceReport?: DualLanguageIntelligenceReport;
-            }>(
-              'career-diagnostic-agent',
-              { body: autoReportPayload }
-            );
-            if (!error && data?.dualIntelligenceReport) {
-              report = data.dualIntelligenceReport;
-              reportJsonReady = true;
-              break;
-            }
-            if (attempt < 2) {
-              await new Promise((resolve) =>
-                window.setTimeout(resolve, (attempt + 1) * 1500)
-              );
-            }
-          }
-        }
-        if (!report) {
-          report = await generateDualLanguageReport({
-            mode: params.mode,
-            userName: params.userName,
-            answers: params.answersSnapshot,
-            ideaAnswers: params.ideaAnswersSnapshot,
-            language: params.langSnapshot,
-          });
-        }
-        reportJsonReady = true;
+        // Backend-first: generateDualLanguageReport already calls the Python AI agent
+        // (career/idea) and only falls back to Supabase edge / baseline when unavailable.
+        const report = await generateDualLanguageReport({
+          mode: params.mode,
+          userName: params.userName,
+          answers: params.answersSnapshot,
+          ideaAnswers: params.ideaAnswersSnapshot,
+          language: params.langSnapshot,
+        });
         userVaultStore.updateReportSession(
           params.userId,
           params.sessionId,
           {
             dualIntelligenceReport: report,
             reportStatus: 'ready_locked',
-            reportJsonReady,
+            reportJsonReady: true,
           },
           params.langSnapshot
         );
@@ -807,7 +766,7 @@ export default function App() {
           dualIntelligenceReport: report,
         });
       } catch {
-        // Baseline report automatically renders in CareerDashboard if Gemini is unavailable
+        // Baseline report automatically renders in CareerDashboard if live AI is unavailable
       }
     },
     [refreshSessionsForUser]
@@ -847,6 +806,26 @@ export default function App() {
             });
           },
         });
+        const existingSession = userVaultStore
+          .getUserSessions(params.userId)
+          .find((session) => session.id === params.sessionId);
+        const careerReport =
+          liveBundle.modulesEnglish && liveBundle.modulesRomanUrdu
+            ? { english: liveBundle.modulesEnglish, romanUrdu: liveBundle.modulesRomanUrdu }
+            : undefined;
+        const dualReport: DualLanguageIntelligenceReport | undefined = careerReport
+          ? {
+              ...(existingSession?.dualIntelligenceReport || {}),
+              mode: 'career',
+              generatedAt: liveBundle.generatedAt,
+              model: `python:${liveBundle.engine || 'career'}${
+                liveBundle.provider ? `:${liveBundle.provider}` : ''
+              }`,
+              aiGenerated: liveBundle.usedLiveApi !== false,
+              aiError: liveBundle.generationError,
+              careerReport,
+            }
+          : existingSession?.dualIntelligenceReport ?? undefined;
         userVaultStore.updateReportSession(
           params.userId,
           params.sessionId,
@@ -855,11 +834,16 @@ export default function App() {
               dossier: liveBundle.dossier,
               fullReportRomanUrdu: liveBundle.fullReportRomanUrdu,
               fullReportEnglish: liveBundle.fullReportEnglish,
+              reportRomanUrdu: liveBundle.modulesRomanUrdu,
+              reportEnglish: liveBundle.modulesEnglish,
               usedLiveApi: liveBundle.usedLiveApi,
               generationSource: liveBundle.generationSource,
               generationError: liveBundle.generationError,
               generatedAt: liveBundle.generatedAt,
             },
+            ...(dualReport
+              ? { dualIntelligenceReport: dualReport, reportJsonReady: true }
+              : {}),
           },
           params.langSnapshot
         );
@@ -1463,8 +1447,13 @@ export default function App() {
         ideaAnswers: normalizedSession.ideaAnswers,
       });
 
-      // If Admin approved and report hasn't been generated yet, auto-generate it now while opening dashboard
-      if (reportReady && !normalizedSession.dualIntelligenceReport) {
+      // Idea reports are generated backend-first. Career reports use the dedicated
+      // live career agent below so we never run two career LLM jobs in parallel.
+      if (
+        reportReady &&
+        normalizedSession.mode === 'idea' &&
+        !normalizedSession.dualIntelligenceReport
+      ) {
         void triggerBackgroundDualReportGeneration({
           userId: currentUser.id,
           sessionId: normalizedSession.id,
@@ -2117,16 +2106,6 @@ export default function App() {
         'Started the 10-minute 27-question deep research countdown',
         language
       );
-      void triggerBackgroundDualReportGeneration({
-        userId: currentUser.id,
-        sessionId: activeSessionId,
-        userName: currentUser.fullName,
-        assessmentSubmittedAt: new Date(auditStartMs).toISOString(),
-        mode: 'career',
-        answersSnapshot: updatedAnswers,
-        ideaAnswersSnapshot: ideaAnswers,
-        langSnapshot: language,
-      });
       void triggerLiveCareerAgentDiagnostic({
         userId: currentUser.id,
         sessionId: activeSessionId,
@@ -2448,25 +2427,24 @@ export default function App() {
     if (!currentUser || !activeSessionId || isRetryingAi) return;
     setIsRetryingAi(true);
     try {
-      const dualPromise = generateDualLanguageReport({
+      if (counselorMode === 'career') {
+        // Single backend AI call: it also refreshes the dual report internally.
+        await triggerLiveCareerAgentDiagnostic({
+          userId: currentUser.id,
+          sessionId: activeSessionId,
+          userName: currentUser.fullName,
+          answersSnapshot: effectiveDashboardAnswers,
+          langSnapshot: language,
+        });
+        return;
+      }
+      const report = await generateDualLanguageReport({
         mode: counselorMode,
         userName: currentUser.fullName,
         answers: effectiveDashboardAnswers,
         ideaAnswers,
         language,
       });
-      const careerAgentPromise =
-        counselorMode === 'career'
-          ? triggerLiveCareerAgentDiagnostic({
-              userId: currentUser.id,
-              sessionId: activeSessionId,
-              userName: currentUser.fullName,
-              answersSnapshot: effectiveDashboardAnswers,
-              langSnapshot: language,
-            })
-          : Promise.resolve();
-
-      const [report] = await Promise.all([dualPromise, careerAgentPromise]);
       userVaultStore.updateReportSession(
         currentUser.id,
         activeSessionId,
@@ -2501,15 +2479,25 @@ export default function App() {
         activeSession.dualIntelligenceReport ||
         activeSession.careerDiagnosticBundle;
       if (!report) {
-        await triggerBackgroundDualReportGeneration({
-          userId: currentUser.id,
-          sessionId: activeSessionId,
-          userName: currentUser.fullName,
-          mode: counselorMode,
-          answersSnapshot: effectiveDashboardAnswers,
-          ideaAnswersSnapshot: ideaAnswers,
-          langSnapshot: language,
-        });
+        if (counselorMode === 'career') {
+          await triggerLiveCareerAgentDiagnostic({
+            userId: currentUser.id,
+            sessionId: activeSessionId,
+            userName: currentUser.fullName,
+            answersSnapshot: effectiveDashboardAnswers,
+            langSnapshot: language,
+          });
+        } else {
+          await triggerBackgroundDualReportGeneration({
+            userId: currentUser.id,
+            sessionId: activeSessionId,
+            userName: currentUser.fullName,
+            mode: counselorMode,
+            answersSnapshot: effectiveDashboardAnswers,
+            ideaAnswersSnapshot: ideaAnswers,
+            langSnapshot: language,
+          });
+        }
         const refreshed = userVaultStore
           .getUserSessions(currentUser.id)
           .find((session) => session.id === activeSessionId);
@@ -2549,6 +2537,7 @@ export default function App() {
     activeSessionId,
     activeSession,
     triggerBackgroundDualReportGeneration,
+    triggerLiveCareerAgentDiagnostic,
     counselorMode,
     effectiveDashboardAnswers,
     ideaAnswers,

@@ -531,6 +531,7 @@ export function sanitizeCareerReportForDisplay(
       },
     },
     page_3_career_fit_vs_mismatch: {
+      ...p3,
       top_3_careers: (p3.top_3_careers || []).map((c) => ({
         ...c,
         career_title: s(c.career_title),
@@ -538,6 +539,12 @@ export function sanitizeCareerReportForDisplay(
         why_it_fits_your_soul: s(c.why_it_fits_your_soul),
         earning_timeline: s(c.earning_timeline),
         pakistani_market_scope: s(c.pakistani_market_scope),
+      })),
+      careers_to_reconsider: (p3.careers_to_reconsider || []).map((c) => ({
+        ...c,
+        career_title: s(c.career_title),
+        why_not_now: s(c.why_not_now),
+        when_viable: s(c.when_viable),
       })),
       what_not_to_do: {
         avoid_jobs_and_fields: (
@@ -550,14 +557,17 @@ export function sanitizeCareerReportForDisplay(
       },
     },
     page_4_six_month_roadmap_and_earning: {
+      ...p4,
       ai_and_skill_reality_note: s(p4.ai_and_skill_reality_note),
       ikigai_and_learning_strategy: {
+        ...p4.ikigai_and_learning_strategy,
         missing_ikigai_piece: s(
           p4.ikigai_and_learning_strategy?.missing_ikigai_piece
         ),
         drop_off_risk_and_fix: s(
           p4.ikigai_and_learning_strategy?.drop_off_risk_and_fix
         ),
+        skill_gap: p4.ikigai_and_learning_strategy?.skill_gap,
       },
       mental_block_breaker: {
         identified_fear: s(p4.mental_block_breaker?.identified_fear),

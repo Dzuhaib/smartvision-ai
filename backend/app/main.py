@@ -265,11 +265,17 @@ def _augment_career_result(
     result: dict[str, Any], assessment: dict[str, Any]
 ) -> dict[str, Any]:
     dossier = result.get("dossier") or {}
-    english = build_full_report(assessment, dossier, "en")
-    roman = build_full_report(assessment, dossier, "roman")
+    # preserve LLM-personalized fullReport when present (keeps counseling narrative)
+    if isinstance(result.get("fullReportEnglish"), dict) and isinstance(result.get("fullReportRomanUrdu"), dict):
+        english = result["fullReportEnglish"]
+        roman = result["fullReportRomanUrdu"]
+    else:
+        merged = result.get("report") or {}
+        english = build_full_report(assessment, dossier, "en", report=(merged.get("english") or {}))
+        roman = build_full_report(assessment, dossier, "roman", report=(merged.get("romanUrdu") or {}))
+        result["fullReportEnglish"] = english
+        result["fullReportRomanUrdu"] = roman
     preferred = str(assessment.get("preferredLanguage") or "roman_urdu")
-    result["fullReportEnglish"] = english
-    result["fullReportRomanUrdu"] = roman
     result["fullReport"] = english if preferred in ("english", "en") else roman
     result["intelligenceReport"] = _intelligence_envelope(
         "career",

@@ -210,7 +210,7 @@ CRITICAL RULES — CONTENT:
 **Page 1 (Personality & NLP):** Motivational banner, NLP personality type, 3-line archetype summary, deep temperament analysis, meta-programs breakdown, VAK sensory profile
 **Page 2 (Positive Strengths & Cognitive DNA):** Zero-negativity framing, "What you are made for" (strengths with proof from answers), cognitive DNA (thinking style, discipline audit, emotional resilience/grit)
 **Page 3 (Career Fit vs Mismatch):** Top 3 careers with match %, why it fits soul, earning timeline, Pakistani market scope + What NOT to do (avoid jobs/fields, degrees, why they drain)
-**Page 4 (6-Month Roadmap & Earning):** AI/skill reality note, IKIGAI missing piece, dropout risk/fix, mental block breaker, Smart Learning recommendation (deal, courses, why match, challenges/fix, next step), 6-month action plan (Months 1-2 learning, Month 3 internship, Months 4-6 launch), 7 earning channels, earning milestone timeline (min months to $100), physical visit CTA
+**Page 4 (6-Month Roadmap & Earning):** AI/skill reality note, IKIGAI missing piece, dropout risk/fix, mental block breaker, Smart Learning recommendation (deal, courses, why match, challenges/fix, next step), 6-month action plan (Months 1-2 learning, Month 3 internship, Months 4-6 launch), 7 earning channels, earning milestone timeline (min months to the realistic earning milestone), physical visit CTA
 
 **5-Part Master Revelation (NEW in Step 2):**
 1. Deep Psychological Mirror (آپ کی اصل شخصیت کا آئینہ) — cognitive wiring, industriousness vs orderliness, core drivers, energy audit, hidden superpowers
@@ -224,7 +224,7 @@ Smart Learning Ecosystem Execution (MANDATORY in Page 4 & Revelation):
 - Month 3: 1-Month Hands-On Internship INSIDE Smart Learning
 - Months 4-6: Sales/Marketing Launch
 - ALL 7 Earning Channels
-- Realistic minimum months to FIRST $100/month milestone
+- Realistic minimum months to FIRST stable earning milestone
 - Persuasive invitation to book physical counseling at: ${INSTITUTE_METADATA.physicalCounselingCampus}
 
 OUTPUT: Strict JSON matching FullCareerDiagnosticReport interface (extends MasterCareerReportJSON + master_revelation_five_parts). No markdown, no extra text.`;

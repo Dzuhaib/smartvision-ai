@@ -275,7 +275,19 @@ PERSONA_TONE_MAPPINGS = {
     "Homemaker_Mobility_Restricted": {
         "toneDirective": (
             'Respectful, empowering, home-based focus. "Ghar se hi kam chala sakte hain." '
-            "Mobile-only, flexible hours, family-first language."
+            "Mobile-only, flexible hours, family-first language. Use ONLY when mobility restriction is explicitly evidenced."
+        ),
+        "conversionTrigger": "Aspiration_Freedom",
+    },
+    "Home_Based_Learner": {
+        "toneDirective": (
+            "Practical, respectful, home-friendly. Focus on flexible learning from available resources without assuming mobility/family restrictions."
+        ),
+        "conversionTrigger": "Aspiration_Freedom",
+    },
+    "Mobility_Restricted_Home_Based": {
+        "toneDirective": (
+            "Respectful, empowering, home-based focus. Use only when mobility restriction is explicitly stated by the student."
         ),
         "conversionTrigger": "Aspiration_Freedom",
     },

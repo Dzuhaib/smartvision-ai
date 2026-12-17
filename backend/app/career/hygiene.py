@@ -11,6 +11,14 @@ _RAW_PATTERNS = (
     re.compile(r"\b[A-Z]{2,}_[A-Z0-9_]+\b"),
     re.compile(r"\bQ\d{2}\b"),
 )
+# Hard bugs: option/mode/category/internal codes or fused/duplicated words.
+_HARD_PATTERNS = (
+    re.compile(r"\bOption\s+[A-E]\b", re.IGNORECASE),
+    re.compile(r"\bMode\s+[A-Z]\b", re.IGNORECASE),
+    re.compile(r"\bCATEGORY_\d[A-Z_]*\b", re.IGNORECASE),
+    re.compile(r"\bREP_[A-Z0-9]+\b", re.IGNORECASE),
+    re.compile(r"\b[A-Z]{2,}_[A-Z0-9_]+\b"),
+)
 
 _FUSED = {
     "jawabaur": "jawab aur",
@@ -56,11 +64,13 @@ def sanitize_obj(value: Any) -> Any:
 
 def has_text_bugs(text: str) -> bool:
     body = str(text or "")
-    if any(pattern.search(body) for pattern in _RAW_PATTERNS):
+    if any(pattern.search(body) for pattern in _HARD_PATTERNS):
         return True
     if any(fused in body.lower() for fused in _FUSED):
         return True
-    return bool(re.search(r"\b(\w+)(\s+\1\b)+", body, flags=re.IGNORECASE))
+    # duplicated words (ignore very short/common tokens)
+    m = re.search(r"\b([A-Za-z]{3,})(\s+\1\b)+", body, flags=re.IGNORECASE)
+    return bool(m)
 
 
 def report_has_bugs(report: Any) -> bool:

@@ -166,6 +166,9 @@ def apply_career_guardrails(result: dict[str, Any]) -> dict[str, Any]:
                         rec["specific_courses_to_focus"] = filtered
                         applied.append("mobile_only_filter")
 
+    # Final sweep: banned copy tokens may also appear in verdict, intelligenceReport
+    # payloads or any other top-level strings.
+    _sanitize_tree(result, banned, patterns)
     result["guardrails"] = {
         "version": _VERSION,
         "applied": sorted(set(applied)),
@@ -224,6 +227,9 @@ def apply_idea_guardrails(result: dict[str, Any]) -> dict[str, Any]:
         if changes:
             applied.append("phrase_sanitizer")
 
+    # Final sweep: banned copy tokens may also appear in verdict, intelligenceReport
+    # payloads or any other top-level strings.
+    _sanitize_tree(result, banned, patterns)
     result["guardrails"] = {
         "version": _VERSION,
         "applied": sorted(set(applied)),

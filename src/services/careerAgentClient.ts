@@ -30,6 +30,11 @@ export interface CareerFullReportBundle {
   fullReport: FullCareerDiagnosticReport;
   fullReportEnglish: FullCareerDiagnosticReport;
   fullReportRomanUrdu: FullCareerDiagnosticReport;
+  modulesEnglish?: CareerEightModuleLangContent;
+  modulesRomanUrdu?: CareerEightModuleLangContent;
+  engine?: string;
+  provider?: string;
+  generatedAt?: string;
 }
 
 export function extractCareerFullReportBundle(
@@ -45,6 +50,11 @@ export function extractCareerFullReportBundle(
     fullReport: preferEnglish ? fullReportEnglish : fullReportRomanUrdu,
     fullReportEnglish,
     fullReportRomanUrdu,
+    modulesEnglish: payload.report?.english,
+    modulesRomanUrdu: payload.report?.romanUrdu,
+    engine: payload.engine,
+    provider: payload.provider,
+    generatedAt: payload.generatedAt,
   };
 }
 

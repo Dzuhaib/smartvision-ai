@@ -13,7 +13,10 @@ import {
   generateUniqueVoucherCode,
 } from '../data/careerData';
 import { generateIdeaBlueprint } from '../data/ideaData';
-import { DualLanguageIntelligenceReport } from '../types/intelligenceReport';
+import {
+  CareerEightModuleLangContent,
+  DualLanguageIntelligenceReport,
+} from '../types/intelligenceReport';
 import { ManualPaymentVerificationStatus } from '../types/telemetry';
 import {
   sanitizeEmailInput,
@@ -32,6 +35,8 @@ export interface PersistedCareerDiagnosticBundle {
   dossier: DeterministicPsychometricDossier;
   fullReportRomanUrdu: FullCareerDiagnosticReport;
   fullReportEnglish: FullCareerDiagnosticReport;
+  reportRomanUrdu?: CareerEightModuleLangContent;
+  reportEnglish?: CareerEightModuleLangContent;
   usedLiveApi?: boolean;
   generationSource?: 'live_3_agent_ai' | 'deterministic_fallback';
   generationError?: string;

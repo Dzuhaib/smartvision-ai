@@ -18,17 +18,43 @@ export function findBrowserExecutable(): string | null {
     '/usr/bin/chromium-browser',
     '/usr/bin/microsoft-edge',
   ].filter((value): value is string => Boolean(value));
-  return (
-    candidates.find((candidate) => {
-      try {
-        return fs.existsSync(candidate);
-      } catch {
-        return false;
-      }
-    }) || null
-  );
-}
+  const found = candidates.find((candidate) => {
+    try {
+      return fs.existsSync(candidate);
+    } catch {
+      return false;
+    }
+  });
+  if (found) return found;
 
+  // Fallback: scan common install directories for an executable Chromium.
+  const searchDirs = [
+    '/usr/bin',
+    '/usr/local/bin',
+    '/usr/lib/chromium',
+    '/usr/lib/chromium-browser',
+    '/opt/google/chrome',
+    '/snap/bin',
+  ];
+  for (const dir of searchDirs) {
+    try {
+      for (const entry of fs.readdirSync(dir)) {
+        if (!/chrom/i.test(entry)) continue;
+        const full = path.join(dir, entry);
+        try {
+          fs.accessSync(full, fs.constants.X_OK);
+          const stat = fs.statSync(full);
+          if (stat.isFile()) return full;
+        } catch {
+          // not executable
+        }
+      }
+    } catch {
+      // directory missing
+    }
+  }
+  return null;
+}
 /** Print an HTML string to PDF with headless Chrome and return the bytes. */
 export function printHtmlToPdf(html: string, timeoutMs = 60000): Promise<Buffer> {
   return new Promise((resolve, reject) => {

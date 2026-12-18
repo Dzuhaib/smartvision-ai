@@ -1,0 +1,10 @@
+node_modules
+dist
+reports
+career_reports_pdf
+*.pdf
+*.zip
+*.docx
+.env
+.env.*
+.git

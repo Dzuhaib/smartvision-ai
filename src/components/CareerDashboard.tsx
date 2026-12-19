@@ -57,7 +57,10 @@ import {
   getCounselorConfigSync,
   telemetryStore,
 } from '../services/telemetryStore';
-import { UserReportSession } from '../services/userVaultStore';
+import {
+  UserReportSession,
+  isReportUnlockEligible,
+} from '../services/userVaultStore';
 import { TESTING_BYPASS_PAYMENT } from '../config';
 import { buildDeterministicCareerDiagnosticSync } from '../career-agent';
 import { extractCleanShortName } from '../services/directPdfDownloader';
@@ -128,15 +131,19 @@ export const CareerDashboard: React.FC<CareerDashboardProps> = ({
     setReportLangTab(language === 'en' ? 'en' : 'roman');
   }, [language]);
 
-  // Report access requires verified payment and explicit publication.
+  // Report access requires verified payment and a finished 10-minute audit
+  // (or an explicit early approval). It no longer waits for a manual publish,
+  // because the report itself is generated from the user's own answers.
   const paymentVerificationStatus = activeSession?.paymentVerificationStatus;
   const rawSessionMeta = activeSession as unknown as Record<string, unknown> | null;
+  const isPaymentApproved = ['VERIFIED', 'APPROVED'].includes(
+    String(paymentVerificationStatus || '').toUpperCase()
+  );
   const isSessionApproved =
-    ['VERIFIED', 'APPROVED'].includes(
-      String(paymentVerificationStatus || '').toUpperCase()
-    ) &&
-    activeSession?.isPublished === true &&
-    activeSession.reportStatus === 'published';
+    isReportUnlockEligible(activeSession) ||
+    (isPaymentApproved &&
+      activeSession?.isPublished === true &&
+      activeSession.reportStatus === 'published');
 
   // Live clock to enforce strict Double-Lock Gate:
   // Report stays locked until BOTH 10-min timer completes AND Admin approves payment

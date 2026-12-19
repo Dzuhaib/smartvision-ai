@@ -34,7 +34,6 @@ import {
   StudentAnswers,
 } from '../types/career';
 import {
-  INTERVIEW_QUESTIONS,
   SMART_LEARNING_DEALS,
   UI_COPY,
   extractFirstName,
@@ -621,7 +620,7 @@ export const AIChatCounselor: React.FC<AIChatCounselorProps> = ({
     ? currentQuestionIndex < IDEA_QUESTIONS.length
       ? IDEA_QUESTIONS[currentQuestionIndex]
       : null
-    : INTERVIEW_QUESTIONS[currentQuestionIndex] || null;
+    : null;
 
   const activeQuestion =
     !isIdea && canShowCareerQuestion && activeCareerSlot

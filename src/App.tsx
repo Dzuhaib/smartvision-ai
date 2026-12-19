@@ -240,6 +240,31 @@ function nowTimeLabel(): string {
   return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 }
 
+/**
+ * Picks the session that best represents where the user actually is, so a
+ * stale/empty preview row can never shadow a paid, submitted or completed one.
+ */
+function pickBestSession(
+  sessions: UserReportSession[]
+): UserReportSession | undefined {
+  if (sessions.length === 0) return undefined;
+  const answeredCount = (s: UserReportSession): number =>
+    s.mode === 'idea'
+      ? Object.keys(s.ideaAnswers?.ideaDetails || {}).length
+      : Object.keys(s.answers?.career_answers_27 || {}).length;
+  return (
+    sessions.find(
+      (s) => s.status === 'in_progress_paid' && !isAssessmentSubmitted(s)
+    ) ||
+    sessions.find((s) => isAssessmentSubmitted(s)) ||
+    sessions.find(
+      (s) => s.status === 'in_progress_paid' || answeredCount(s) > 0
+    ) ||
+    sessions.find((s) => s.status === 'free_preview') ||
+    sessions[0]
+  );
+}
+
 function getQuestionPrompt(
   qIndex: number,
   lang: Language,
@@ -339,7 +364,7 @@ export default function App() {
     }
     return (
       initialSessions.find((s) => s.status === 'in_progress_paid') ||
-      initialSessions[0] ||
+      pickBestSession(initialSessions) ||
       null
     );
   })();
@@ -997,13 +1022,11 @@ export default function App() {
       let target: UserReportSession | undefined;
 
       if (!options?.forceNew) {
+        const modeSessions = existingList.filter((s) => s.mode === mode);
         target =
-          existingList.find(
-            (s) => s.mode === mode && s.status === 'in_progress_paid'
-          ) ||
-          existingList.find(
-            (s) => s.mode === mode && s.status === 'free_preview'
-          );
+          modeSessions.find((s) => s.status === 'in_progress_paid') ||
+          modeSessions.find((s) => isAssessmentSubmitted(s)) ||
+          pickBestSession(modeSessions);
       }
 
       if (!target) {
@@ -1333,6 +1356,7 @@ export default function App() {
     if (authAction === 'login' && sessions.length > 0) {
       const savedSession =
         sessions.find((session) => session.id === activeSessionId) ||
+        pickBestSession(sessions) ||
         sessions[0];
       hydrateFromSession(savedSession);
       const verified =

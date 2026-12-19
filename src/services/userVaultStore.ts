@@ -119,6 +119,7 @@ export function isAssessmentSubmitted(session: UserReportSession): boolean {
   if (session.mode === 'idea') {
     return Object.keys(session.ideaAnswers?.ideaDetails || {}).length >= 25;
   }
+  if (session.assessmentSubmittedAt) return true;
   const answers27 = session.answers?.career_answers_27 || {};
   return Object.keys(answers27).filter((key) => /^Q(?:0[1-9]|1\d|2[0-7])$/i.test(key)).length >= 27;
 }

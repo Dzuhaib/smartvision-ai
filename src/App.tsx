@@ -38,7 +38,6 @@ import {
   telemetryStore,
 } from './services/telemetryStore';
 import {
-  TEN_MINUTES_MS,
   UserAccount,
   UserReportSession,
   VAULT_UPDATED_EVENT,
@@ -1448,7 +1447,6 @@ export default function App() {
           normalizedSession.id,
           {
             status: 'completed',
-            reportApprovedEarly: false,
           },
           language
         );
@@ -1781,7 +1779,9 @@ export default function App() {
         const afterUserMsgs = [...ideaMessages, userMsg];
         const finalMsgs = [...afterUserMsgs, doneMsg];
         const auditStartMs = Date.now();
-        const auditUnlockMs = auditStartMs + TEN_MINUTES_MS;
+        // Payment is already approved by the time the interview can finish,
+        // so the report unlocks immediately instead of waiting 10 minutes.
+        const auditUnlockMs = auditStartMs;
         setIdeaMessages(afterUserMsgs);
         userVaultStore.updateReportSession(
           currentUser.id,
@@ -1794,7 +1794,7 @@ export default function App() {
             reportAuditStartedAt: auditStartMs,
             assessmentSubmittedAt: new Date(auditStartMs).toISOString(),
             reportUnlockAt: auditUnlockMs,
-            reportApprovedEarly: false,
+            reportApprovedEarly: true,
           },
           language
         );
@@ -1814,11 +1814,11 @@ export default function App() {
           mode: 'idea',
           reportAuditStartedAt: auditStartMs,
           reportUnlockAt: auditUnlockMs,
-          reportApprovedEarly: false,
+          reportApprovedEarly: true,
         });
         void telemetryStore.logEvent(
           'RESEARCH_STARTED',
-          'Started the 10-minute Mode B deep research countdown',
+          'Mode B answers complete - preparing the report immediately',
           language
         );
         void triggerBackgroundDualReportGeneration({
@@ -2070,7 +2070,9 @@ export default function App() {
       };
       const nextMsgs = [...afterUserMsgs, doneMsg];
       const auditStartMs = Date.now();
-      const auditUnlockMs = auditStartMs + TEN_MINUTES_MS;
+      // Payment is already approved by the time the interview can finish,
+      // so the report unlocks immediately instead of waiting 10 minutes.
+      const auditUnlockMs = auditStartMs;
       const instantCareerDiag = buildDeterministicCareerDiagnosticSync({
         userName: currentUser.fullName,
         city: updatedAnswers.city || 'Pakistan',
@@ -2093,7 +2095,7 @@ export default function App() {
           reportAuditStartedAt: auditStartMs,
           assessmentSubmittedAt: new Date(auditStartMs).toISOString(),
           reportUnlockAt: auditUnlockMs,
-          reportApprovedEarly: false,
+          reportApprovedEarly: true,
           careerDiagnosticBundle: {
             dossier: instantCareerDiag.dossier,
             fullReportRomanUrdu: instantCareerDiag.fullReportRomanUrdu,
@@ -2123,11 +2125,11 @@ export default function App() {
         mode: 'career',
         reportAuditStartedAt: auditStartMs,
         reportUnlockAt: auditUnlockMs,
-        reportApprovedEarly: false,
+        reportApprovedEarly: true,
       });
       void telemetryStore.logEvent(
         'RESEARCH_STARTED',
-        'Started the 10-minute 27-question deep research countdown',
+        '27-question interview complete - preparing the report immediately',
         language
       );
       void triggerLiveCareerAgentDiagnostic({
@@ -2727,10 +2729,9 @@ export default function App() {
               }
               reportUnlockAt={
                 timestampMs(activeSession.reportUnlockAt) ||
-                ((timestampMs(activeSession.reportAuditStartedAt) ||
-                  timestampMs(activeSession.assessmentSubmittedAt) ||
-                  Date.now()) +
-                  TEN_MINUTES_MS)
+                timestampMs(activeSession.reportAuditStartedAt) ||
+                timestampMs(activeSession.assessmentSubmittedAt) ||
+                Date.now()
               }
               reportApprovedEarly={Boolean(activeSession.reportApprovedEarly)}
               reportDataReady={isReportDataReady(activeSession)}

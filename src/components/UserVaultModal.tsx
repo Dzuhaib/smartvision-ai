@@ -1386,7 +1386,6 @@ export const UserVaultModal: React.FC<UserVaultModalProps> = ({
                                   status: 'completed',
                                   isPaid: true,
                                   paymentVerificationStatus: 'VERIFIED',
-                                  reportApprovedEarly: false,
                                   currentQuestionIndex: safeQIndex,
                                 } as unknown as UserReportSession);
                                 return;
